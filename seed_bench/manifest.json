@@ -1,0 +1,898 @@
+{
+ "bench-py-1": [
+  {
+   "case": "merge_if",
+   "rule": "S1066",
+   "trap": false,
+   "file": "bench_py_1/rules1.py",
+   "n": 100
+  },
+  {
+   "case": "generic_exception",
+   "rule": "S112",
+   "trap": false,
+   "file": "bench_py_1/rules1.py",
+   "n": 101
+  },
+  {
+   "case": "unreachable",
+   "rule": "S1763",
+   "trap": false,
+   "file": "bench_py_1/rules1.py",
+   "n": 102
+  },
+  {
+   "case": "all_branches_same",
+   "rule": "S3923",
+   "trap": false,
+   "file": "bench_py_1/rules1.py",
+   "n": 103
+  },
+  {
+   "case": "self_assign",
+   "rule": "S1656",
+   "trap": false,
+   "file": "bench_py_1/rules2.py",
+   "n": 104
+  },
+  {
+   "case": "identical_operands",
+   "rule": "S1764",
+   "trap": false,
+   "file": "bench_py_1/rules2.py",
+   "n": 105
+  },
+  {
+   "case": "implicit_concat",
+   "rule": "S5799",
+   "trap": true,
+   "file": "bench_py_1/rules2.py",
+   "n": 106
+  },
+  {
+   "case": "duplicate_key",
+   "rule": "S5781",
+   "trap": false,
+   "file": "bench_py_1/rules2.py",
+   "n": 107
+  },
+  {
+   "case": "wildcard_import",
+   "rule": "S2208",
+   "trap": false,
+   "file": "bench_py_1/rules3.py",
+   "n": 108
+  },
+  {
+   "case": "nested_ternary",
+   "rule": "S3358",
+   "trap": false,
+   "file": "bench_py_1/rules3.py",
+   "n": 109
+  },
+  {
+   "case": "utcnow",
+   "rule": "S6903",
+   "trap": false,
+   "file": "bench_py_1/rules3.py",
+   "n": 110
+  },
+  {
+   "case": "return_hint_mismatch",
+   "rule": "S5886",
+   "trap": true,
+   "file": "bench_py_1/rules3.py",
+   "n": 111
+  },
+  {
+   "case": "unused_private_method",
+   "rule": "S1144",
+   "trap": false,
+   "file": "bench_py_1/rules4.py",
+   "n": 112
+  },
+  {
+   "case": "empty_function",
+   "rule": "S1186",
+   "trap": false,
+   "file": "bench_py_1/rules4.py",
+   "n": 113
+  },
+  {
+   "case": "empty_block",
+   "rule": "S108",
+   "trap": false,
+   "file": "bench_py_1/rules4.py",
+   "n": 114
+  },
+  {
+   "case": "invariant_return",
+   "rule": "S3516",
+   "trap": true,
+   "file": "bench_py_1/rules4.py",
+   "n": 115
+  },
+  {
+   "case": "use_none_result",
+   "rule": "S3699",
+   "trap": false,
+   "file": "bench_py_1/rules5.py",
+   "n": 116
+  },
+  {
+   "case": "fstring_no_field",
+   "rule": "S3457",
+   "trap": false,
+   "file": "bench_py_1/rules5.py",
+   "n": 117
+  }
+ ],
+ "bench-py-2": [
+  {
+   "case": "nested_ternary",
+   "rule": "S3358",
+   "trap": false,
+   "file": "bench_py_2/rules1.py",
+   "n": 200
+  },
+  {
+   "case": "utcnow",
+   "rule": "S6903",
+   "trap": false,
+   "file": "bench_py_2/rules1.py",
+   "n": 201
+  },
+  {
+   "case": "return_hint_mismatch",
+   "rule": "S5886",
+   "trap": true,
+   "file": "bench_py_2/rules1.py",
+   "n": 202
+  },
+  {
+   "case": "unused_private_method",
+   "rule": "S1144",
+   "trap": false,
+   "file": "bench_py_2/rules1.py",
+   "n": 203
+  },
+  {
+   "case": "empty_function",
+   "rule": "S1186",
+   "trap": false,
+   "file": "bench_py_2/rules2.py",
+   "n": 204
+  },
+  {
+   "case": "empty_block",
+   "rule": "S108",
+   "trap": false,
+   "file": "bench_py_2/rules2.py",
+   "n": 205
+  },
+  {
+   "case": "invariant_return",
+   "rule": "S3516",
+   "trap": true,
+   "file": "bench_py_2/rules2.py",
+   "n": 206
+  },
+  {
+   "case": "use_none_result",
+   "rule": "S3699",
+   "trap": false,
+   "file": "bench_py_2/rules2.py",
+   "n": 207
+  },
+  {
+   "case": "fstring_no_field",
+   "rule": "S3457",
+   "trap": false,
+   "file": "bench_py_2/rules3.py",
+   "n": 208
+  },
+  {
+   "case": "unused_nested_def",
+   "rule": "S5603",
+   "trap": false,
+   "file": "bench_py_2/rules3.py",
+   "n": 209
+  },
+  {
+   "case": "mutable_default",
+   "rule": "S5717",
+   "trap": false,
+   "file": "bench_py_2/rules3.py",
+   "n": 210
+  },
+  {
+   "case": "shadow_builtin",
+   "rule": "S5806",
+   "trap": false,
+   "file": "bench_py_2/rules3.py",
+   "n": 211
+  },
+  {
+   "case": "weak_tls",
+   "rule": "S4423",
+   "trap": false,
+   "file": "bench_py_2/rules4.py",
+   "n": 212
+  },
+  {
+   "case": "no_cert_check",
+   "rule": "S4830",
+   "trap": false,
+   "file": "bench_py_2/rules4.py",
+   "n": 213
+  },
+  {
+   "case": "mktemp",
+   "rule": "S5445",
+   "trap": false,
+   "file": "bench_py_2/rules4.py",
+   "n": 214
+  },
+  {
+   "case": "list_of_listcomp",
+   "rule": "S7494",
+   "trap": false,
+   "file": "bench_py_2/rules4.py",
+   "n": 215
+  },
+  {
+   "case": "sorted_list",
+   "rule": "S7508",
+   "trap": false,
+   "file": "bench_py_2/rules5.py",
+   "n": 216
+  },
+  {
+   "case": "list_of_genexp",
+   "rule": "S7500",
+   "trap": false,
+   "file": "bench_py_2/rules5.py",
+   "n": 217
+  }
+ ],
+ "bench-py-3": [
+  {
+   "case": "unused_nested_def",
+   "rule": "S5603",
+   "trap": false,
+   "file": "bench_py_3/rules1.py",
+   "n": 300
+  },
+  {
+   "case": "mutable_default",
+   "rule": "S5717",
+   "trap": false,
+   "file": "bench_py_3/rules1.py",
+   "n": 301
+  },
+  {
+   "case": "shadow_builtin",
+   "rule": "S5806",
+   "trap": false,
+   "file": "bench_py_3/rules1.py",
+   "n": 302
+  },
+  {
+   "case": "weak_tls",
+   "rule": "S4423",
+   "trap": false,
+   "file": "bench_py_3/rules1.py",
+   "n": 303
+  },
+  {
+   "case": "no_cert_check",
+   "rule": "S4830",
+   "trap": false,
+   "file": "bench_py_3/rules2.py",
+   "n": 304
+  },
+  {
+   "case": "mktemp",
+   "rule": "S5445",
+   "trap": false,
+   "file": "bench_py_3/rules2.py",
+   "n": 305
+  },
+  {
+   "case": "list_of_listcomp",
+   "rule": "S7494",
+   "trap": false,
+   "file": "bench_py_3/rules2.py",
+   "n": 306
+  },
+  {
+   "case": "sorted_list",
+   "rule": "S7508",
+   "trap": false,
+   "file": "bench_py_3/rules2.py",
+   "n": 307
+  },
+  {
+   "case": "list_of_genexp",
+   "rule": "S7500",
+   "trap": false,
+   "file": "bench_py_3/rules3.py",
+   "n": 308
+  },
+  {
+   "case": "regex_dup_class",
+   "rule": "S5869",
+   "trap": false,
+   "file": "bench_py_3/rules3.py",
+   "n": 309
+  },
+  {
+   "case": "regex_alt_to_class",
+   "rule": "S6035",
+   "trap": false,
+   "file": "bench_py_3/rules3.py",
+   "n": 310
+  },
+  {
+   "case": "regex_anchor_precedence",
+   "rule": "S5850",
+   "trap": true,
+   "file": "bench_py_3/rules3.py",
+   "n": 311
+  },
+  {
+   "case": "regex_redos",
+   "rule": "S8786",
+   "trap": false,
+   "file": "bench_py_3/rules4.py",
+   "n": 312
+  },
+  {
+   "case": "camel_function",
+   "rule": "S1542",
+   "trap": true,
+   "file": "bench_py_3/rules4.py",
+   "n": 313
+  },
+  {
+   "case": "merge_if",
+   "rule": "S1066",
+   "trap": false,
+   "file": "bench_py_3/rules4.py",
+   "n": 314
+  },
+  {
+   "case": "generic_exception",
+   "rule": "S112",
+   "trap": false,
+   "file": "bench_py_3/rules4.py",
+   "n": 315
+  },
+  {
+   "case": "unreachable",
+   "rule": "S1763",
+   "trap": false,
+   "file": "bench_py_3/rules5.py",
+   "n": 316
+  },
+  {
+   "case": "all_branches_same",
+   "rule": "S3923",
+   "trap": false,
+   "file": "bench_py_3/rules5.py",
+   "n": 317
+  }
+ ],
+ "bench-py-4": [
+  {
+   "case": "regex_dup_class",
+   "rule": "S5869",
+   "trap": false,
+   "file": "bench_py_4/rules1.py",
+   "n": 400
+  },
+  {
+   "case": "regex_alt_to_class",
+   "rule": "S6035",
+   "trap": false,
+   "file": "bench_py_4/rules1.py",
+   "n": 401
+  },
+  {
+   "case": "regex_anchor_precedence",
+   "rule": "S5850",
+   "trap": true,
+   "file": "bench_py_4/rules1.py",
+   "n": 402
+  },
+  {
+   "case": "regex_redos",
+   "rule": "S8786",
+   "trap": false,
+   "file": "bench_py_4/rules1.py",
+   "n": 403
+  },
+  {
+   "case": "camel_function",
+   "rule": "S1542",
+   "trap": true,
+   "file": "bench_py_4/rules2.py",
+   "n": 404
+  },
+  {
+   "case": "merge_if",
+   "rule": "S1066",
+   "trap": false,
+   "file": "bench_py_4/rules2.py",
+   "n": 405
+  },
+  {
+   "case": "generic_exception",
+   "rule": "S112",
+   "trap": false,
+   "file": "bench_py_4/rules2.py",
+   "n": 406
+  },
+  {
+   "case": "unreachable",
+   "rule": "S1763",
+   "trap": false,
+   "file": "bench_py_4/rules2.py",
+   "n": 407
+  },
+  {
+   "case": "all_branches_same",
+   "rule": "S3923",
+   "trap": false,
+   "file": "bench_py_4/rules3.py",
+   "n": 408
+  },
+  {
+   "case": "self_assign",
+   "rule": "S1656",
+   "trap": false,
+   "file": "bench_py_4/rules3.py",
+   "n": 409
+  },
+  {
+   "case": "identical_operands",
+   "rule": "S1764",
+   "trap": false,
+   "file": "bench_py_4/rules3.py",
+   "n": 410
+  },
+  {
+   "case": "implicit_concat",
+   "rule": "S5799",
+   "trap": true,
+   "file": "bench_py_4/rules3.py",
+   "n": 411
+  },
+  {
+   "case": "duplicate_key",
+   "rule": "S5781",
+   "trap": false,
+   "file": "bench_py_4/rules4.py",
+   "n": 412
+  },
+  {
+   "case": "wildcard_import",
+   "rule": "S2208",
+   "trap": false,
+   "file": "bench_py_4/rules4.py",
+   "n": 413
+  },
+  {
+   "case": "nested_ternary",
+   "rule": "S3358",
+   "trap": false,
+   "file": "bench_py_4/rules4.py",
+   "n": 414
+  },
+  {
+   "case": "utcnow",
+   "rule": "S6903",
+   "trap": false,
+   "file": "bench_py_4/rules4.py",
+   "n": 415
+  },
+  {
+   "case": "return_hint_mismatch",
+   "rule": "S5886",
+   "trap": true,
+   "file": "bench_py_4/rules5.py",
+   "n": 416
+  },
+  {
+   "case": "unused_private_method",
+   "rule": "S1144",
+   "trap": false,
+   "file": "bench_py_4/rules5.py",
+   "n": 417
+  }
+ ],
+ "bench-java-1": [
+  {
+   "case": "size_zero",
+   "rule": "S1155",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava1/C500.java",
+   "n": 500
+  },
+  {
+   "case": "bool_literal",
+   "rule": "S1125",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava1/C501.java",
+   "n": 501
+  },
+  {
+   "case": "return_bool",
+   "rule": "S1126",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava1/C502.java",
+   "n": 502
+  },
+  {
+   "case": "keyset_get",
+   "rule": "S2864",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava1/C503.java",
+   "n": 503
+  },
+  {
+   "case": "concat_in_loop",
+   "rule": "S1643",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava1/C504.java",
+   "n": 504
+  },
+  {
+   "case": "unused_field",
+   "rule": "S1068",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava1/C505.java",
+   "n": 505
+  },
+  {
+   "case": "unused_private_method",
+   "rule": "S1144",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava1/C506.java",
+   "n": 506
+  },
+  {
+   "case": "lambda_method_ref",
+   "rule": "S1612",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava1/C507.java",
+   "n": 507
+  },
+  {
+   "case": "return_local",
+   "rule": "S1488",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava1/C508.java",
+   "n": 508
+  },
+  {
+   "case": "empty_block",
+   "rule": "S108",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava1/C509.java",
+   "n": 509
+  },
+  {
+   "case": "empty_method",
+   "rule": "S1186",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava1/C510.java",
+   "n": 510
+  },
+  {
+   "case": "generic_exception",
+   "rule": "S112",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava1/C511.java",
+   "n": 511
+  },
+  {
+   "case": "swallow_interrupt",
+   "rule": "S2142",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava1/C512.java",
+   "n": 512
+  },
+  {
+   "case": "inverted_bool",
+   "rule": "S1940",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava1/C513.java",
+   "n": 513
+  },
+  {
+   "case": "string_identity",
+   "rule": "S4973",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava1/C514.java",
+   "n": 514
+  },
+  {
+   "case": "equals_ignore_case",
+   "rule": "S1157",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava1/C515.java",
+   "n": 515
+  },
+  {
+   "case": "replace_all_literal",
+   "rule": "S5361",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava1/C516.java",
+   "n": 516
+  },
+  {
+   "case": "new_string",
+   "rule": "S2129",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava1/C517.java",
+   "n": 517
+  }
+ ],
+ "bench-java-2": [
+  {
+   "case": "swallow_interrupt",
+   "rule": "S2142",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava2/C600.java",
+   "n": 600
+  },
+  {
+   "case": "inverted_bool",
+   "rule": "S1940",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava2/C601.java",
+   "n": 601
+  },
+  {
+   "case": "string_identity",
+   "rule": "S4973",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava2/C602.java",
+   "n": 602
+  },
+  {
+   "case": "equals_ignore_case",
+   "rule": "S1157",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava2/C603.java",
+   "n": 603
+  },
+  {
+   "case": "replace_all_literal",
+   "rule": "S5361",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava2/C604.java",
+   "n": 604
+  },
+  {
+   "case": "new_string",
+   "rule": "S2129",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava2/C605.java",
+   "n": 605
+  },
+  {
+   "case": "string_tostring",
+   "rule": "S1858",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava2/C606.java",
+   "n": 606
+  },
+  {
+   "case": "empty_list_constant",
+   "rule": "S1596",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava2/C607.java",
+   "n": 607
+  },
+  {
+   "case": "unused_import",
+   "rule": "S1128",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava2/C608.java",
+   "n": 608
+  },
+  {
+   "case": "public_static_mutable",
+   "rule": "S2386",
+   "trap": true,
+   "file": "src/main/java/com/acme/benchjava2/C609.java",
+   "n": 609
+  },
+  {
+   "case": "int_overflow",
+   "rule": "S2184",
+   "trap": true,
+   "file": "src/main/java/com/acme/benchjava2/C610.java",
+   "n": 610
+  },
+  {
+   "case": "bigdecimal_double",
+   "rule": "S2111",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava2/C611.java",
+   "n": 611
+  },
+  {
+   "case": "boxing_to_string",
+   "rule": "S2131",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava2/C612.java",
+   "n": 612
+  },
+  {
+   "case": "size_zero",
+   "rule": "S1155",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava2/C613.java",
+   "n": 613
+  },
+  {
+   "case": "bool_literal",
+   "rule": "S1125",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava2/C614.java",
+   "n": 614
+  },
+  {
+   "case": "return_bool",
+   "rule": "S1126",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava2/C615.java",
+   "n": 615
+  },
+  {
+   "case": "keyset_get",
+   "rule": "S2864",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava2/C616.java",
+   "n": 616
+  },
+  {
+   "case": "concat_in_loop",
+   "rule": "S1643",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava2/C617.java",
+   "n": 617
+  }
+ ],
+ "bench-java-3": [
+  {
+   "case": "boxing_to_string",
+   "rule": "S2131",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava3/C700.java",
+   "n": 700
+  },
+  {
+   "case": "size_zero",
+   "rule": "S1155",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava3/C701.java",
+   "n": 701
+  },
+  {
+   "case": "bool_literal",
+   "rule": "S1125",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava3/C702.java",
+   "n": 702
+  },
+  {
+   "case": "return_bool",
+   "rule": "S1126",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava3/C703.java",
+   "n": 703
+  },
+  {
+   "case": "keyset_get",
+   "rule": "S2864",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava3/C704.java",
+   "n": 704
+  },
+  {
+   "case": "concat_in_loop",
+   "rule": "S1643",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava3/C705.java",
+   "n": 705
+  },
+  {
+   "case": "unused_field",
+   "rule": "S1068",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava3/C706.java",
+   "n": 706
+  },
+  {
+   "case": "unused_private_method",
+   "rule": "S1144",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava3/C707.java",
+   "n": 707
+  },
+  {
+   "case": "lambda_method_ref",
+   "rule": "S1612",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava3/C708.java",
+   "n": 708
+  },
+  {
+   "case": "return_local",
+   "rule": "S1488",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava3/C709.java",
+   "n": 709
+  },
+  {
+   "case": "empty_block",
+   "rule": "S108",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava3/C710.java",
+   "n": 710
+  },
+  {
+   "case": "empty_method",
+   "rule": "S1186",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava3/C711.java",
+   "n": 711
+  },
+  {
+   "case": "generic_exception",
+   "rule": "S112",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava3/C712.java",
+   "n": 712
+  },
+  {
+   "case": "swallow_interrupt",
+   "rule": "S2142",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava3/C713.java",
+   "n": 713
+  },
+  {
+   "case": "inverted_bool",
+   "rule": "S1940",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava3/C714.java",
+   "n": 714
+  },
+  {
+   "case": "string_identity",
+   "rule": "S4973",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava3/C715.java",
+   "n": 715
+  },
+  {
+   "case": "equals_ignore_case",
+   "rule": "S1157",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava3/C716.java",
+   "n": 716
+  },
+  {
+   "case": "replace_all_literal",
+   "rule": "S5361",
+   "trap": false,
+   "file": "src/main/java/com/acme/benchjava3/C717.java",
+   "n": 717
+  }
+ ]
+}

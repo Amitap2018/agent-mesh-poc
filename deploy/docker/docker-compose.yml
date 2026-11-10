@@ -1,0 +1,46 @@
+# Single-host deployment: SonarQube on PostgreSQL + the mesh (nightly run, reconcile every 10 minutes).
+# Secrets come from the host environment / a .env file that is never committed.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: sonar
+      POSTGRES_PASSWORD: ${SONAR_DB_PASSWORD:?set SONAR_DB_PASSWORD}
+      POSTGRES_DB: sonar
+    volumes: [pgdata:/var/lib/postgresql/data]
+    restart: unless-stopped
+
+  sonarqube:
+    image: sonarqube:community
+    depends_on: [db]
+    environment:
+      SONAR_JDBC_URL: jdbc:postgresql://db:5432/sonar
+      SONAR_JDBC_USERNAME: sonar
+      SONAR_JDBC_PASSWORD: ${SONAR_DB_PASSWORD}
+    volumes: [sqdata:/opt/sonarqube/data, sqext:/opt/sonarqube/extensions]
+    ports: ["9000:9000"]
+    restart: unless-stopped
+
+  mesh-run:
+    build: {context: ../.., dockerfile: deploy/docker/Dockerfile}
+    depends_on: [sonarqube]
+    environment:
+      MESH_SONAR_AGENT_READER: ${MESH_SONAR_AGENT_READER}
+      MESH_SONAR_AGENT_ONBOARDING: ${MESH_SONAR_AGENT_ONBOARDING}
+      MESH_SONAR_AGENT_VERIFIER: ${MESH_SONAR_AGENT_VERIFIER}
+      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:-}
+    volumes: [../../mesh/config/poc.yaml:/config/mesh.yaml:ro, meshdata:/data]
+    # nightly; use your scheduler (cron, systemd timer) to start: docker compose run --rm mesh-run
+    profiles: [jobs]
+
+  mesh-reconcile:
+    build: {context: ../.., dockerfile: deploy/docker/Dockerfile}
+    command: ["reconcile", "--config", "/config/mesh.yaml", "--base-dir", "/data"]
+    environment:
+      MESH_SONAR_AGENT_READER: ${MESH_SONAR_AGENT_READER}
+      MESH_SONAR_AGENT_ONBOARDING: ${MESH_SONAR_AGENT_ONBOARDING}
+      MESH_SONAR_AGENT_VERIFIER: ${MESH_SONAR_AGENT_VERIFIER}
+    volumes: [../../mesh/config/poc.yaml:/config/mesh.yaml:ro, meshdata:/data]
+    profiles: [jobs]
+
+volumes: {pgdata: {}, sqdata: {}, sqext: {}, meshdata: {}}

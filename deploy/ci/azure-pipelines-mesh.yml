@@ -1,0 +1,33 @@
+# Run the agent mesh from Azure Pipelines on a self-hosted agent pool inside your network.
+trigger: none
+schedules:
+  - cron: "17 1 * * *"
+    displayName: Nightly mesh run
+    branches:
+      include: [main]
+    always: "true"
+pool:
+  name: agent-mesh-pool
+variables:
+  - group: agent-mesh            # Key Vault-linked variable group with the MESH_* secrets
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: "3.13"
+  - script: python -m pip install -r requirements.txt
+    displayName: Install
+  - script: python -m mesh reconcile --config mesh/config/azure.yaml
+    displayName: Reconcile approvals
+    env:
+      AZDO_TOKEN: $(System.AccessToken)
+      MESH_SONAR_AGENT_READER: $(MESH_SONAR_AGENT_READER)
+      MESH_SONAR_AGENT_ONBOARDING: $(MESH_SONAR_AGENT_ONBOARDING)
+      MESH_SONAR_AGENT_VERIFIER: $(MESH_SONAR_AGENT_VERIFIER)
+  - script: python -m mesh run --config mesh/config/azure.yaml
+    displayName: Mesh run
+    env:
+      AZDO_TOKEN: $(System.AccessToken)
+      MESH_SONAR_AGENT_READER: $(MESH_SONAR_AGENT_READER)
+      MESH_SONAR_AGENT_ONBOARDING: $(MESH_SONAR_AGENT_ONBOARDING)
+      MESH_SONAR_AGENT_VERIFIER: $(MESH_SONAR_AGENT_VERIFIER)
+      AZURE_OPENAI_API_KEY: $(AZURE_OPENAI_API_KEY)

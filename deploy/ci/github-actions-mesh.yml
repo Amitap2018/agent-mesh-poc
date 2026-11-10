@@ -1,0 +1,36 @@
+# Run the agent mesh from GitHub Actions (self-hosted runner inside your network, so it can reach SonarQube).
+name: agent-mesh
+on:
+  schedule:
+    - cron: "17 1 * * *"     # nightly run
+    - cron: "*/15 * * * *"   # reconcile approvals
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  mesh:
+    runs-on: [self-hosted, linux, agent-mesh]
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r requirements.txt
+      - name: Reconcile approvals
+        run: python -m mesh reconcile --config mesh/config/github.yaml
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MESH_SONAR_AGENT_READER: ${{ secrets.MESH_SONAR_AGENT_READER }}
+          MESH_SONAR_AGENT_ONBOARDING: ${{ secrets.MESH_SONAR_AGENT_ONBOARDING }}
+          MESH_SONAR_AGENT_VERIFIER: ${{ secrets.MESH_SONAR_AGENT_VERIFIER }}
+      - name: Nightly run
+        if: github.event.schedule == '17 1 * * *' || github.event_name == 'workflow_dispatch'
+        run: python -m mesh run --config mesh/config/github.yaml
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MESH_SONAR_AGENT_READER: ${{ secrets.MESH_SONAR_AGENT_READER }}
+          MESH_SONAR_AGENT_ONBOARDING: ${{ secrets.MESH_SONAR_AGENT_ONBOARDING }}
+          MESH_SONAR_AGENT_VERIFIER: ${{ secrets.MESH_SONAR_AGENT_VERIFIER }}
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}

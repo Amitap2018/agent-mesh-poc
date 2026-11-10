@@ -1,0 +1,26 @@
+# Builds the agent-mesh image inside the pilot cluster when the subscription refuses `az acr build`
+# (free trials: TasksOperationsNotAllowed). Applied by aks-pilot.sh with __ACR__ replaced; the namespace,
+# context and short-lived push token are deleted after a successful build.
+apiVersion: batch/v1
+kind: Job
+metadata: {name: build-agent-mesh, namespace: agent-mesh-build}
+spec:
+  backoffLimit: 1
+  activeDeadlineSeconds: 2400
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      nodeSelector: {kubernetes.azure.com/mode: system}
+      containers:
+        - name: kaniko
+          image: gcr.io/kaniko-project/executor:v1.24.0
+          args: ["--context=tar:///context/context.tgz", "--dockerfile=deploy/docker/Dockerfile",
+                 "--destination=__ACR__.azurecr.io/agent-mesh:pilot", "--snapshot-mode=redo"]
+          resources: {requests: {cpu: 500m, memory: 1Gi}, limits: {memory: 3Gi}}
+          volumeMounts:
+            - {name: context, mountPath: /context}
+            - {name: push, mountPath: /kaniko/.docker}
+      volumes:
+        - {name: context, configMap: {name: build-context}}
+        - {name: push, secret: {secretName: registry-push}}

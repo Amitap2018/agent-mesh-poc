@@ -1,0 +1,345 @@
+# agent-mesh on any Kubernetes (AKS, EKS, GKE, OpenShift, on-prem). Validate: kubernetes-validate -k 1.30 <file>
+# Secrets: synced from Azure Key Vault / HashiCorp Vault into the Secret below by your secret operator
+# (External Secrets, Key Vault CSI). They reach the mesh as environment variables only; the sandbox strips
+# them before any agent-written code runs.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: agent-mesh
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: agent-mesh
+  namespace: agent-mesh
+  annotations:
+    azure.workload.identity/client-id: "00000000-0000-0000-0000-000000000000"   # set to the managed identity
+automountServiceAccountToken: true     # used only to create step Jobs in agent-mesh-sandbox (see Role below)
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: agent-mesh-config
+  namespace: agent-mesh
+data:
+  mesh.yaml: |
+    environment: k8s
+    python_version: "3.13"
+    quality_gate: Acme Enterprise Way
+    quality_profile: Sonar agentic AI
+    sonar: {url: "http://sonarqube.sonarqube.svc.cluster.local:9000", scanner: /opt/agent-tools/pysonar}
+    scm: {kind: github, owner: acme, repos: [payments-service, inventory-api]}
+    vault: {kind: env, prefix: MESH_}
+    llm:
+      provider: azure_openai
+      endpoint: https://aoai-agent-mesh.openai.azure.com
+      deployment: codegen
+      allowed_hosts: [aoai-agent-mesh.openai.azure.com]
+    sandbox:                      # every step runs in its own Job pod in agent-mesh-sandbox
+      kind: k8s_job
+      namespace: agent-mesh-sandbox
+      image: registry.internal.acme.example/agent-mesh:1.0.0
+      runtime_class: gvisor       # set to "" if the cluster has no gVisor/Kata nodes
+      work_claim: agent-mesh-work
+      work_root: /work
+    test_generator: {max_targets: 40, search_budget: 400}
+    verifier: {min_mutation_score: 0.6, max_mutants_per_file: 60}
+    approvals: {mode: human, default_reviewers: [], always_hold_labels: [needs-human-review]}
+    limits: {max_prs_per_run: 200, parallel_repos: 4}
+    kill_switch_file: /config/KILL
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: agent-mesh-data
+  namespace: agent-mesh
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 20Gi
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: agent-mesh-run
+  namespace: agent-mesh
+spec:
+  schedule: "17 1 * * *"            # nightly
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 7
+  failedJobsHistoryLimit: 7
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 21600
+      template:
+        metadata:
+          labels:
+            app: agent-mesh
+            azure.workload.identity/use: "true"
+        spec:
+          serviceAccountName: agent-mesh
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            fsGroup: 10001
+            seccompProfile: {type: RuntimeDefault}
+          containers:
+            - name: mesh
+              image: registry.internal.acme.example/agent-mesh:1.0.0
+              args: ["run", "--config", "/config/mesh.yaml", "--base-dir", "/data"]
+              envFrom:
+                - secretRef: {name: agent-mesh-secrets}
+              resources:
+                requests: {cpu: "2", memory: 4Gi}
+                limits: {cpu: "4", memory: 8Gi}
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities: {drop: [ALL]}
+              env:
+                - {name: TMPDIR, value: /work}       # clones live on the shared work volume step pods mount
+              volumeMounts:
+                - {name: config, mountPath: /config, readOnly: true}
+                - {name: data, mountPath: /data}
+                - {name: work, mountPath: /work}
+          volumes:
+            - name: config
+              configMap: {name: agent-mesh-config}
+            - name: data
+              persistentVolumeClaim: {claimName: agent-mesh-data}
+            - name: work
+              persistentVolumeClaim: {claimName: agent-mesh-work}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: agent-mesh-reconcile
+  namespace: agent-mesh
+spec:
+  schedule: "*/10 * * * *"          # merge what people approved
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      template:
+        metadata:
+          labels:
+            app: agent-mesh
+            azure.workload.identity/use: "true"
+        spec:
+          serviceAccountName: agent-mesh
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            fsGroup: 10001
+            seccompProfile: {type: RuntimeDefault}
+          containers:
+            - name: mesh
+              image: registry.internal.acme.example/agent-mesh:1.0.0
+              args: ["reconcile", "--config", "/config/mesh.yaml", "--base-dir", "/data"]
+              envFrom:
+                - secretRef: {name: agent-mesh-secrets}
+              resources:
+                requests: {cpu: "250m", memory: 512Mi}
+                limits: {cpu: "1", memory: 1Gi}
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities: {drop: [ALL]}
+              volumeMounts:
+                - {name: config, mountPath: /config, readOnly: true}
+                - {name: data, mountPath: /data}
+          volumes:
+            - name: config
+              configMap: {name: agent-mesh-config}
+            - name: data
+              persistentVolumeClaim: {claimName: agent-mesh-data}
+---
+# Default-deny egress; allow only DNS, SonarQube, the git host and the approved model endpoint.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: agent-mesh-egress
+  namespace: agent-mesh
+spec:
+  podSelector:
+    matchLabels: {app: agent-mesh}
+  policyTypes: [Ingress, Egress]
+  ingress: []
+  egress:
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+          podSelector: {matchLabels: {k8s-app: kube-dns}}     # only the cluster DNS pods, nothing else there
+      ports: [{protocol: UDP, port: 53}, {protocol: TCP, port: 53}]
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: sonarqube}}
+      ports: [{protocol: TCP, port: 9000}]
+    - to:
+        - ipBlock: {cidr: 10.20.0.0/16}       # egress proxy / private endpoints for git, package mirror, model
+      ports: [{protocol: TCP, port: 443}, {protocol: TCP, port: 3128}]
+---
+# ------------------------------------------------------------------------------------------------------
+# Step sandbox: one short-lived Job pod per step that runs PR or agent-written code (mesh/adapters/sandbox_k8s.py)
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: agent-mesh-sandbox
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+---
+# Separate kernel boundary for untrusted code. Needs gVisor (runsc) on the nodes; on AKS use a Kata
+# node pool (handler kata-mshv-vm-isolation) and point runtime_class at it.
+apiVersion: node.k8s.io/v1
+kind: RuntimeClass
+metadata:
+  name: gvisor
+handler: runsc
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: default
+  namespace: agent-mesh-sandbox
+automountServiceAccountToken: false
+---
+# The mesh may manage step Jobs, read their logs, and create/delete the one-step Secrets - nothing else,
+# and only in the sandbox namespace. Step pods themselves get no API access at all.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: agent-mesh-step-runner
+  namespace: agent-mesh-sandbox
+rules:
+  - apiGroups: [batch]
+    resources: [jobs]
+    verbs: [create, get, delete]
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [get, list]
+  - apiGroups: [""]
+    resources: [pods/log]
+    verbs: [get]
+  - apiGroups: [""]
+    resources: [secrets]
+    verbs: [create, delete]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: agent-mesh-step-runner
+  namespace: agent-mesh-sandbox
+subjects:
+  - {kind: ServiceAccount, name: agent-mesh, namespace: agent-mesh}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: agent-mesh-step-runner
+---
+# Shared work volume: the mesh pod clones here; each step pod mounts only its own repo's subPath.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: agent-mesh-work
+  namespace: agent-mesh
+spec:
+  accessModes: [ReadWriteMany]
+  storageClassName: azurefile-csi       # any RWX class (Azure Files, NFS, CephFS)
+  resources:
+    requests:
+      storage: 50Gi
+---
+# Note: a pod can only mount a PVC from its own namespace. Bind a second claim in agent-mesh-sandbox to the
+# same RWX share (static PV or the CSI driver's shared share) under the same name.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: agent-mesh-work
+  namespace: agent-mesh-sandbox
+spec:
+  accessModes: [ReadWriteMany]
+  storageClassName: azurefile-csi
+  volumeName: agent-mesh-work-share
+  resources:
+    requests:
+      storage: 50Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: agent-mesh-deps-cache
+  namespace: agent-mesh-sandbox
+spec:
+  accessModes: [ReadWriteMany]
+  storageClassName: azurefile-csi
+  resources:
+    requests:
+      storage: 20Gi
+---
+# Egress per step, by label. Nothing gets out unless one of the allow policies below matches.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: agent-mesh-sandbox
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+  ingress: []
+  egress: []
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: egress-packages
+  namespace: agent-mesh-sandbox
+spec:
+  podSelector:
+    matchLabels: {mesh.acme.example/egress: packages}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+          podSelector: {matchLabels: {k8s-app: kube-dns}}     # only the cluster DNS pods, nothing else there
+      ports: [{protocol: UDP, port: 53}, {protocol: TCP, port: 53}]
+    - to:
+        # only the package proxy pods (Nexus / Artifactory). Configure the proxy itself to serve only its
+        # approved upstream repositories (PyPI, Maven Central mirrors) - never to fetch arbitrary URLs.
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: artifacts}}
+          podSelector: {matchLabels: {app.kubernetes.io/name: package-proxy}}
+      ports: [{protocol: TCP, port: 8081}, {protocol: TCP, port: 443}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: egress-sonar
+  namespace: agent-mesh-sandbox
+spec:
+  podSelector:
+    matchLabels: {mesh.acme.example/egress: sonar}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+          podSelector: {matchLabels: {k8s-app: kube-dns}}     # only the cluster DNS pods, nothing else there
+      ports: [{protocol: UDP, port: 53}, {protocol: TCP, port: 53}]
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: sonarqube}}
+      ports: [{protocol: TCP, port: 9000}]
+---
+# Cap what a burst of step pods can take.
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: step-quota
+  namespace: agent-mesh-sandbox
+spec:
+  hard:
+    count/jobs.batch: "40"
+    requests.cpu: "24"
+    requests.memory: 48Gi
+    limits.cpu: "48"
+    limits.memory: 96Gi

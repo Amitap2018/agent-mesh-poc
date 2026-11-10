@@ -1,0 +1,347 @@
+{
+ "billing-service": {
+  "lang": "python",
+  "modules": [
+   "shipping",
+   "fx",
+   "invoice",
+   "scheduling"
+  ],
+  "layout": "src",
+  "packaging": "groups",
+  "tests": "smoke",
+  "package": "billing_service",
+  "sources": "src/billing_service",
+  "sonar_state": "unscanned"
+ },
+ "checkout-service": {
+  "lang": "python",
+  "modules": [
+   "pricing",
+   "auth"
+  ],
+  "layout": "src",
+  "packaging": "groups",
+  "tests": "none",
+  "package": "checkout_service",
+  "sources": "src/checkout_service",
+  "sonar_state": "unscanned"
+ },
+ "fulfilment-engine": {
+  "lang": "python",
+  "modules": [
+   "shipping",
+   "fx",
+   "loyalty",
+   "tax"
+  ],
+  "layout": "src",
+  "packaging": "groups",
+  "tests": "smoke",
+  "package": "fulfilment_engine",
+  "sources": "src/fulfilment_engine",
+  "sonar_state": "unscanned"
+ },
+ "crm-core": {
+  "lang": "python",
+  "modules": [
+   "loyalty",
+   "textclean",
+   "pricing",
+   "notify"
+  ],
+  "layout": "flat",
+  "packaging": "extras",
+  "tests": "smoke",
+  "package": "crm_core",
+  "sources": "crm_core",
+  "sonar_state": "unscanned"
+ },
+ "catalog-engine": {
+  "lang": "python",
+  "modules": [
+   "pricing",
+   "notify",
+   "ratelimit",
+   "kpi"
+  ],
+  "layout": "src",
+  "packaging": "groups",
+  "tests": "smoke",
+  "package": "catalog_engine",
+  "sources": "src/catalog_engine",
+  "sonar_state": "unscanned"
+ },
+ "returns-api": {
+  "lang": "python",
+  "modules": [
+   "ratelimit",
+   "shipping",
+   "fx",
+   "scheduling"
+  ],
+  "layout": "src",
+  "packaging": "groups",
+  "tests": "none",
+  "package": "returns_api",
+  "sources": "src/returns_api",
+  "sonar_state": "unscanned"
+ },
+ "partner-engine": {
+  "lang": "python",
+  "modules": [
+   "ratelimit",
+   "kpi",
+   "textclean",
+   "notify"
+  ],
+  "layout": "src",
+  "packaging": "groups",
+  "tests": "smoke",
+  "package": "partner_engine",
+  "sources": "src/partner_engine",
+  "sonar_state": "unscanned"
+ },
+ "payroll-service": {
+  "lang": "java",
+  "classes": [
+   "SlaClock",
+   "OrderValidator",
+   "DiscountEngine"
+  ],
+  "tests": "smoke",
+  "package": "com.acme.payrollservice",
+  "sonar_state": "unscanned"
+ },
+ "support-engine": {
+  "lang": "python",
+  "modules": [
+   "kpi",
+   "loyalty"
+  ],
+  "layout": "src",
+  "packaging": "extras",
+  "tests": "smoke",
+  "package": "support_engine",
+  "sources": "src/support_engine",
+  "sonar_state": "wrong-report-path"
+ },
+ "marketing-core": {
+  "lang": "python",
+  "modules": [
+   "notify",
+   "tax"
+  ],
+  "layout": "src",
+  "packaging": "extras",
+  "tests": "smoke",
+  "package": "marketing_core",
+  "sources": "src/marketing_core",
+  "sonar_state": "unscanned"
+ },
+ "warehouse-api": {
+  "lang": "python",
+  "modules": [
+   "inventory",
+   "pricing",
+   "auth"
+  ],
+  "layout": "flat",
+  "packaging": "requirements",
+  "tests": "smoke",
+  "package": "warehouse_api",
+  "sources": "warehouse_api",
+  "sonar_state": "unscanned"
+ },
+ "logistics-service": {
+  "lang": "python",
+  "modules": [
+   "invoice",
+   "fx"
+  ],
+  "layout": "flat",
+  "packaging": "groups",
+  "tests": "smoke",
+  "package": "logistics_service",
+  "sources": "logistics_service",
+  "sonar_state": "wrong-report-path"
+ },
+ "booking-api": {
+  "lang": "java",
+  "classes": [
+   "OrderValidator",
+   "ReportFormatter",
+   "DiscountEngine"
+  ],
+  "tests": "smoke",
+  "package": "com.acme.bookingapi",
+  "sonar_state": "unscanned"
+ },
+ "identity-core": {
+  "lang": "python",
+  "modules": [
+   "shipping",
+   "inventory",
+   "tax"
+  ],
+  "layout": "src",
+  "packaging": "groups",
+  "tests": "smoke",
+  "package": "identity_core",
+  "sources": "src/identity_core",
+  "sonar_state": "wrong-report-path"
+ },
+ "pricing-engine": {
+  "lang": "java",
+  "classes": [
+   "SlaClock",
+   "DiscountEngine"
+  ],
+  "tests": "none",
+  "package": "com.acme.pricingengine",
+  "sonar_state": "unscanned"
+ },
+ "reporting-service": {
+  "lang": "java",
+  "classes": [
+   "ReportFormatter",
+   "SlaClock",
+   "OrderValidator"
+  ],
+  "tests": "smoke",
+  "package": "com.acme.reportingservice",
+  "sonar_state": "unscanned"
+ },
+ "ledger-core": {
+  "lang": "python",
+  "modules": [
+   "inventory",
+   "scheduling"
+  ],
+  "layout": "flat",
+  "packaging": "extras",
+  "tests": "smoke",
+  "package": "ledger_core",
+  "sources": "ledger_core",
+  "sonar_state": "unscanned"
+ },
+ "quotes-core": {
+  "lang": "python",
+  "modules": [
+   "shipping",
+   "inventory"
+  ],
+  "layout": "flat",
+  "packaging": "groups",
+  "tests": "smoke",
+  "package": "quotes_core",
+  "sources": "quotes_core",
+  "sonar_state": "exclusion"
+ },
+ "billing-engine": {
+  "lang": "python",
+  "modules": [
+   "inventory",
+   "shipping"
+  ],
+  "layout": "flat",
+  "packaging": "groups",
+  "tests": "none",
+  "package": "billing_engine",
+  "sources": "billing_engine",
+  "sonar_state": "unscanned"
+ },
+ "checkout-engine": {
+  "lang": "python",
+  "modules": [
+   "notify",
+   "fx",
+   "textclean",
+   "kpi"
+  ],
+  "layout": "flat",
+  "packaging": "extras",
+  "tests": "none",
+  "package": "checkout_engine",
+  "sources": "checkout_engine",
+  "sonar_state": "unscanned"
+ },
+ "fulfilment-worker": {
+  "lang": "python",
+  "modules": [
+   "ratelimit",
+   "pricing",
+   "tax"
+  ],
+  "layout": "flat",
+  "packaging": "groups",
+  "tests": "smoke",
+  "package": "fulfilment_worker",
+  "sources": "fulfilment_worker",
+  "sonar_state": "wrong-report-path"
+ },
+ "crm-api": {
+  "lang": "java",
+  "classes": [
+   "SlaClock",
+   "ReportFormatter"
+  ],
+  "tests": "smoke",
+  "package": "com.acme.crmapi",
+  "sonar_state": "unscanned"
+ },
+ "catalog-api": {
+  "lang": "python",
+  "modules": [
+   "inventory",
+   "loyalty",
+   "ratelimit"
+  ],
+  "layout": "flat",
+  "packaging": "requirements",
+  "tests": "smoke",
+  "package": "catalog_api",
+  "sources": "catalog_api",
+  "sonar_state": "wrong-report-path"
+ },
+ "returns-core": {
+  "lang": "python",
+  "modules": [
+   "shipping",
+   "ratelimit",
+   "inventory"
+  ],
+  "layout": "flat",
+  "packaging": "extras",
+  "tests": "none",
+  "package": "returns_core",
+  "sources": "returns_core",
+  "sonar_state": "exclusion"
+ },
+ "partner-worker": {
+  "lang": "python",
+  "modules": [
+   "shipping",
+   "textclean"
+  ],
+  "layout": "flat",
+  "packaging": "groups",
+  "tests": "smoke",
+  "package": "partner_worker",
+  "sources": "partner_worker",
+  "sonar_state": "unscanned"
+ },
+ "payroll-worker": {
+  "lang": "python",
+  "modules": [
+   "kpi",
+   "textclean"
+  ],
+  "layout": "flat",
+  "packaging": "requirements",
+  "tests": "smoke",
+  "package": "payroll_worker",
+  "sources": "payroll_worker",
+  "sonar_state": "wrong-report-path"
+ }
+}

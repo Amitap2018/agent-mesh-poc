@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.wheels/
+vault/
+runs/
+scm/
+.scannerwork/
+target/
+.pytest_cache/

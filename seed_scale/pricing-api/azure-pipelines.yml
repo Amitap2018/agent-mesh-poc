@@ -1,0 +1,11 @@
+# team pipeline (hand-written)
+trigger: [main]
+pool:
+  vmImage: ubuntu-latest
+steps:
+  - script: python -m venv .venv && .venv/bin/python -m pip install -q -e . --group tests pytest-cov pysonar
+    displayName: Install dependencies
+  - script: .venv/bin/python -m pytest -q --cov=src/pricing_api --cov-report=xml:coverage.xml || [ $? -eq 5 ]
+    displayName: Test
+  - script: .venv/bin/pysonar --sonar-host-url=$(SONAR_HOST_URL) --sonar-token=$(SONAR_TOKEN)
+    displayName: Sonar

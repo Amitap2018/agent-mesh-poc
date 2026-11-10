@@ -1,0 +1,22 @@
+# agent-mesh configuration - on-prem Kubernetes / OpenShift, no internet
+# Not exercised in the PoC run.
+environment: onprem
+python_version: "3.13"
+quality_gate: Acme Enterprise Way
+quality_profile: Sonar agentic AI
+
+sonar: {url: https://sonar.corp.acme.local, scanner: /opt/agent-tools/pysonar}
+scm: {kind: github, org: acme}            # GitHub Enterprise Server; set api in the adapter
+vault: {kind: hashicorp, addr: https://vault.corp.acme.local}
+llm:
+  provider: openai_compatible             # vLLM / Ollama serving an open-weight code model on GPU nodes
+  base_url: http://vllm.ml.svc.cluster.local:8000/v1
+  model: qwen2.5-coder-32b-instruct
+  allowed_hosts: [vllm.ml.svc.cluster.local]
+sandbox: {kind: k8s_job, namespace: agent-mesh-sandbox, image: registry.corp.acme.local/agent-mesh:1.0.0, runtime_class: gvisor, work_claim: agent-mesh-work, work_root: /work}
+criticality: {}
+test_generator: {max_targets: 200, search_budget: 400}
+verifier: {min_mutation_score: 0.6, max_mutants_per_file: 60}
+approvals: {auto_merge_labels: [], always_hold_labels: [needs-human-review]}
+limits: {max_prs_per_run: 50}
+kill_switch_file: /etc/agent-mesh/KILL

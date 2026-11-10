@@ -1,0 +1,43 @@
+# agent-mesh configuration - Azure (AKS or Container Apps jobs, private networking)
+# Not exercised in the PoC run: adapter code exists, live credentials were not available.
+environment: azure-prod
+python_version: "3.13"
+quality_gate: Acme Enterprise Way
+quality_profile: Sonar agentic AI
+
+sonar:
+  url: https://sonarqube.internal.acme.example      # private endpoint
+  scanner: /opt/agent-tools/pysonar   # baked into the agent image
+scm:
+  kind: azure_repos
+  org_url: https://dev.azure.com/acme
+  project: platform
+vault:
+  kind: azure_key_vault
+  vault_url: https://kv-agent-mesh.vault.azure.net   # read via managed identity (IMDS)
+llm:
+  provider: azure_openai
+  endpoint: https://aoai-agent-mesh.openai.azure.com
+  deployment: gpt-4o-codegen
+  api_version: "2024-10-21"
+  api_key_env: AZURE_OPENAI_API_KEY
+  allowed_hosts: [aoai-agent-mesh.openai.azure.com]
+  max_tokens_per_run: 2000000
+sandbox:                    # on AKS: one Job pod per step (deploy/k8s/agent-mesh.yaml, Kata node pool)
+  kind: k8s_job
+  namespace: agent-mesh-sandbox
+  image: acmeregistry.azurecr.io/agent-mesh:1.0.0
+  runtime_class: kata-mshv-vm-isolation
+  work_claim: agent-mesh-work
+  work_root: /work
+  # On Container Apps jobs (deploy/azure/main.bicep) set kind: local instead: steps then run in a user
+  # namespace inside the job container, which is weaker; use AKS where PR code must be isolated.
+
+criticality: {"src/main/java/*": 2}
+test_generator: {max_targets: 200, search_budget: 400}
+verifier: {min_mutation_score: 0.6, max_mutants_per_file: 60}
+approvals:
+  auto_merge_labels: []      # real code owners approve in Azure Repos
+  always_hold_labels: [needs-human-review]
+limits: {max_prs_per_run: 50}
+kill_switch_file: /mnt/config/KILL

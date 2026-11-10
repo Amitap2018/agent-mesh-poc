@@ -1,0 +1,8 @@
+# The image COPYs only these; everything else (vault, runs, estates, vendor) never leaves the machine for the build.
+*
+!requirements.txt
+!deploy/docker/Dockerfile
+!mesh
+!deploy/docker/pysonar-wrapper.sh
+**/__pycache__
+**/*.pyc

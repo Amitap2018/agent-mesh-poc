@@ -1,0 +1,50 @@
+# agent-mesh configuration - PoC environment (single Linux host, air-gapped style)
+# The agents are identical in every environment; only the adapter blocks change.
+# See azure.yaml and onprem-k8s.yaml next to this file for the other deployment shapes.
+environment: poc-scale100-part3
+python_version: "3.13"
+quality_gate: Acme Enterprise Way
+quality_profile: Sonar agentic AI
+
+sonar:
+  url: http://localhost:9000
+  scanner: /usr/local/bin/pysonar   # org-owned scanner on the agent image, not from the repo
+scm:
+  kind: local_git            # azure_repos | github | local_git
+  root: scm
+vault:
+  kind: file                 # azure_key_vault | hashicorp | env | file
+  path: vault
+llm:
+  provider: offline            # the live key was revoked after the 7 Nov run
+remediation:
+  llm_max_prs_per_repo: 2
+sandbox:
+  enforce_no_egress: true
+
+criticality:                 # risk multiplier per path (who gets tests first)
+  "*auth*": 3
+  "*tax*": 3
+  "*invoice*": 3
+  "payments/*": 3
+  "assistant/guardrails.py": 3
+  "assistant/*": 2
+  "src/main/java/*": 2
+
+test_generator:
+  max_targets: 40
+  search_budget: 400
+verifier:
+  min_mutation_score: 0.6
+  max_mutants_per_file: 60
+approvals:
+  mode: simulated            # PoC only: say so explicitly; the default is human
+  # PoC stand-in for code-owner review: PRs with these labels merge once the Verifier passes.
+  auto_merge_labels: [onboarding, tests, remediation]
+  simulated_approver: code-owner-simulated
+  always_hold_labels: [needs-human-review]
+limits:
+  max_prs_per_run: 1200
+  parallel_repos: 3
+  only_repos: ["billing-engine", "billing-worker-6", "booking-service", "catalog-api-3", "catalog-engine", "checkout-api-7", "checkout-service-5", "crm-api-3", "crm-service", "docs-site", "fulfilment-engine", "fulfilment-service", "identity-engine", "identity-worker-7", "ledger-engine", "ledger-worker", "logistics-service", "marketing-api-2", "marketing-service-3", "partner-api-2", "partner-engine", "payments-service", "payroll-engine", "payroll-worker", "pricing-core", "quotes-api", "quotes-service", "reporting-core", "reporting-service", "returns-engine", "returns-worker", "support-core", "support-worker-7", "warehouse-service-8"]
+kill_switch_file: KILL

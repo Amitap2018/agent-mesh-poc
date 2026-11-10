@@ -1,0 +1,27 @@
+# Managed by agent-mesh onboarding (org template: maven-sonar v5)
+# Network: only "Resolve dependencies" (no token) and "SonarQube analysis" (org-owned scanner, token mapped
+# into that step alone). Build and tests, which run repo code, are offline.
+# v5: the network step runs the dependency plugin at a pinned version (a POM may not configure it).
+trigger:
+  branches:
+    include: [main]
+pr:
+  branches:
+    include: [main]
+parameters:
+  - name: sonarProjectKey   # override at queue time to analyse into another project
+    type: string
+    default: {{PROJECT_KEY}}
+pool:
+  vmImage: ubuntu-latest
+variables:
+  - group: sonarqube   # provides SONAR_HOST_URL, SONAR_SCANNER and SONAR_TOKEN (Key Vault)
+steps:
+  - script: mvn -B -q org.apache.maven.plugins:maven-dependency-plugin:3.7.0:go-offline
+    displayName: Resolve dependencies
+  - script: mvn -B -q -o verify && mvn -B -q -o dependency:build-classpath -Dmdep.pathSeparator=, -Dmdep.outputFile=target/sonar-libs.txt
+    displayName: Build and unit tests with JaCoCo coverage
+  - script: $(SONAR_SCANNER) --sonar-host-url=$(SONAR_HOST_URL) --sonar-project-key=${{ parameters.sonarProjectKey }} --sonar-sources=src/main/java $([ -d target/test-classes ] && echo "--sonar-tests=src/test/java -Dsonar.java.test.binaries=target/test-classes") -Dsonar.java.binaries=target/classes -Dsonar.java.libraries="$(cat target/sonar-libs.txt)" -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
+    displayName: SonarQube analysis
+    env:
+      SONAR_TOKEN: $(SONAR_TOKEN)

@@ -1,0 +1,11 @@
+# payments team pipeline (hand-written, 2024)
+trigger: [main]
+pool:
+  vmImage: ubuntu-latest
+steps:
+  - script: python -m pip install -q -r requirements.txt pytest-cov pysonar
+    displayName: Install
+  - script: python -m pytest -q --cov=payments --cov-report=xml:coverage.xml tests
+    displayName: Test
+  - script: pysonar --sonar-host-url=$(SONAR_HOST_URL) --sonar-token=$(SONAR_TOKEN)
+    displayName: Sonar

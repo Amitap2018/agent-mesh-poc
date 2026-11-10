@@ -1,0 +1,29 @@
+# Managed by agent-mesh onboarding (org template: python-sonar v4)
+# Network: only "Download dependencies" (wheels only, runs no repo code) and "SonarQube analysis"
+# (org-owned scanner, token mapped into that step alone). Everything that runs repo code is offline.
+trigger:
+  branches:
+    include: [main]
+pr:
+  branches:
+    include: [main]
+parameters:
+  - name: sonarProjectKey   # override at queue time to analyse into another project
+    type: string
+    default: {{PROJECT_KEY}}
+pool:
+  vmImage: ubuntu-latest
+variables:
+  - group: sonarqube   # provides SONAR_HOST_URL, SONAR_SCANNER and SONAR_TOKEN (Key Vault)
+steps:
+  - script: |-
+      python -m venv .venv && .venv/bin/python -m pip download -q --only-binary=:all: -d .wheels {{DEPS}} pytest pytest-cov
+    displayName: Download dependencies
+  - script: .venv/bin/python -m pip install -q --no-index --find-links .wheels {{INSTALL}} pytest pytest-cov
+    displayName: Install dependencies
+  - script: .venv/bin/python -m pytest -q -p no:cacheprovider {{COV}} --cov-branch --cov-report=xml:coverage.xml {{TESTS}} || [ $? -eq 5 ]
+    displayName: Unit tests with coverage
+  - script: $(SONAR_SCANNER) --sonar-host-url=$(SONAR_HOST_URL) --sonar-project-key=${{ parameters.sonarProjectKey }}
+    displayName: SonarQube analysis
+    env:
+      SONAR_TOKEN: $(SONAR_TOKEN)

@@ -1,0 +1,49 @@
+# Managed by agent-mesh onboarding (org template: python-sonar v5, GitHub Actions flavour)
+# On a hosted runner, a step's `env:` does not isolate a secret: every step in a job shares one machine,
+# one user and one filesystem, so code a PR changes (its tests, its build) could read what a later step
+# is given. So the work is split into two jobs on two fresh runners:
+#   test     - runs the repo's code (install + tests) with no secrets at all, and uploads coverage.xml
+#   analyse  - never runs repo code: it checks the repo out as files, installs the org scanner outside
+#              the repo folder, and runs it with the token. The coverage report arrives as data.
+# pull_request (not pull_request_target) so forks never see secrets; minimal token permissions.
+name: sonar
+on:
+  push: {branches: [main]}
+  pull_request: {branches: [main]}
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Download dependencies
+        run: |-
+          python -m venv --clear .venv && .venv/bin/python -m pip download -q --only-binary=:all: -d .wheels {{DEPS}} pytest pytest-cov
+      - name: Install dependencies
+        run: .venv/bin/python -m pip install -q --no-index --find-links .wheels {{INSTALL}} pytest pytest-cov
+      - name: Unit tests with coverage
+        run: .venv/bin/python -m pytest -q -p no:cacheprovider {{COV}} --cov-branch --cov-report=xml:coverage.xml {{TESTS}} || [ $? -eq 5 ]
+      - uses: actions/upload-artifact@v4
+        with: {name: coverage, path: coverage.xml, if-no-files-found: error, retention-days: 3}
+  analyse:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0, persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: coverage}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Org scanner
+        working-directory: ${{ runner.temp }}
+        run: python -I -m pip install -q --target "$RUNNER_TEMP/scanner" pysonar==1.10.*
+      - name: SonarQube analysis
+        run: PYTHONPATH="$RUNNER_TEMP/scanner" PYTHONSAFEPATH=1 python -m pysonar_scanner --sonar-host-url="$SONAR_HOST_URL" --sonar-project-key={{PROJECT_KEY}}
+        env:
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

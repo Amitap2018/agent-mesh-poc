@@ -1,0 +1,1 @@
+"""warehouse-worker service."""

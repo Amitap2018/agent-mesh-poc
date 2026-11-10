@@ -1,0 +1,57 @@
+# agent-mesh configuration - PoC environment (single Linux host, air-gapped style)
+# The agents are identical in every environment; only the adapter blocks change.
+# See azure.yaml and onprem-k8s.yaml next to this file for the other deployment shapes.
+environment: poc-bench-b2
+python_version: "3.13"
+quality_gate: Acme Enterprise Way
+quality_profile: Sonar agentic AI
+
+sonar:
+  url: http://localhost:9000
+  scanner: /usr/local/bin/pysonar   # org-owned scanner on the agent image, not from the repo
+scm:
+  kind: local_git            # azure_repos | github | local_git
+  root: scm
+vault:
+  kind: file                 # azure_key_vault | hashicorp | env | file
+  path: vault
+llm:
+  provider: anthropic          # live model: Claude Sonnet 5.5 via the Anthropic API (re-test, 8 Nov)
+  model: claude-sonnet-5-5
+  base_url: https://api.anthropic.com
+  api_key_secret: anthropic-api-key   # read from the vault, never from the environment
+  allowed_hosts: [api.anthropic.com]
+  max_tokens_per_run: 1000000  # 3 batches x 1M = 3M tokens, under the $30 workspace cap
+  timeout: 300
+remediation:
+  llm_max_prs_per_repo: 40
+  llm_retries: 2
+sandbox:
+  enforce_no_egress: true
+
+criticality:                 # risk multiplier per path (who gets tests first)
+  "*auth*": 3
+  "*tax*": 3
+  "*invoice*": 3
+  "payments/*": 3
+  "assistant/guardrails.py": 3
+  "assistant/*": 2
+  "src/main/java/*": 2
+
+test_generator:
+  max_targets: 40
+  search_budget: 400
+verifier:
+  min_mutation_score: 0.6
+  max_mutants_per_file: 60
+approvals:
+  mode: simulated            # PoC only: say so explicitly; the default is human
+  # PoC stand-in for code-owner review: PRs with these labels merge once the Verifier passes.
+  auto_merge_labels: [onboarding, tests, remediation]
+  simulated_approver: code-owner-simulated
+  always_hold_labels: [needs-human-review]
+limits:
+  max_prs_per_run: 1200
+  parallel_repos: 3
+  only_repos: ["bench-py-3", "bench-py-4", "bench-java-2"]
+kill_switch_file: KILL

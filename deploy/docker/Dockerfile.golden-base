@@ -1,0 +1,16 @@
+# agent-mesh runner image built FROM an organisation's internal "golden" base image (air-gapped estates):
+# the base already carries Python 3.11+, JDK 21, Maven and git from the internal mirror, so this file adds
+# only the mesh itself and its pinned Python dependencies (from the internal PyPI mirror).
+ARG BASE=registry.internal.acme.example/golden/python-jdk:2026.10
+FROM ${BASE}
+ENV PYTHONDONTWRITEBYTECODE=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+COPY requirements.txt /app/requirements.txt
+RUN python3 -m pip install --no-cache-dir --break-system-packages -r /app/requirements.txt \
+ && python3 -c "import yaml, pysonar" && java -version && mvn -v && git --version && unshare --version
+COPY mesh /app/mesh
+ENV PYTHONPATH=/app
+RUN id -u mesh >/dev/null 2>&1 || useradd --uid 10001 --create-home mesh
+USER 10001
+WORKDIR /data
+ENTRYPOINT ["python3", "-m", "mesh"]
+CMD ["run", "--config", "/config/mesh.yaml", "--base-dir", "/data"]
