@@ -1,0 +1,46 @@
+{
+ "module": "tqdm/std.py",
+ "start_suite": "/tmp/mesh-pilot/tqdm-partial-suite.py",
+ "before": {
+  "unseen": {},
+  "full": {}
+ },
+ "after": {
+  "unseen": {
+   "coverage": 0.859,
+   "killed": 191,
+   "total": 244,
+   "invalid": 0,
+   "score": 0.783,
+   "deselected_failing": []
+  },
+  "seen": null,
+  "full": {
+   "coverage": 0.859,
+   "killed": 411,
+   "total": 489,
+   "invalid": 0,
+   "score": 0.84,
+   "deselected_failing": []
+  }
+ },
+ "loop": {
+  "rounds": [
+   {
+    "round": 1,
+    "train_mutants": 245,
+    "train_killed": 218,
+    "targeted": 27,
+    "proved_killed": 2,
+    "tests_kept": 2,
+    "tests_dropped": 17,
+    "equivalent_claimed": 2
+   }
+  ],
+  "equivalent": {
+   "tqdm._get_free_pos:4": "the smallest free slot always lies within range(len(positions)+1) by pigeonhole, so widening the range to len+2 never changes the min.",
+   "tqdm.update:4": "with `n == 0`, `self.last_print_n += n` adds zero, so changing `n < 0` to `n <= 0` cannot alter any state or output. (`test_kill_update_zero_does_not_touch_last_print_n` passes on both versions and on"
+  }
+ },
+ "llm_tokens": 37359
+}

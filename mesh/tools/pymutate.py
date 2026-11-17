@@ -17,6 +17,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zlib
 
 CMP_SWAP = {ast.Lt: ast.LtE, ast.LtE: ast.Lt, ast.Gt: ast.GtE, ast.GtE: ast.Gt,
             ast.Eq: ast.NotEq, ast.NotEq: ast.Eq, ast.In: ast.NotIn, ast.NotIn: ast.In,
@@ -61,6 +62,16 @@ def apply(kind, node, i):
         node.test = ast.UnaryOp(op=ast.Not(), operand=node.test)
 
 
+def describe(tree, src, mutated_tree, fname, pi, kind, line):
+    """A surviving mutant, with the original and the mutated code of the function's changed lines."""
+    import difflib
+    before = ast.unparse(dict(units(tree))[fname]).splitlines()
+    after = ast.unparse(dict(units(mutated_tree))[fname]).splitlines()
+    diff = [l for l in difflib.unified_diff(before, after, lineterm="", n=0) if l[:1] in "+-" and l[:3] not in ("+++", "---")]
+    return {"id": "%s:%d" % (fname, pi), "function": fname, "line": line, "mutation": kind,
+            "source_line": src.splitlines()[line - 1].strip()[:160], "change": diff[:6]}
+
+
 def units(tree):
     """(qualified name, node) for top-level functions and methods of top-level classes."""
     out = []
@@ -91,6 +102,13 @@ def main():
     if only:
         keep = {int(x) for x in only.split(",") if x}
         plan = [p for p in plan if p[3] in keep]
+    split = os.environ.get("PYMUTATE_SPLIT")           # "train" / "test": a fixed half of the mutants each
+    if split:
+        plan = [p for p in plan if (zlib.crc32(("%s:%d" % (p[0], p[1])).encode()) % 2 == 0) == (split == "train")]
+    ids = os.environ.get("PYMUTATE_ONLY")               # "Unit:point,..." - re-check specific mutants
+    if ids:
+        want = set(ids.split(","))
+        plan = [p for p in plan if "%s:%d" % (p[0], p[1]) in want]
     rng = random.Random(7)
     if len(plan) > int(max_mut):
         plan = sorted(rng.sample(plan, int(max_mut)), key=lambda x: (x[0], x[1]))
@@ -121,7 +139,7 @@ def main():
             if rc == 1:                                  # a test failed: mutant killed
                 killed += 1
             elif rc == 0:
-                survivors.append({"function": fname, "line": line, "mutation": kind})
+                survivors.append(describe(tree, src, t, fname, pi, kind, line))
             else:                                        # collection/usage error: not a valid mutant
                 invalid += 1
     finally:

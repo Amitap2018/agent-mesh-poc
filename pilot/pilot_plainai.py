@@ -44,6 +44,7 @@ def run_tests(sandbox, wd):
 
 
 def failing_ids(output):
+    output = re.sub(r"\x1b\[[0-9;]*m", "", output)          # some projects force colour
     return sorted(set(re.findall(r"^FAILED (\S+)", output, re.M)) |
                   set(re.findall(r"^ERROR (\S+)", output, re.M)))
 

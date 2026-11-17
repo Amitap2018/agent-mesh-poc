@@ -25,7 +25,7 @@ FOCUS_LIMIT = 30000          # characters; larger files are sent as a focused vi
 
 
 def failed_ids(output):
-    return sorted(set(re.findall(r"^(?:FAILED|ERROR) (\S+?)(?: - .*)?$", output, re.M)))
+    return sorted(set(re.findall(r"^(?:FAILED|ERROR) (\S+?)(?: - .*)?$", re.sub(r"\x1b\[[0-9;]*m", "", output), re.M)))
 
 
 def remove_tests(src, names):

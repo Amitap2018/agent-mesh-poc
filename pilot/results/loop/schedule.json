@@ -1,0 +1,76 @@
+{
+ "module": "schedule/__init__.py",
+ "start_suite": "/tmp/mesh-pilot/schedule-plain/work/tests_plain/test_suite.py",
+ "before": {
+  "unseen": {
+   "coverage": 0.943,
+   "killed": 116,
+   "total": 131,
+   "invalid": 0,
+   "score": 0.885,
+   "deselected_failing": []
+  },
+  "full": {
+   "coverage": 0.943,
+   "killed": 227,
+   "total": 254,
+   "invalid": 0,
+   "score": 0.894,
+   "deselected_failing": []
+  }
+ },
+ "after": {
+  "unseen": {
+   "coverage": 0.943,
+   "killed": 116,
+   "total": 131,
+   "invalid": 0,
+   "score": 0.885,
+   "deselected_failing": []
+  },
+  "seen": {
+   "coverage": 0.943,
+   "killed": 114,
+   "total": 123,
+   "invalid": 0,
+   "score": 0.927,
+   "deselected_failing": []
+  },
+  "full": {
+   "coverage": 0.943,
+   "killed": 230,
+   "total": 254,
+   "invalid": 0,
+   "score": 0.906,
+   "deselected_failing": []
+  }
+ },
+ "loop": {
+  "rounds": [
+   {
+    "round": 1,
+    "train_mutants": 123,
+    "train_killed": 111,
+    "targeted": 12,
+    "proved_killed": 3,
+    "tests_kept": 3,
+    "tests_dropped": 10,
+    "equivalent_claimed": 1
+   },
+   {
+    "round": 2,
+    "train_mutants": 123,
+    "train_killed": 114,
+    "targeted": 8,
+    "proved_killed": 0,
+    "tests_kept": 0,
+    "tests_dropped": 9,
+    "equivalent_claimed": 0
+   }
+  ],
+  "equivalent": {
+   "Job.at:31": "the `elif self.unit == \"minutes\"` branch only sets hour and minute to 0, which the parsing step already sets for minute jobs, and `at()` rejects every other unit before this point, so negating the con"
+  }
+ },
+ "llm_tokens": 30298
+}

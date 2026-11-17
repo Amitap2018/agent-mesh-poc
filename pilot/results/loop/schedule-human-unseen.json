@@ -1,0 +1,18 @@
+{
+ "module": "schedule/__init__.py",
+ "approach": "project's own tests",
+ "quality": {
+  "module": "schedule/__init__.py",
+  "tests": [
+   "test_schedule.py"
+  ],
+  "deselected_failing": [],
+  "coverage": 0.94,
+  "mutation": {
+   "total": 131,
+   "killed": 111,
+   "invalid": 0,
+   "score": 0.847
+  }
+ }
+}
