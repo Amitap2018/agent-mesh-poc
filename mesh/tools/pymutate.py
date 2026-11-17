@@ -87,6 +87,10 @@ def main():
             continue
         for pi, (kind, node, i) in enumerate(mutation_points(f)):
             plan.append((q, pi, kind, node.lineno))
+    only = os.environ.get("PYMUTATE_LINES")            # PR review: mutate only the changed lines
+    if only:
+        keep = {int(x) for x in only.split(",") if x}
+        plan = [p for p in plan if p[3] in keep]
     rng = random.Random(7)
     if len(plan) > int(max_mut):
         plan = sorted(rng.sample(plan, int(max_mut)), key=lambda x: (x[0], x[1]))

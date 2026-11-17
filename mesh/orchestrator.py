@@ -22,6 +22,8 @@ from .agents.governance import GovernanceAgent
 from .agents.onboarding import OnboardingAgent
 from .agents.remediation import RemediationAgent
 from .agents.test_generator import TestGeneratorAgent
+from .agents.test_maintainer import TestMaintainerAgent
+from .agents.pr_reviewer import PRReviewerAgent
 from .agents.verifier import VerifierAgent
 from .state import State
 
@@ -60,7 +62,8 @@ class Orchestrator:
         self.agents = {a.name: a for a in (DiscoveryAgent(self.ctx), OnboardingAgent(self.ctx),
                                            CoverageAnalystAgent(self.ctx), TestGeneratorAgent(self.ctx),
                                            RemediationAgent(self.ctx), VerifierAgent(self.ctx),
-                                           GovernanceAgent(self.ctx))}
+                                           GovernanceAgent(self.ctx), TestMaintainerAgent(self.ctx),
+                                           PRReviewerAgent(self.ctx))}
         self.pr_count = 0
         self.lock = threading.Lock()
 
@@ -249,6 +252,56 @@ class Orchestrator:
         return self.run_dir
 
     # ------------------------------------------------------------- approvals
+    def review_prs(self):
+        """Posts the test check on every open PR people opened (not the mesh's own, which the Verifier checks),
+        once per head commit. Advice only: nothing is approved, blocked or edited."""
+        if not self.cfg.get("pr_review", {}).get("enabled", True):
+            return []
+        seen = self.state.data.setdefault("pr_reviews", {})
+        results = []
+        for pr in self.ctx.scm.open_prs():
+            if "ai-generated" in pr.get("labels", []):
+                continue
+            key = "%s#%d" % (pr["repo"], pr["id"])
+            try:
+                if seen.get(key) and seen[key] == self.ctx.scm.pr_head(pr):
+                    results.append({"pr": key, "outcome": "already reviewed at %s" % seen[key][:12]})
+                    continue
+                body, findings, head = self.agents["pr-reviewer"].review(pr)
+            except Exception as e:       # one PR that cannot be checked out must not stop the others
+                self.audit("pr_review.failed", repo=pr["repo"], pr=pr["id"], error=str(e)[:300])
+                results.append({"pr": key, "outcome": "failed: %s" % str(e)[:120]})
+                continue
+            seen[key] = head
+            results.append({"pr": key, "outcome": "commented",
+                            "caught": "%d/%d" % (sum(f["caught"] for f in findings),
+                                                 sum(f["mutants"] for f in findings))})
+        self.state.save()
+        return results
+
+    def maintain(self):
+        """Re-checks the mesh's own tests on every scanned repo against what changed on main since the last
+        check, and opens a test-maintenance PR where needed (always for a person to review). Safe to repeat."""
+        done = self.state.data.setdefault("maintained", {})
+        results = []
+        for item in self.agents["discovery"].run():
+            if item["status"] != "scanned" or item.get("build") != "python":
+                continue
+            base = done.get(item["repo"], "HEAD~1")
+            pr, findings = self.agents["test-maintainer"].run(item, base)
+            outcome = "nothing to do" if not findings else "reported" if not pr else "PR #%d" % pr["id"]
+            if pr and not pr.get("existing"):
+                verdict, _ = self.agents["verifier"].verify(pr, item, "test-maintenance")
+                merged = self.decide(pr, verdict, item, "test-maintenance")
+                outcome = "PR #%d: %s" % (pr["id"], "merged" if merged else
+                                          "rejected by Verifier" if verdict != "pass" else "awaiting review")
+            if item.get("main_sha"):
+                done[item["repo"]] = item["main_sha"]
+            results.append({"repo": item["repo"], "outcome": outcome, "findings": findings})
+        self.state.data["maintenance"] = results
+        self.state.save()
+        return results
+
     def auto_merge_on(self, repo):
         """approvals.auto_merge: true/false, or {enabled, repos: [names or globs], exclude: [...]}. Default on,
         as before: merging still needs a CODEOWNERS approval of the exact commit and green checks."""

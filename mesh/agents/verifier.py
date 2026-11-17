@@ -134,6 +134,22 @@ class VerifierAgent(Agent):
                         checks.append(("mutation score %s: %s (min %.0f%%)" % (
                             f, "n/a" if r.get("score") is None else "%.0f%%" % (100 * r["score"]), 100 * thr),
                             r.get("score") is not None and r["score"] >= thr))
+                elif kind == "test-maintenance":
+                    # repaired suites need not raise coverage (an out-of-date test is replaced, a flaky one
+                    # parked), but the suite must be green and stable, and any regenerated test must catch bugs
+                    before, after = main["measures"].get("coverage") or 0.0, m.get("coverage") or 0.0
+                    evidence["coverage_before_after"] = [before, after]
+                    checks.append(("suite green twice (no flaky tests)", self._stable(wd, item)))
+                    checks.append(("no new issues introduced", not new_issues))
+                    checks.append(("coverage not lower by more than 1 point (%.1f%% -> %.1f%%)" % (before, after),
+                                   after >= before - 1.0))
+                    mut = self._mutation(wd, item, pr)
+                    evidence["mutation"] = mut
+                    thr = self.ctx.cfg["verifier"]["min_mutation_score"]
+                    for f, r in mut.items():
+                        checks.append(("mutation score of regenerated tests %s: %s (min %.0f%%)" % (
+                            f, "n/a" if r.get("score") is None else "%.0f%%" % (100 * r["score"]), 100 * thr),
+                            r.get("score") is not None and r["score"] >= thr))
                 elif kind == "governance":
                     a, b = main["measures"].get("ncloc") or 0, m.get("ncloc") or 0
                     evidence["coverage_before_after"] = [main["measures"].get("coverage"), m.get("coverage")]

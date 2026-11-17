@@ -102,6 +102,14 @@ class LocalGitSCM:
         pr["reviews"].append({"reviewer": reviewer, "verdict": verdict, "evidence": evidence})
         self._save(pr)
 
+    def pr_head(self, pr):
+        return git(self.remote(pr["repo"]), "rev-parse", pr["branch"]).strip()
+
+    def comment(self, pr, body):
+        pr.setdefault("comments", []).append(body)
+        if os.path.exists(os.path.join(self.pr_dir, "%d.json" % pr["id"])):
+            self._save(pr)
+
     def merge_pr(self, pr, approver):
         wd = self.clone(pr["repo"])
         git(wd, "fetch", "-q", "origin", pr["branch"])
@@ -284,6 +292,12 @@ class GitHubRepoSCM:
         self._call("POST", "/repos/%s/%s/issues/%d/comments" % (self.owner, pr["repo"], pr["id"]),
                    {"body": "\n".join(lines)})
         pr["reviews"].append({"reviewer": reviewer, "verdict": verdict, "evidence": evidence})
+
+    def pr_head(self, pr):
+        return self._call("GET", "/repos/%s/%s/pulls/%d" % (self.owner, pr["repo"], pr["id"]))["head"]["sha"]
+
+    def comment(self, pr, body):
+        self._call("POST", "/repos/%s/%s/issues/%d/comments" % (self.owner, pr["repo"], pr["id"]), {"body": body})
 
     def code_owners(self, repo):
         return LocalGitSCM.code_owners(self, repo)
