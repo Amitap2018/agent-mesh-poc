@@ -1,0 +1,219 @@
+{
+ "library": "schedule",
+ "module": "schedule/__init__.py",
+ "window": [
+  "2dcb5833cd",
+  "1173f2820b",
+  "a38862005f",
+  "1b34599e98",
+  "3863effe15",
+  "a5036cffda",
+  "a171f1fa3f",
+  "010236b4d6",
+  "3eac646a8d",
+  "c883af0229"
+ ],
+ "start": "82a43db1b9",
+ "starting_suite": {
+  "tests": 105,
+  "skipped": [],
+  "env_errors": null,
+  "engine_errors": null,
+  "files": [
+   "tests_mesh/test_mesh_suite.py"
+  ],
+  "reverse": true,
+  "seconds": 13
+ },
+ "steps": [
+  {
+   "commit": "2dcb5833cd",
+   "subject": "UNDO: Timezone bugfixes (#623)",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 17,
+    "findings": [
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_move_to_next_weekday_helpers",
+      "case": "removed",
+      "detail": "uses _move_to_next_weekday, _weekday_index, which no longer exists",
+      "source": "schedule/__init__.py"
+     }
+    ],
+    "pr": {
+     "title": "Test maintenance: 1 generated test(s) after changes to main",
+     "body": "Generated tests failed on main after changes between `9747a4b81cf4` and `372a0ffdaf94`.\n\n| Test | Case | Why |\n|---|---|---|\n| `tests_mesh/test_mesh_suite.py::test_move_to_next_weekday_helpers` | removed | uses _move_to_next_weekday, _weekday_index, which no longer exists |\n\n**changed**: the old test is removed and 0 new test(s) pin the code as it is now. Please check the new expectations: if the change was intended, approve; if it is a regression, reject this PR and fix the code instead.\n**flaky**: quarantined with a skip marker and the evidence.\n**removed**: the code it tested is gone.\n**unrelated** and **human-written** failures are only reported; nothing was edited for them.",
+     "labels": [
+      "ai-generated",
+      "test-maintenance",
+      "needs-human-review"
+     ]
+    }
+   }
+  },
+  {
+   "commit": "1173f2820b",
+   "subject": "UNDO: Add support for 3.12 (#606)",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 14,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "a38862005f",
+   "subject": "UNDO: Improved timezones handling in next_run (#604)",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 14,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "1b34599e98",
+   "subject": "UNDO: Fix bug where schedule was off when using .at with timezone (#583)",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 14,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "3863effe15",
+   "subject": "UNDO: Do not crash repr on partially constructed job (#569)",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 19,
+    "findings": [
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_repr_before_do",
+      "case": "changed",
+      "detail": "exercises Job.__repr__, changed since the last check",
+      "source": "schedule/__init__.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_repr_plural_and_latest",
+      "case": "changed",
+      "detail": "exercises Job.__repr__, changed since the last check",
+      "source": "schedule/__init__.py"
+     }
+    ],
+    "pr": {
+     "title": "Test maintenance: 2 generated test(s) after changes to main",
+     "body": "Generated tests failed on main after changes between `da56af809aea` and `1e326145456d`.\n\n| Test | Case | Why |\n|---|---|---|\n| `tests_mesh/test_mesh_suite.py::test_repr_before_do` | changed | exercises Job.__repr__, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_repr_plural_and_latest` | changed | exercises Job.__repr__, changed since the last check |\n\n**changed**: the old test is removed and 0 new test(s) pin the code as it is now. Please check the new expectations: if the change was intended, approve; if it is a regression, reject this PR and fix the code instead.\n**flaky**: quarantined with a skip marker and the evidence.\n**removed**: the code it tested is gone.\n**unrelated** and **human-written** failures are only reported; nothing was edited for them.",
+     "labels": [
+      "ai-generated",
+      "test-maintenance",
+      "needs-human-review"
+     ]
+    }
+   }
+  },
+  {
+   "commit": "a5036cffda",
+   "subject": "UNDO: Remove redundant class object inheritance (#536)",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 15,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "a171f1fa3f",
+   "subject": "UNDO: Support python 3.10 and 3.11, drop python 3.6 (#575)",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 14,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "010236b4d6",
+   "subject": "UNDO: Make implicit optional explicit (#567)",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 14,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "3eac646a8d",
+   "subject": "UNDO: Add timezone support for .at() (#517)",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 13,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "c883af0229",
+   "subject": "UNDO: Get next run by tag (#463)",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 22,
+    "findings": [
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_module_next_run_and_idle_seconds",
+      "case": "changed",
+      "detail": "exercises next_run, changed since the last check",
+      "source": "schedule/__init__.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_next_run_is_minimum",
+      "case": "removed",
+      "detail": "uses Scheduler.get_next_run, which no longer exists",
+      "source": "schedule/__init__.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_next_run_none_when_empty",
+      "case": "removed",
+      "detail": "uses Scheduler.get_next_run, which no longer exists",
+      "source": "schedule/__init__.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_next_run_with_tag",
+      "case": "removed",
+      "detail": "uses Scheduler.get_next_run, which no longer exists",
+      "source": "schedule/__init__.py"
+     }
+    ],
+    "pr": {
+     "title": "Test maintenance: 4 generated test(s) after changes to main",
+     "body": "Generated tests failed on main after changes between `c3a1b03c3c53` and `eccb484858cb`.\n\n| Test | Case | Why |\n|---|---|---|\n| `tests_mesh/test_mesh_suite.py::test_module_next_run_and_idle_seconds` | changed | exercises next_run, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_next_run_is_minimum` | removed | uses Scheduler.get_next_run, which no longer exists |\n| `tests_mesh/test_mesh_suite.py::test_next_run_none_when_empty` | removed | uses Scheduler.get_next_run, which no longer exists |\n| `tests_mesh/test_mesh_suite.py::test_next_run_with_tag` | removed | uses Scheduler.get_next_run, which no longer exists |\n\n**changed**: the old test is removed and 1 new test(s) pin the code as it is now. Please check the new expectations: if the change was intended, approve; if it is a regression, reject this PR and fix the code instead.\n**flaky**: quarantined with a skip marker and the evidence.\n**removed**: the code it tested is gone.\n**unrelated** and **human-written** failures are only reported; nothing was edited for them.",
+     "labels": [
+      "ai-generated",
+      "test-maintenance",
+      "needs-human-review"
+     ]
+    }
+   }
+  }
+ ]
+}

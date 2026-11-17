@@ -1,0 +1,272 @@
+{
+ "library": "tqdm",
+ "module": "tqdm/std.py",
+ "window": [
+  "5dcb022b55",
+  "4664b5701e",
+  "426a0988a1",
+  "9f92bc6439",
+  "494372e2be",
+  "90f59704b5",
+  "ef15578141",
+  "74ff9929df",
+  "55156ce4be",
+  "4b3395272d"
+ ],
+ "start": "9cf5a12b1f",
+ "starting_suite": {
+  "tests": 169,
+  "skipped": [],
+  "env_errors": null,
+  "engine_errors": null,
+  "files": [
+   "tests_mesh/test_mesh_suite.py"
+  ],
+  "reverse": true,
+  "seconds": 12
+ },
+ "steps": [
+  {
+   "commit": "5dcb022b55",
+   "subject": "UNDO: minor syntax update",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 28,
+    "findings": [
+     {
+      "test": "tests/tests_version.py::test_version",
+      "case": "human-written",
+      "detail": "reported only"
+     }
+    ],
+    "pr": null
+   }
+  },
+  {
+   "commit": "4664b5701e",
+   "subject": "UNDO: minor tidy",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 27,
+    "findings": [
+     {
+      "test": "tests/tests_version.py::test_version",
+      "case": "human-written",
+      "detail": "reported only"
+     }
+    ],
+    "pr": null
+   }
+  },
+  {
+   "commit": "426a0988a1",
+   "subject": "UNDO: Treat inf total as unknown in reset() too",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 33,
+    "findings": [
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_reset",
+      "case": "changed",
+      "detail": "exercises tqdm.reset, changed since the last check",
+      "source": "tqdm/std.py"
+     },
+     {
+      "test": "tests/tests_version.py::test_version",
+      "case": "human-written",
+      "detail": "reported only"
+     }
+    ],
+    "pr": {
+     "title": "Test maintenance: 1 generated test(s) after changes to main",
+     "body": "Generated tests failed on main after changes between `0c50e8526cf0` and `bdb906785462`.\n\n| Test | Case | Why |\n|---|---|---|\n| `tests_mesh/test_mesh_suite.py::test_reset` | changed | exercises tqdm.reset, changed since the last check |\n| `tests/tests_version.py::test_version` | human-written | reported only |\n\n**changed**: the old test is removed and 17 new test(s) pin the code as it is now. Please check the new expectations: if the change was intended, approve; if it is a regression, reject this PR and fix the code instead.\n**flaky**: quarantined with a skip marker and the evidence.\n**removed**: the code it tested is gone.\n**unrelated** and **human-written** failures are only reported; nothing was edited for them.",
+     "labels": [
+      "ai-generated",
+      "test-maintenance",
+      "needs-human-review"
+     ]
+    }
+   }
+  },
+  {
+   "commit": "9f92bc6439",
+   "subject": "UNDO: remove unnecessary comments",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 34,
+    "findings": [
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_format_meter_inf_total_treated_as_unknown",
+      "case": "changed",
+      "detail": "exercises tqdm.format_meter, changed since the last check",
+      "source": "tqdm/std.py"
+     },
+     {
+      "test": "tests/tests_version.py::test_version",
+      "case": "human-written",
+      "detail": "reported only"
+     }
+    ],
+    "pr": {
+     "title": "Test maintenance: 1 generated test(s) after changes to main",
+     "body": "Generated tests failed on main after changes between `1990977b2aeb` and `eba31bc95ebc`.\n\n| Test | Case | Why |\n|---|---|---|\n| `tests_mesh/test_mesh_suite.py::test_format_meter_inf_total_treated_as_unknown` | changed | exercises tqdm.format_meter, changed since the last check |\n| `tests/tests_version.py::test_version` | human-written | reported only |\n\n**changed**: the old test is removed and 11 new test(s) pin the code as it is now. Please check the new expectations: if the change was intended, approve; if it is a regression, reject this PR and fix the code instead.\n**flaky**: quarantined with a skip marker and the evidence.\n**removed**: the code it tested is gone.\n**unrelated** and **human-written** failures are only reported; nothing was edited for them.",
+     "labels": [
+      "ai-generated",
+      "test-maintenance",
+      "needs-human-review"
+     ]
+    }
+   }
+  },
+  {
+   "commit": "494372e2be",
+   "subject": "UNDO: Fix AttributeError in `close()` on failed `__init__`",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 28,
+    "findings": [
+     {
+      "test": "tests/tests_version.py::test_version",
+      "case": "human-written",
+      "detail": "reported only"
+     }
+    ],
+    "pr": null
+   }
+  },
+  {
+   "commit": "90f59704b5",
+   "subject": "UNDO: minor tidy",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 29,
+    "findings": [
+     {
+      "test": "tests/tests_version.py::test_version",
+      "case": "human-written",
+      "detail": "reported only"
+     }
+    ],
+    "pr": null
+   }
+  },
+  {
+   "commit": "ef15578141",
+   "subject": "UNDO: fix: handle total=inf in format_meter to avoid OverflowError",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 29,
+    "findings": [
+     {
+      "test": "tests/tests_version.py::test_version",
+      "case": "human-written",
+      "detail": "reported only"
+     }
+    ],
+    "pr": null
+   }
+  },
+  {
+   "commit": "74ff9929df",
+   "subject": "UNDO: fix: prevent tqdm.write from crashing when sys.stdout is none",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 33,
+    "findings": [
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_write_stdout_none",
+      "case": "changed",
+      "detail": "exercises tqdm.external_write_mode, tqdm.write, changed since the last check",
+      "source": "tqdm/std.py"
+     },
+     {
+      "test": "tests/tests_version.py::test_version",
+      "case": "human-written",
+      "detail": "reported only"
+     }
+    ],
+    "pr": {
+     "title": "Test maintenance: 1 generated test(s) after changes to main",
+     "body": "Generated tests failed on main after changes between `2e35ad8b201d` and `3cd27716e6bc`.\n\n| Test | Case | Why |\n|---|---|---|\n| `tests_mesh/test_mesh_suite.py::test_write_stdout_none` | changed | exercises tqdm.external_write_mode, tqdm.write, changed since the last check |\n| `tests/tests_version.py::test_version` | human-written | reported only |\n\n**changed**: the old test is removed and 1 new test(s) pin the code as it is now. Please check the new expectations: if the change was intended, approve; if it is a regression, reject this PR and fix the code instead.\n**flaky**: quarantined with a skip marker and the evidence.\n**removed**: the code it tested is gone.\n**unrelated** and **human-written** failures are only reported; nothing was edited for them.",
+     "labels": [
+      "ai-generated",
+      "test-maintenance",
+      "needs-human-review"
+     ]
+    }
+   }
+  },
+  {
+   "commit": "55156ce4be",
+   "subject": "UNDO: fix: apply disp_trim to all format_meter return paths (#1658)",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 36,
+    "findings": [
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_format_meter_bar_format_ncols_trim",
+      "case": "changed",
+      "detail": "exercises tqdm.format_meter, changed since the last check",
+      "source": "tqdm/std.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_format_meter_no_total",
+      "case": "changed",
+      "detail": "exercises tqdm.format_meter, changed since the last check",
+      "source": "tqdm/std.py"
+     },
+     {
+      "test": "tests/tests_version.py::test_version",
+      "case": "human-written",
+      "detail": "reported only"
+     }
+    ],
+    "pr": {
+     "title": "Test maintenance: 2 generated test(s) after changes to main",
+     "body": "Generated tests failed on main after changes between `8609aa1dc113` and `708593ccedfd`.\n\n| Test | Case | Why |\n|---|---|---|\n| `tests_mesh/test_mesh_suite.py::test_format_meter_bar_format_ncols_trim` | changed | exercises tqdm.format_meter, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_format_meter_no_total` | changed | exercises tqdm.format_meter, changed since the last check |\n| `tests/tests_version.py::test_version` | human-written | reported only |\n\n**changed**: the old test is removed and 11 new test(s) pin the code as it is now. Please check the new expectations: if the change was intended, approve; if it is a regression, reject this PR and fix the code instead.\n**flaky**: quarantined with a skip marker and the evidence.\n**removed**: the code it tested is gone.\n**unrelated** and **human-written** failures are only reported; nothing was edited for them.",
+     "labels": [
+      "ai-generated",
+      "test-maintenance",
+      "needs-human-review"
+     ]
+    }
+   }
+  },
+  {
+   "commit": "4b3395272d",
+   "subject": "UNDO: revert accidental change to `tqdm(ascii)` default",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 27,
+    "findings": [
+     {
+      "test": "tests/tests_version.py::test_version",
+      "case": "human-written",
+      "detail": "reported only"
+     }
+    ],
+    "pr": null
+   }
+  }
+ ]
+}

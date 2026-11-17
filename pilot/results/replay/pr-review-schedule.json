@@ -1,0 +1,561 @@
+{
+ "library": "schedule",
+ "module": "schedule/__init__.py",
+ "window": [
+  "1849e01652",
+  "0bab53ea7f",
+  "8a944c845f",
+  "4a3b1a4916",
+  "72ce930373",
+  "c883af0229",
+  "3eac646a8d",
+  "010236b4d6",
+  "a171f1fa3f",
+  "a5036cffda",
+  "3863effe15",
+  "1b34599e98",
+  "a38862005f",
+  "1173f2820b",
+  "2dcb5833cd"
+ ],
+ "start": "ede2294c1a",
+ "starting_suite": {
+  "tests": 14,
+  "skipped": [],
+  "env_errors": null,
+  "engine_errors": null,
+  "files": [
+   "tests/test_schedule_agent.py",
+   "tests/test_schedule_agent2.py",
+   "tests/test_schedule_agent3.py"
+  ],
+  "reverse": false,
+  "seconds": 15
+ },
+ "steps": [
+  {
+   "commit": "1849e01652",
+   "subject": "Add execute until functionality (#195)",
+   "review": {
+    "seconds": 29,
+    "comment": "**agent-mesh test check** for `5dceeeb2eea3`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `schedule/__init__.py` | 84 | none | 22 | 20 (91%) |\n\n**20 of 22 planted bugs caught (91%).**\n\nBugs the tests let through (each would ship unnoticed):\n\n- `schedule/__init__.py` line 607 in `Job.until`: comparison flipped (e.g. < to <=), `if self.cancel_after < datetime.datetime.now():`\n- `schedule/__init__.py` line 755 in `Job._decode_datetimestr`: returns None instead, `return None`\n\nA test that fails on these changes would close the gap. This comment is advice only; it does not block the merge.",
+    "findings": [
+     {
+      "file": "schedule/__init__.py",
+      "changed": 84,
+      "uncovered": [],
+      "mutants": 22,
+      "caught": 20,
+      "survivors": [
+       {
+        "id": "Job.until:4",
+        "function": "Job.until",
+        "line": 607,
+        "mutation": "cmp",
+        "source_line": "if self.cancel_after < datetime.datetime.now():",
+        "change": [
+         "-    if self.cancel_after < datetime.datetime.now():",
+         "+    if self.cancel_after <= datetime.datetime.now():"
+        ],
+        "code": "if self.cancel_after < datetime.datetime.now():"
+       },
+       {
+        "id": "Job._decode_datetimestr:0",
+        "function": "Job._decode_datetimestr",
+        "line": 755,
+        "mutation": "ret",
+        "source_line": "return None",
+        "change": [],
+        "code": "return None"
+       }
+      ]
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 13,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "0bab53ea7f",
+   "subject": "Split up Github Actions (#442)",
+   "review": {
+    "seconds": 13,
+    "comment": "**agent-mesh test check** for `6f47ace1f4e6`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `schedule/__init__.py` | 1 | none | 0 | n/a |\n",
+    "findings": [
+     {
+      "file": "schedule/__init__.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 12,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "8a944c845f",
+   "subject": "Update __init__.py (#469)",
+   "review": {
+    "seconds": 13,
+    "comment": "**agent-mesh test check** for `7035fe31c4fc`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `docs/conf.py` | 2 | 69, 71 | 0 | n/a |\n| `schedule/__init__.py` | 1 | none | 0 | n/a |\n",
+    "findings": [
+     {
+      "file": "docs/conf.py",
+      "changed": 2,
+      "uncovered": [
+       69,
+       71
+      ],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "schedule/__init__.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 12,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "4a3b1a4916",
+   "subject": "Fix the re pattern of the 'days' (#506)",
+   "review": {
+    "seconds": 13,
+    "comment": "**agent-mesh test check** for `91b94c7c478c`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `schedule/__init__.py` | 1 | none | 1 | 1 (100%) |\n\n**1 of 1 planted bugs caught (100%).**",
+    "findings": [
+     {
+      "file": "schedule/__init__.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 1,
+      "caught": 1,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 12,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "72ce930373",
+   "subject": "Fix wrong formatting in docstring (#479)",
+   "review": {
+    "seconds": 13,
+    "comment": "**agent-mesh test check** for `572cdb7a46a9`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `schedule/__init__.py` | 1 | none | 0 | n/a |\n",
+    "findings": [
+     {
+      "file": "schedule/__init__.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 12,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "c883af0229",
+   "subject": "Get next run by tag (#463)",
+   "review": {
+    "seconds": 17,
+    "comment": "**agent-mesh test check** for `410633b64e39`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `schedule/__init__.py` | 11 | none | 4 | 3 (75%) |\n\n**3 of 4 planted bugs caught (75%).**\n\nBugs the tests let through (each would ship unnoticed):\n\n- `schedule/__init__.py` line 191 in `Scheduler.get_next_run`: returns None instead, `return None`\n\nA test that fails on these changes would close the gap. This comment is advice only; it does not block the merge.",
+    "findings": [
+     {
+      "file": "schedule/__init__.py",
+      "changed": 11,
+      "uncovered": [],
+      "mutants": 4,
+      "caught": 3,
+      "survivors": [
+       {
+        "id": "Scheduler.get_next_run:4",
+        "function": "Scheduler.get_next_run",
+        "line": 191,
+        "mutation": "ret",
+        "source_line": "return None",
+        "change": [],
+        "code": "return None"
+       }
+      ]
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 12,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "3eac646a8d",
+   "subject": "Add timezone support for .at() (#517)",
+   "review": {
+    "seconds": 18,
+    "comment": "**agent-mesh test check** for `32585ff51ec9`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `schedule/__init__.py` | 21 | none | 6 | 6 (100%) |\n\n**6 of 6 planted bugs caught (100%).**",
+    "findings": [
+     {
+      "file": "schedule/__init__.py",
+      "changed": 21,
+      "uncovered": [],
+      "mutants": 6,
+      "caught": 6,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 13,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "010236b4d6",
+   "subject": "Make implicit optional explicit (#567)",
+   "review": {
+    "seconds": 15,
+    "comment": "**agent-mesh test check** for `d6bf71fcf2a0`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `schedule/__init__.py` | 2 | none | 0 | n/a |\n",
+    "findings": [
+     {
+      "file": "schedule/__init__.py",
+      "changed": 2,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 13,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "a171f1fa3f",
+   "subject": "Support python 3.10 and 3.11, drop python 3.6 (#575)",
+   "review": {
+    "seconds": 15,
+    "comment": "**agent-mesh test check** for `4c341841c642`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `docs/conf.py` | 1 | 78 | 0 | n/a |\n| `schedule/__init__.py` | 1 | none | 0 | n/a |\n",
+    "findings": [
+     {
+      "file": "docs/conf.py",
+      "changed": 1,
+      "uncovered": [
+       78
+      ],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "schedule/__init__.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 15,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "a5036cffda",
+   "subject": "Remove redundant class object inheritance (#536)",
+   "review": {
+    "seconds": 15,
+    "comment": "**agent-mesh test check** for `eb0ed8a8b785`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `schedule/__init__.py` | 3 | none | 0 | n/a |\n",
+    "findings": [
+     {
+      "file": "schedule/__init__.py",
+      "changed": 3,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 14,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "3863effe15",
+   "subject": "Do not crash repr on partially constructed job (#569)",
+   "review": {
+    "seconds": 20,
+    "comment": "**agent-mesh test check** for `034c7186f277`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `schedule/__init__.py` | 6 | none | 7 | 7 (100%) |\n\n**7 of 7 planted bugs caught (100%).**",
+    "findings": [
+     {
+      "file": "schedule/__init__.py",
+      "changed": 6,
+      "uncovered": [],
+      "mutants": 7,
+      "caught": 7,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 14,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "1b34599e98",
+   "subject": "Fix bug where schedule was off when using .at with timezone (#583)",
+   "review": {
+    "seconds": 15,
+    "comment": "**agent-mesh test check** for `5b0222e1d74d`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `docs/conf.py` | 2 | 69, 71 | 0 | n/a |\n| `schedule/__init__.py` | 1 | none | 1 | 0 (0%) |\n\n**0 of 1 planted bugs caught (0%).**\n\nBugs the tests let through (each would ship unnoticed):\n\n- `schedule/__init__.py` line 768 in `Job._schedule_next_run`: comparison flipped (e.g. < to <=), `and self.next_run.time() > now.time()`\n\nA test that fails on these changes would close the gap. This comment is advice only; it does not block the merge.",
+    "findings": [
+     {
+      "file": "docs/conf.py",
+      "changed": 2,
+      "uncovered": [
+       69,
+       71
+      ],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "schedule/__init__.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 1,
+      "caught": 0,
+      "survivors": [
+       {
+        "id": "Job._schedule_next_run:51",
+        "function": "Job._schedule_next_run",
+        "line": 768,
+        "mutation": "cmp",
+        "source_line": "and self.next_run.time() > now.time()",
+        "change": [
+         "-            if self.unit == 'days' and self.next_run.time() > now.time() and (self.interval == 1):",
+         "+            if self.unit == 'days' and self.next_run.time() >= now.time() and (self.interval == 1):"
+        ],
+        "code": "and self.next_run.time() > now.time()"
+       }
+      ]
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 14,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "a38862005f",
+   "subject": "Improved timezones handling in next_run (#604)",
+   "review": {
+    "seconds": 33,
+    "comment": "**agent-mesh test check** for `304cc0f97b3a`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `docs/conf.py` | 2 | 69, 71 | 0 | n/a |\n| `schedule/__init__.py` | 33 | 803 | 27 | 22 (81%) |\n\n**22 of 27 planted bugs caught (81%).**\n\nBugs the tests let through (each would ship unnoticed):\n\n- `schedule/__init__.py` line 768 in `Job._schedule_next_run`: comparison flipped (e.g. < to <=), `if not last_run_tz or (self.next_run - last_run_tz) > self.period:`\n- `schedule/__init__.py` line 802 in `Job._normalize_preserve_timestamp`: and/or swapped, `if self.at_time_zone is None or input is None:`\n- `schedule/__init__.py` line 803 in `Job._normalize_preserve_timestamp`: returns None instead, `return input`\n- `schedule/__init__.py` line 817 in `Job._to_at_timezone`: returns None instead, `return input`\n- `schedule/__init__.py` line 818 in `Job._to_at_timezone`: returns None instead, `return input.astimezone(self.at_time_zone)`\n\nA test that fails on these changes would close the gap. This comment is advice only; it does not block the merge.",
+    "findings": [
+     {
+      "file": "docs/conf.py",
+      "changed": 2,
+      "uncovered": [
+       69,
+       71
+      ],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "schedule/__init__.py",
+      "changed": 33,
+      "uncovered": [
+       803
+      ],
+      "mutants": 27,
+      "caught": 22,
+      "survivors": [
+       {
+        "id": "Job._schedule_next_run:49",
+        "function": "Job._schedule_next_run",
+        "line": 768,
+        "mutation": "cmp",
+        "source_line": "if not last_run_tz or (self.next_run - last_run_tz) > self.period:",
+        "change": [
+         "-        if not last_run_tz or self.next_run - last_run_tz > self.period:",
+         "+        if not last_run_tz or self.next_run - last_run_tz >= self.period:"
+        ],
+        "code": "if not last_run_tz or (self.next_run - last_run_tz) > self.period:"
+       },
+       {
+        "id": "Job._normalize_preserve_timestamp:2",
+        "function": "Job._normalize_preserve_timestamp",
+        "line": 802,
+        "mutation": "bool",
+        "source_line": "if self.at_time_zone is None or input is None:",
+        "change": [
+         "-    if self.at_time_zone is None or input is None:",
+         "+    if self.at_time_zone is None and input is None:"
+        ],
+        "code": "if self.at_time_zone is None or input is None:"
+       },
+       {
+        "id": "Job._normalize_preserve_timestamp:3",
+        "function": "Job._normalize_preserve_timestamp",
+        "line": 803,
+        "mutation": "ret",
+        "source_line": "return input",
+        "change": [
+         "-        return input",
+         "+        return None"
+        ],
+        "code": "return input"
+       },
+       {
+        "id": "Job._to_at_timezone:1",
+        "function": "Job._to_at_timezone",
+        "line": 818,
+        "mutation": "ret",
+        "source_line": "return input.astimezone(self.at_time_zone)",
+        "change": [
+         "-    return input.astimezone(self.at_time_zone)",
+         "+    return None"
+        ],
+        "code": "return input.astimezone(self.at_time_zone)"
+       },
+       {
+        "id": "Job._to_at_timezone:3",
+        "function": "Job._to_at_timezone",
+        "line": 817,
+        "mutation": "ret",
+        "source_line": "return input",
+        "change": [
+         "-        return input",
+         "+        return None"
+        ],
+        "code": "return input"
+       }
+      ]
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 14,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "1173f2820b",
+   "subject": "Add support for 3.12 (#606)",
+   "review": {
+    "seconds": 14,
+    "comment": "**agent-mesh test check** for `28dd19ea56a9`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `schedule/__init__.py` | 1 | none | 0 | n/a |\n",
+    "findings": [
+     {
+      "file": "schedule/__init__.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 13,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "2dcb5833cd",
+   "subject": "Timezone bugfixes (#623)",
+   "review": {
+    "seconds": 36,
+    "comment": "**agent-mesh test check** for `bdd06051d196`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `schedule/__init__.py` | 78 | 755, 800 | 30 | 28 (93%) |\n\n**28 of 30 planted bugs caught (93%).**\n\nBugs the tests let through (each would ship unnoticed):\n\n- `schedule/__init__.py` line 755 in `Job._move_to_at_time`: returns None instead, `return moment`\n- `schedule/__init__.py` line 800 in `Job._correct_utc_offset`: returns None instead, `return moment`\n\nA test that fails on these changes would close the gap. This comment is advice only; it does not block the merge.",
+    "findings": [
+     {
+      "file": "schedule/__init__.py",
+      "changed": 78,
+      "uncovered": [
+       755,
+       800
+      ],
+      "mutants": 30,
+      "caught": 28,
+      "survivors": [
+       {
+        "id": "Job._correct_utc_offset:9",
+        "function": "Job._correct_utc_offset",
+        "line": 800,
+        "mutation": "ret",
+        "source_line": "return moment",
+        "change": [
+         "-        return moment",
+         "+        return None"
+        ],
+        "code": "return moment"
+       },
+       {
+        "id": "Job._move_to_at_time:5",
+        "function": "Job._move_to_at_time",
+        "line": 755,
+        "mutation": "ret",
+        "source_line": "return moment",
+        "change": [
+         "-        return moment",
+         "+        return None"
+        ],
+        "code": "return moment"
+       }
+      ]
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 12,
+    "findings": [],
+    "pr": null
+   }
+  }
+ ]
+}
