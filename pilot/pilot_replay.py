@@ -181,7 +181,10 @@ def main():
         clash = re.findall(r"error: (\S+): already exists in (?:working directory|index)", r.stderr.decode(errors="replace"))
         if r.returncode != 0 and clash and all(os.path.basename(p) == "__init__.py" for p in clash):
             # upstream later adds a tests package file the mesh had created: theirs wins
-            git(work, "rm", "-q", "-f", "--", *clash)
+            for c_ in clash:                            # tracked or not: remove ours
+                subprocess.run(["git", "rm", "-q", "-f", "--cached", "--", c_], cwd=work, capture_output=True)
+                if os.path.exists(os.path.join(work, c_)):
+                    os.remove(os.path.join(work, c_))
             r = subprocess.run(["git", "apply", "--index", "--binary", "-"], cwd=work, input=patch, capture_output=True)
         if r.returncode != 0:
             step["skipped"] = "does not apply: " + r.stderr.decode(errors="replace")[-300:]
