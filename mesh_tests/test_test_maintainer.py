@@ -163,3 +163,12 @@ def test_maintains_a_real_repo(tmp_path, monkeypatch):
     regenerated = [f for name, f in pr["files"].items() if name not in ("test_calc_agent.py", "test_human.py",
                                                                          "__init__.py")]
     assert regenerated and "add(" in regenerated[0]          # add() re-pinned against the new code
+
+
+def test_changed_settings_and_direct_references():
+    from mesh.agents.test_maintainer import changed_globals, referenced_names
+    old = "FORMATS = {'pipe': 1}\nLIMIT = 3\n\n\ndef f(a):\n    return a\n"
+    new = "FORMATS = {'pipe': 2}\nLIMIT = 3\n\n\ndef f(a, b):\n    return a\n"
+    assert changed_globals(old, new) == ["FORMATS"]
+    refs = referenced_names("import m\n\n\ndef test_f():\n    assert m.f(1) == 1\n\n\ndef test_g():\n    assert LIMIT\n")
+    assert "f" in refs["test_f"] and "LIMIT" in refs["test_g"] and "f" not in refs["test_g"]
