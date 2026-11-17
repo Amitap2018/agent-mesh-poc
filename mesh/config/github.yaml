@@ -48,6 +48,10 @@ approvals:
   mode: human                        # nothing merges until a CODEOWNERS owner approves
   default_reviewers: [Amitap2018]
   always_hold_labels: [needs-human-review]
+  auto_merge:                        # merge as soon as the owner's approval AND every check on that commit are green
+    enabled: true
+    repos: ["*"]                     # names or globs
+    exclude: []                      # e.g. [payments-*]: approved PRs there wait for someone to press Merge
 limits:
   max_prs_per_run: 400
   parallel_repos: 1

@@ -249,6 +249,19 @@ class Orchestrator:
         return self.run_dir
 
     # ------------------------------------------------------------- approvals
+    def auto_merge_on(self, repo):
+        """approvals.auto_merge: true/false, or {enabled, repos: [names or globs], exclude: [...]}. Default on,
+        as before: merging still needs a CODEOWNERS approval of the exact commit and green checks."""
+        am = self.cfg.get("approvals", {}).get("auto_merge", True)
+        if isinstance(am, bool):
+            return am
+        if not am.get("enabled", True):
+            return False
+        import fnmatch
+        if any(fnmatch.fnmatch(repo, p) for p in am.get("exclude", [])):
+            return False
+        return any(fnmatch.fnmatch(repo, p) for p in am.get("repos", ["*"]))
+
     def reconcile(self):
         """Merge what humans approved, close what they rejected. Safe to run repeatedly (e.g. every 10 min)."""
         results = []
@@ -256,7 +269,20 @@ class Orchestrator:
         for pr in self.ctx.scm.open_prs():
             state, who, note = self.ctx.scm.review_state(pr)
             if state == "approved":
+                if not self.auto_merge_on(pr["repo"]):
+                    state = "approved, merge by hand (auto-merge off for this repo)"
+                    self.audit("pr.approved", pr=pr["id"], repo=pr["repo"], approved_by=who, merged=False)
+                    results.append({"pr": pr["id"], "repo": pr["repo"], "state": state, "by": who})
+                    continue
+                ready, why = self.ctx.scm.merge_readiness(pr)
+                if ready != "ready":
+                    state = "approved, %s: %s" % ("waiting" if ready == "waiting" else "not merged", why)
+                    self.audit("pr.merge_deferred", pr=pr["id"], repo=pr["repo"], approved_by=who,
+                               readiness=ready, reason=why)
+                    results.append({"pr": pr["id"], "repo": pr["repo"], "state": state, "by": who})
+                    continue
                 self.ctx.scm.merge_pr(pr, who)
+                state = "merged"
                 self.audit("pr.merged", pr=pr["id"], repo=pr["repo"], approved_by=who)
                 if pr["repo"] in inv and inv[pr["repo"]]["status"] != "no-code":
                     self.main_ci(inv[pr["repo"]])
