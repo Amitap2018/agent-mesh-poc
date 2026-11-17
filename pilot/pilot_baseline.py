@@ -28,7 +28,9 @@ def main():
                     *os.environ.get("PILOT_EXTRA_PIP", "").split()], check=True,
                    env=dict(os.environ, SETUPTOOLS_SCM_PRETEND_VERSION="0.0.0+pilot"))
     py = os.path.join(wd, ".venv", "bin", "python")
-    code, out = Sandbox(enforce_no_egress=True).run("%s %s . %s 1000 %s" % (
+    split = os.environ.get("PYMUTATE_SPLIT")          # score only one fixed half of the planted bugs
+    prefix = "PYMUTATE_SPLIT=%s " % split if split else ""
+    code, out = Sandbox(enforce_no_egress=True).run(prefix + "%s %s . %s 1000 %s" % (
         py, os.path.join(ROOT, "mesh", "tools", "quality_check.py"), module, " ".join(args)), wd, timeout=14400,
         offline=True)
     try:
