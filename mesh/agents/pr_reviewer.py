@@ -135,7 +135,7 @@ class PRReviewerAgent(Agent):
         self._stmt_cache = {}
         try:
             proj = python_project(wd)
-            tests = proj["tests"] or ""
+            tests = proj["tests"] or " ".join(f for f in ("test.py", "tests.py") if os.path.exists(os.path.join(wd, f)))
             diff = subprocess.run(["git", "diff", "-U0", base, head, "--", "*.py"], cwd=wd,
                                   capture_output=True, text=True).stdout
             changed = {f: l for f, l in changed_lines(diff).items()

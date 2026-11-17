@@ -13,6 +13,7 @@ usage: python pilot/pilot_replay.py <full_clone> <module_rel> <n_commits> <out_d
 Extra pytest plugins: PILOT_EXTRA_PIP, as for the other harnesses.
 """
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -136,11 +137,12 @@ def main():
     tests = sum(f["tests"] for f in report["files"])
     new = sorted({t for f in report["files"] for t in [f["test_file"]] + f.get("extra_test_files", [])
                   if os.path.exists(os.path.join(work, t))})
-    git(work, "add", "-f", "--", *new)          # only the mesh's test files (projects may ignore other paths)
-    git(work, *IDENT, "commit", "-q", "-m", "agent-mesh: starting suite (search engine)")
+    if new:
+        git(work, "add", "-f", "--", *new)          # only the mesh's test files (projects may ignore other paths)
+    git(work, *IDENT, "commit", "-q", "--allow-empty", "-m", "agent-mesh: starting suite (search engine)")
     git(work, "push", "-q", "-f", "origin", "main")
     result = {"library": name, "module": module, "window": [c[:10] for c in commits], "start": start[:10],
-              "starting_suite": {"tests": tests, "files": [f["test_file"] for f in report["files"]],
+              "starting_suite": {"tests": tests, "skipped": report["skipped"][:40], "env_errors": report.get("env_errors"), "files": [f["test_file"] for f in report["files"]],
                                  "seconds": round(time.time() - t0)}, "steps": []}
     print("starting suite: %d tests at %s" % (tests, start[:10]), flush=True)
 
@@ -152,6 +154,11 @@ def main():
         # everything upstream changed since the previous replayed commit, applied on top of our tests
         patch = subprocess.run(["git", "diff", "--binary", prev, c], cwd=full, capture_output=True).stdout
         r = subprocess.run(["git", "apply", "--index", "--binary", "-"], cwd=work, input=patch, capture_output=True)
+        clash = re.findall(r"error: (\S+): already exists in (?:working directory|index)", r.stderr.decode(errors="replace"))
+        if r.returncode != 0 and clash and all(os.path.basename(p) == "__init__.py" for p in clash):
+            # upstream later adds a tests package file the mesh had created: theirs wins
+            git(work, "rm", "-q", "-f", "--", *clash)
+            r = subprocess.run(["git", "apply", "--index", "--binary", "-"], cwd=work, input=patch, capture_output=True)
         if r.returncode != 0:
             step["skipped"] = "does not apply: " + r.stderr.decode(errors="replace")[-300:]
             result["steps"].append(step)
