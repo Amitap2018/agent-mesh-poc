@@ -56,7 +56,7 @@ def failing_on_unchanged_code(root, tests):
                        cwd=root, capture_output=True, text=True, timeout=1800)
     if r.returncode in (0, 5):
         return []
-    return sorted(set(re.findall(r"^(?:FAILED|ERROR) (\S+?)(?: - .*)?$", r.stdout, re.M)))
+    return sorted(set(re.findall(r"^(?:FAILED|ERROR) (\S+?)(?: - .*)?$", re.sub(r"\x1b\[[0-9;]*m", "", r.stdout), re.M)))
 
 
 def main():

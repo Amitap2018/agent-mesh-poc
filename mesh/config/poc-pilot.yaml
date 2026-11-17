@@ -13,3 +13,6 @@ test_generator:
   llm_max_tokens: 64000          # same reply limit as the plain-AI baseline (thinking + text)
 pilot:
   fix_rounds: 3                  # plain AI: up to 3 "the tests fail, fix them" rounds
+mutation_loop:
+  rounds: 2                      # target surviving bugs, prove new tests, then once more on what is left
+  batch: 20                      # surviving bugs per model request

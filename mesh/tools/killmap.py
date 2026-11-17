@@ -46,7 +46,7 @@ def main():
                 if r.returncode not in (0, 1):
                     out[mid] = "invalid"
                 else:
-                    out[mid] = sorted(set(re.findall(r"^(?:FAILED|ERROR) (\S+?)(?: - .*)?$", r.stdout, re.M)))
+                    out[mid] = sorted(set(re.findall(r"^(?:FAILED|ERROR) (\S+?)(?: - .*)?$", re.sub(r"\x1b\[[0-9;]*m", "", r.stdout), re.M)))
             except subprocess.TimeoutExpired:
                 out[mid] = ["<timeout>"]
     finally:

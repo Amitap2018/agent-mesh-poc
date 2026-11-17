@@ -69,6 +69,7 @@ class MutationLoop:
         self.rounds = int(cfg.get("rounds", 2))
         self.batch = int(cfg.get("batch", 20))
         self.max_tokens = int(ctx.cfg.get("test_generator", {}).get("llm_max_tokens", 16000))
+        self.debug_dir = cfg.get("debug_dir")
         self.tools = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")
 
     def _py(self, wd):
@@ -148,6 +149,10 @@ class MutationLoop:
                                      ["%s::%s" % (suite_rel, n) for n in passing]) if passing else {}
                 proven = {t.split("::")[-1].split("[")[0] for v in kills.values() if isinstance(v, list) for t in v}
                 keep = [n for n in passing if n in proven]
+                if self.debug_dir:
+                    with open(os.path.join(self.debug_dir, "loop-r%d-b%d.json" % (r, b // self.batch + 1)), "w") as f:
+                        json.dump({"bugs": batch, "code": code, "failing_on_real_code": sorted(failing),
+                                   "killmap": kills, "kept": keep, "pytest": out[-3000:]}, f, indent=1)
                 drop = set(new) - set(keep)
                 if drop:
                     cleaned = remove_tests(open(path).read(), drop)
