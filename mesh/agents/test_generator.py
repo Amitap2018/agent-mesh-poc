@@ -350,6 +350,11 @@ class TestGeneratorAgent(Agent):
                                 "units": sorted(result), "engine": "python-search"})
         report["engines"]["python-search"] = report["engines"].get("python-search", 0) + kept
 
+    def reply_limit(self):
+        """Max tokens per model reply. Models that think first spend part of it thinking, so large files
+        need room (test_generator.llm_max_tokens; the pilot uses the same 64k as its plain-AI baseline)."""
+        return int(self.ctx.cfg.get("test_generator", {}).get("llm_max_tokens", 16000))
+
     def validate_together(self, wd, test_files, report, rounds=3):
         """Each file was validated on its own; run them all together and drop tests that fail only in company
         (one test leaving shared state behind breaks others). Returns the files still present."""
@@ -561,7 +566,8 @@ class TestGeneratorAgent(Agent):
         prompt = ("Module `%s` (file `%s`):\n```python\n%s\n```\nWrite tests for: %s.\n"
                   "Lines not covered today: %s." % (module, path, focus_source(src, [t["unit"] for t in targets]), ", ".join(t["unit"] for t in targets),
                                                     sorted({l for t in targets for l in t["uncovered"]})))
-        code = self._code(self.ctx.llm.complete(self.name, system, prompt, max_tokens=16000), "python")
+        code = self._code(self.ctx.llm.complete(self.name, system, prompt,
+                                                        max_tokens=self.reply_limit()), "python")
         if not code:
             for t in targets:
                 report["skipped"].append({"file": path, "unit": t["unit"], "reason": "LLM returned no code"})
@@ -616,7 +622,8 @@ class TestGeneratorAgent(Agent):
                   "`%s`. Return ONLY one ```python code block." % module)
         prompt = ("Code under test (`%s`):\n```python\n%s\n```\nExisting tests:\n```python\n%s\n```\n"
                   "Surviving mutants:\n%s" % (entry["source"], focus_source(src, entry["units"]), tests, surv))
-        code = self._code(self.ctx.llm.complete(self.name, system, prompt, max_tokens=16000), "python")
+        code = self._code(self.ctx.llm.complete(self.name, system, prompt,
+                                                        max_tokens=self.reply_limit()), "python")
         if not code:
             return
         code, _ = drop_introspection_tests(code)
