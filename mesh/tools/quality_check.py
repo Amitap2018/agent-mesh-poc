@@ -37,7 +37,10 @@ def coverage(root, module, tests):
         subprocess.run([sys.executable, "-m", "coverage", "run", "--include", module,
                         "-m", "pytest", "-q", "-p", "no:cacheprovider", *tests],
                        cwd=root, env=env, capture_output=True, text=True, timeout=1800)
-        r = subprocess.run([sys.executable, "-m", "coverage", "json", "-o", rep, "--include", module],
+        # projects that set `parallel = true` write one data file per process: merge them first
+        subprocess.run([sys.executable, "-m", "coverage", "combine"], cwd=root, env=env, capture_output=True)
+        r = subprocess.run([sys.executable, "-m", "coverage", "json", "-o", rep, "--include", module,
+                            "--fail-under=0"],
                            cwd=root, env=env, capture_output=True, text=True)
         if r.returncode != 0 or not os.path.exists(rep):
             return None
