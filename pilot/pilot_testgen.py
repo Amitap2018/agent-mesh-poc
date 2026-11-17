@@ -38,9 +38,9 @@ class State:
     def __init__(self, path):
         self.path = path
 
-    def audit(self, agent, action, **kw):
+    def audit(self, actor, action, **kw):
         with open(self.path, "a") as f:
-            f.write(json.dumps({"agent": agent, "action": action, **kw}, default=str) + "\n")
+            f.write(json.dumps({"actor": actor, "action": action, **kw}, default=str) + "\n")
 
 
 def unit_ranges(src):

@@ -67,9 +67,9 @@ def main():
 
     audit_path = os.path.join(out_dir, "audit.jsonl")
 
-    def audit(agent, action, **kw):
+    def audit(actor, action, **kw):
         with open(audit_path, "a") as f:
-            f.write(json.dumps({"agent": agent, "action": action, **kw}) + "\n")
+            f.write(json.dumps({"actor": actor, "action": action, **kw}, default=str) + "\n")
 
     vault = FileVault(cfg.get("vault_path", os.path.join(ROOT, "vault")))
     llm = LLMGateway(llm_cfg, audit=audit, vault=vault)
