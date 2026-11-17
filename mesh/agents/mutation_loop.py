@@ -37,7 +37,7 @@ The current tests pass, but each change below to the code would go unnoticed (a 
 {bugs}
 
 For each bug, write one pytest test function that PASSES on the current code and FAILS if that change is made.
-Pin the exact value, output or state the change would alter. Use deterministic inputs (no real clocks, sleeps,
+Write plain top-level test functions (no test classes). Pin the exact value, output or state the change would alter. Use deterministic inputs (no real clocks, sleeps,
 randomness, network or files outside tmp_path). Name the tests test_kill_<anything>.
 If a change cannot alter observable behaviour, do not write a test for it; instead add a line
 EQUIVALENT <id>: <one-line reason>
@@ -131,6 +131,7 @@ class MutationLoop:
                     m.group(1), m.group(2) or "", tag), code, flags=re.M)
                 new = sorted(set(re.findall(r"^(?:async )?def (test_%s\w+)" % tag, code, re.M)))
                 if not new:
+                    log("  batch %d: reply had no top-level test functions" % (b // self.batch + 1))
                     continue
                 with open(path, "a") as f:
                     f.write("\n\n# --- mutation loop round %d, batch %d ---\n%s\n" % (r, b // self.batch + 1, code))
