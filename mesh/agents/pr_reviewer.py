@@ -19,6 +19,7 @@ from .base import Agent, cleanup
 from .projects import python_project
 from .test_generator import TestGeneratorAgent
 from .test_maintainer import units_of, unit_lines
+from .test_generator import failed_ids
 
 WHAT = {"cmp": "comparison flipped (e.g. < to <=)", "bin": "arithmetic operator swapped",
         "bool": "and/or swapped", "const": "number changed by 1", "ret": "returns None instead",
@@ -56,9 +57,15 @@ def ranges(lines):
     return ", ".join("%d" % a if a == b else "%d-%d" % (a, b) for a, b in out)
 
 
-def render(findings, head):
+def render(findings, head, health=None):
     """The PR comment."""
     lines = ["**agent-mesh test check** for `%s`: would the tests catch a bug in the changed code?" % head[:12], ""]
+    if health and not health["passed"]:
+        return "\n".join(lines + ["The tests could not run on this PR, so nothing was measured: `%s`" % (
+            health.get("error") or "no test passed")])
+    if health and health["failing"]:
+        lines += ["%d test(s) already fail on this PR without any planted bug and were left out: %s" % (
+            len(health["failing"]), ", ".join("`%s`" % t for t in health["failing"][:5])), ""]
     if not findings:
         return "\n".join(lines + ["No changed Python source lines to check."])
     total = sum(f["mutants"] for f in findings)
@@ -133,9 +140,20 @@ class PRReviewerAgent(Agent):
                                   capture_output=True, text=True).stdout
             changed = {f: l for f, l in changed_lines(diff).items()
                        if is_source(f, tests) and os.path.exists(os.path.join(wd, f))}
-            findings = []
+            findings, health = [], None
             if changed:
                 TestGeneratorAgent(self.ctx).python_env(wd, {})
+                # the PR's own tests, before any bug is planted: tests that already fail would make every
+                # planted bug look caught, and a suite that cannot load would make every bug look missed
+                code, out = self.ctx.sandbox.run("%s -m pytest -q -p no:cacheprovider -rfE %s" % (
+                    self._py(wd), tests), wd, timeout=1800, offline=True)
+                clean = re.sub(r"\x1b\[[0-9;]*m", "", out)
+                passed = int((re.search(r"(\d+) passed", clean) or [0, 0])[1])
+                bad = failed_ids(clean) if code not in (0, 5) else []
+                health = {"passed": passed, "failing": bad,
+                          "error": None if passed else (clean.strip().splitlines() or ["no output"])[-1][:200]}
+                tests = " ".join([tests] + ["--deselect=%s" % b for b in bad]).strip()
+            if changed and health["passed"]:
                 ran = self._coverage(wd, sorted(changed), tests)
                 for f, lines in sorted(changed.items()):
                     src = open(os.path.join(wd, f)).read()
@@ -164,7 +182,7 @@ class PRReviewerAgent(Agent):
                                      "mutants": res.get("total") or 0, "caught": res.get("killed") or 0,
                                      "survivors": [dict(s, code=src_lines[s["line"] - 1].strip()[:80])
                                                    for s in res.get("survivors", [])]})
-            body = render(findings, head)
+            body = render(findings, head, health)
             self.ctx.scm.comment(pr, body)
             self.audit("pr_review.posted", repo=pr["repo"], pr=pr["id"], head=head,
                        files=len(findings), planted=sum(f["mutants"] for f in findings),

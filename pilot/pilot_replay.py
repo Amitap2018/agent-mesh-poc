@@ -56,6 +56,20 @@ class VenvRunner:
             subprocess.run([os.path.join(wd, ".venv", "bin", "pip"), "install", "-q", "-e", wd, "pytest", "coverage",
                             *os.environ.get("PILOT_EXTRA_PIP", "").split()], check=True, capture_output=True,
                            env=dict(os.environ, SETUPTOOLS_SCM_PRETEND_VERSION="0.0.0+pilot"))
+            # the project's test dependencies, as its CI would install them; one by one, so an old pin that
+            # no longer installs (e.g. a 2020 black) does not block the rest
+            pip = os.path.join(wd, ".venv", "bin", "pip")
+            for req in ("requirements-dev.txt", "dev.requirements.txt", "requirements-test.txt",
+                        "requirements_test.txt", "test-requirements.txt", "requirements/test.txt"):
+                p = os.path.join(wd, req)
+                if os.path.exists(p):
+                    for line in open(p):
+                        line = line.split("#")[0].strip()
+                        if line and not line.startswith(("-", "git+")):
+                            subprocess.run([pip, "install", "-q", line], capture_output=True)
+            for extra in ("test", "tests", "testing"):
+                subprocess.run([pip, "install", "-q", "-e", "%s[%s]" % (wd, extra)], capture_output=True,
+                               env=dict(os.environ, SETUPTOOLS_SCM_PRETEND_VERSION="0.0.0+pilot"))
             return {"ok": True}
         except subprocess.CalledProcessError as e:
             return {"ok": False, "log": (e.stderr or b"")[-500:].decode(errors="replace") if e.stderr else str(e)}
