@@ -78,7 +78,7 @@ class LocalGitSCM:
         if existing:   # a person is already reviewing this branch: never open a second PR or move its branch
             return dict(existing, existing=True)
         git(workdir, "checkout", "-q", "-B", branch)
-        git(workdir, "add", "-A", "--", ".", *self.JUNK)
+        self._add_all(workdir)
         git(workdir, "-c", "user.name=" + author, "-c", "user.email=%s@agents.acme.example" % author,
             "commit", "-q", "-m", title + "\n\n" + body)
         git(workdir, "push", "-q", "-f", "origin", branch)
@@ -90,6 +90,15 @@ class LocalGitSCM:
                   "diffstat": git(workdir, "diff", "--stat", "main...HEAD"), "reviews": []}
             self._save(pr)
         return pr
+
+    def _add_all(self, workdir):
+        try:
+            git(workdir, "add", "-A", "--", ".", *self.JUNK)
+        except RuntimeError:
+            # an exclude pathspec that matches a path the project itself ignores (.venv in its .gitignore) makes
+            # git refuse; the project's .gitignore already keeps those out
+            git(workdir, "add", "-A")
+            subprocess.run(["git", "reset", "-q", "--", ".venv", ".wheels"], cwd=workdir, capture_output=True)
 
     def diff(self, pr):
         return git(self.remote(pr["repo"]), "diff", "main..." + pr["branch"])
@@ -150,7 +159,7 @@ class LocalGitSCM:
     def update_pr(self, pr, workdir, message, author):
         """A new attempt on a PR that is still with the agents (rejected by the Verifier, never seen by a person)."""
         git(workdir, "checkout", "-q", "-B", pr["branch"])
-        git(workdir, "add", "-A", "--", ".", *self.JUNK)
+        self._add_all(workdir)
         git(workdir, "-c", "user.name=" + author, "-c", "user.email=%s@agents.acme.example" % author,
             "commit", "-q", "-m", message)
         git(workdir, "push", "-q", "-f", "origin", pr["branch"])

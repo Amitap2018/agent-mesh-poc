@@ -16,6 +16,7 @@ import ast
 import json
 import os
 import re
+import shlex
 import subprocess
 import tempfile
 
@@ -206,7 +207,7 @@ class TestMaintainerAgent(Agent):
             out = os.path.join(tmp, "c.json")
             self.ctx.sandbox.run("%s -m coverage run --rcfile=%s --include=%s -m pytest -q -p no:cacheprovider %s; "
                                  "%s -m coverage json --rcfile=%s --show-contexts -o %s" % (
-                                     self._py(wd), rc, src_rel, " ".join(test_ids), self._py(wd), rc, out),
+                                     self._py(wd), rc, src_rel, " ".join(shlex.quote(t) for t in test_ids), self._py(wd), rc, out),
                                  wd, timeout=900, offline=True)
             if not os.path.exists(out):
                 return {}
@@ -305,10 +306,14 @@ class TestMaintainerAgent(Agent):
                         direct += [u for u in changed if u.startswith("<global>")]
                     touched[t] = sorted(ran | set(direct))
                 for t in ids:
-                    passes = sum(self._pytest(wd, t, timeout=300)[0] == 0 for _ in range(RERUNS))
+                    # node ids of parametrized tests carry their parameters ("&#X41;" etc.): always quote them
+                    passes = sum(self._pytest(wd, shlex.quote(t), timeout=300)[0] == 0 for _ in range(RERUNS))
                     err = out.split(t, 1)[-1][:600] if t in out else ""
                     case, detail = classify(t, err, touched.get(t, []), changed, removed,
                                             (passes, RERUNS) if passes else None)
+                    gone = [u for u in removed if u.split(".")[-1] in refs.get(t.split("::")[-1].split("[")[0], set())]
+                    if gone and case not in ("flaky",):  # it uses code that no longer exists
+                        case, detail = "removed", "uses %s, which no longer exists" % ", ".join(gone)
                     findings.append({"test": t, "case": case, "detail": detail, "source": src_rel})
                     edits.setdefault(test_rel, []).append((t.split("::")[-1].split("[")[0], case, detail))
                     if case == "changed":
