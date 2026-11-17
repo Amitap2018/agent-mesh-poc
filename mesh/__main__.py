@@ -6,6 +6,7 @@
                                                                 # on GitHub/Azure Repos people review in the UI)
   python -m mesh pending   --config mesh/config/poc.yaml   # list PRs waiting for a person
   python -m mesh maintain  --config mesh/config/poc.yaml   # repair the mesh's own tests after code changes
+  python -m mesh review-prs --config mesh/config/poc.yaml  # "would your tests catch a bug here?" on people's PRs
 """
 import argparse
 import json
@@ -17,7 +18,7 @@ from .orchestrator import Orchestrator
 def main():
     p = argparse.ArgumentParser(prog="agent-mesh")
     sub = p.add_subparsers(dest="cmd")
-    for name in ("run", "reconcile", "pending", "maintain"):
+    for name in ("run", "reconcile", "pending", "maintain", "review-prs"):
         sp = sub.add_parser(name)
         sp.add_argument("--config", default="mesh/config/poc.yaml")
         sp.add_argument("--base-dir", default=os.getcwd())
@@ -37,6 +38,8 @@ def main():
         print("\nrun state and audit log:", o.run())
     elif cmd == "reconcile":
         print(json.dumps(o.reconcile(), indent=1))
+    elif cmd == "review-prs":
+        print(json.dumps(o.review_prs(), indent=1))
     elif cmd == "maintain":
         print(json.dumps(o.maintain(), indent=1))
     elif cmd == "pending":
