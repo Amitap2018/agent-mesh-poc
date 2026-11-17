@@ -5,7 +5,7 @@ llm:
   model: claude-sonnet-5-5
   api_key_secret: anthropic-api-key
   allowed_hosts: [api.anthropic.com]
-  timeout: 300
+  timeout: 1200                  # long single-reply test files (thinking + text) take several minutes
   max_tokens_per_run: 600000     # hard stop per run (about $2-3), well under the $20 workspace limit
 test_generator:
   pilot_rounds: 3                # mesh: first pass + up to 2 gap-filling rounds

@@ -77,7 +77,7 @@ def main():
     src = open(os.path.join(wd, module)).read()
     system = "You are a careful software engineer."
     prompt = ASK.format(module=module, test_file=TEST_FILE) + "\n\nFile `%s`:\n```python\n%s\n```" % (module, src)
-    reply = llm.complete("plain-ai", system, prompt, max_tokens=32000)
+    reply = llm.complete("plain-ai", system, prompt, max_tokens=64000)
     open(os.path.join(out_dir, "reply1.txt"), "w").write(reply)    # kept so a failed parse can be inspected
     tests = code_block(reply)
     if not tests:
@@ -91,7 +91,7 @@ def main():
             break
         try:
             fixed = code_block(llm.complete("plain-ai", system, prompt + "\n\n" + FIX.format(
-                output=out[-6000:], tests=tests), max_tokens=32000))
+                output=out[-6000:], tests=tests), max_tokens=64000))
         except GatewayError:                        # token budget spent: score the last version
             break
         if not fixed:
