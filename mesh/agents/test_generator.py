@@ -19,6 +19,7 @@ import xml.etree.ElementTree as ET
 
 from .base import Agent, cleanup
 from .projects import python_project
+from ..adapters.llm import LLMRequestError
 
 FOCUS_LIMIT = 30000          # characters; larger files are sent as a focused view, not in full
 
@@ -54,6 +55,11 @@ def changes_shared_state(node):
                 and x.args and isinstance(x.args[0], ast.Name) and x.args[0].id == "cls":
             return True
     return False
+
+
+def entry_or(scope):
+    """Which file a failed model request was about, for the audit log."""
+    return scope.get("path") or (scope.get("entry") or {}).get("source")
 
 
 def last_json(out):
@@ -566,8 +572,12 @@ class TestGeneratorAgent(Agent):
         prompt = ("Module `%s` (file `%s`):\n```python\n%s\n```\nWrite tests for: %s.\n"
                   "Lines not covered today: %s." % (module, path, focus_source(src, [t["unit"] for t in targets]), ", ".join(t["unit"] for t in targets),
                                                     sorted({l for t in targets for l in t["uncovered"]})))
-        code = self._code(self.ctx.llm.complete(self.name, system, prompt,
-                                                        max_tokens=self.reply_limit()), "python")
+        try:
+            reply = self.ctx.llm.complete(self.name, system, prompt, max_tokens=self.reply_limit())
+        except LLMRequestError as e:              # one refused request must not end the whole run
+            self.audit("llm.request_failed", agent_file=entry_or(locals()), error=str(e)[:300])
+            reply = None
+        code = self._code(reply, "python")
         if not code:
             for t in targets:
                 report["skipped"].append({"file": path, "unit": t["unit"], "reason": "LLM returned no code"})
@@ -622,8 +632,12 @@ class TestGeneratorAgent(Agent):
                   "`%s`. Return ONLY one ```python code block." % module)
         prompt = ("Code under test (`%s`):\n```python\n%s\n```\nExisting tests:\n```python\n%s\n```\n"
                   "Surviving mutants:\n%s" % (entry["source"], focus_source(src, entry["units"]), tests, surv))
-        code = self._code(self.ctx.llm.complete(self.name, system, prompt,
-                                                        max_tokens=self.reply_limit()), "python")
+        try:
+            reply = self.ctx.llm.complete(self.name, system, prompt, max_tokens=self.reply_limit())
+        except LLMRequestError as e:              # one refused request must not end the whole run
+            self.audit("llm.request_failed", agent_file=entry_or(locals()), error=str(e)[:300])
+            reply = None
+        code = self._code(reply, "python")
         if not code:
             return
         code, _ = drop_introspection_tests(code)
