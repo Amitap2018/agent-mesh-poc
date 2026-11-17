@@ -120,7 +120,9 @@ def main():
     for i in range(0, len(targets), 8):
         gen.python_file(work, module, targets[i:i + 8], report)
     tests = sum(f["tests"] for f in report["files"])
-    git(work, "add", "-A", "--", ".", *LocalGitSCM.JUNK)
+    new = sorted({t for f in report["files"] for t in [f["test_file"]] + f.get("extra_test_files", [])
+                  if os.path.exists(os.path.join(work, t))})
+    git(work, "add", "-f", "--", *new)          # only the mesh's test files (projects may ignore other paths)
     git(work, *IDENT, "commit", "-q", "-m", "agent-mesh: starting suite (search engine)")
     git(work, "push", "-q", "-f", "origin", "main")
     result = {"library": name, "module": module, "window": [c[:10] for c in commits], "start": start[:10],
