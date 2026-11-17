@@ -11,6 +11,7 @@ Run it inside the sandbox: it executes the repo's code and tests.
 """
 import ast
 import json
+import re
 import os
 import subprocess
 import sys
@@ -48,8 +49,20 @@ def coverage(root, module, tests):
         return round(totals["percent_covered"] / 100, 3)
 
 
+def failing_on_unchanged_code(root, tests):
+    """Tests that already fail before any bug is planted. Left in, they would make every planted bug look
+    caught, so they are deselected for both measurements and reported."""
+    r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-rfE", *tests],
+                       cwd=root, capture_output=True, text=True, timeout=1800)
+    if r.returncode in (0, 5):
+        return []
+    return sorted(set(re.findall(r"^(?:FAILED|ERROR) (\S+?)(?: - .*)?$", r.stdout, re.M)))
+
+
 def main():
     root, module, max_mut, *tests = sys.argv[1:]
+    bad = failing_on_unchanged_code(root, tests)
+    tests = tests + ["--deselect=%s" % t for t in bad]
     cov = coverage(root, module, tests)
     r = subprocess.run([sys.executable, os.path.join(HERE, "pymutate.py"), root, module,
                         ",".join(units(os.path.join(root, module))), max_mut, "--", *tests],
@@ -59,7 +72,8 @@ def main():
         mut.pop("survivors", None)
     except (ValueError, IndexError):
         mut = {"score": None, "error": (r.stdout + r.stderr)[-300:]}
-    print(json.dumps({"module": module, "tests": tests, "coverage": cov, "mutation": mut}))
+    print(json.dumps({"module": module, "tests": [t for t in tests if not t.startswith("--deselect=")],
+                      "deselected_failing": bad, "coverage": cov, "mutation": mut}))
 
 
 if __name__ == "__main__":

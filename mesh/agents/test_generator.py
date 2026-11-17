@@ -23,6 +23,18 @@ from .projects import python_project
 FOCUS_LIMIT = 30000          # characters; larger files are sent as a focused view, not in full
 
 
+def last_json(out):
+    """The last line of a tool's output that is a JSON object (other lines may be the program's own prints)."""
+    for line in reversed((out or "").strip().splitlines()):
+        line = line.strip()
+        if line.startswith("{"):
+            try:
+                return json.loads(line)
+            except ValueError:
+                continue
+    return None
+
+
 def extract_code(text, lang):
     """The fenced code block of a model reply. A reply cut off at its length limit has no closing fence: keep
     the longest prefix that still parses (Python), so a long but truncated test file is not thrown away."""
@@ -245,8 +257,12 @@ class TestGeneratorAgent(Agent):
                     for u in searchable:
                         report["skipped"].append({"file": path, "unit": u, "reason": "search engine error"})
             else:
-                result = json.loads(out.strip().splitlines()[-1])
-                self.emit_pytest(wd, path, module, result, report)
+                result = last_json(out)       # the code under test may print (e.g. progress bars on stderr)
+                if result is None:
+                    for u in searchable:
+                        report["skipped"].append({"file": path, "unit": u, "reason": "search engine output unreadable"})
+                else:
+                    self.emit_pytest(wd, path, module, result, report)
         if llm_needed and self.ctx.llm.enabled:
             self.python_env(wd, report)
             self.llm_tests(wd, path, src, [t for t, _ in llm_needed], report)
