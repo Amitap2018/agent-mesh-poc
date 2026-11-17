@@ -35,14 +35,17 @@ def extract_code(text, lang):
     lines = m.group(1).splitlines()
     if lang != "python":
         return "\n".join(lines) or None
+    starts = re.compile(r"^\s*(?:async def |def |class |@)")
     while lines:
         body = "\n".join(lines) + "\n"
         try:
             ast.parse(body)
-            return body if re.search(r"^def test_", body, re.M) else None
+            return body if re.search(r"^\s*(?:async )?def test_", body, re.M) else None
         except SyntaxError:
-            # drop the last top-level block (from the last line that starts at column 0)
-            cut = max((i for i, l in enumerate(lines[:-1]) if l and not l[0].isspace()), default=0)
+            # drop the last function/class (top-level or a method), so class-based suites keep their methods
+            cut = max((i for i, l in enumerate(lines[:-1]) if starts.match(l)), default=0)
+            while cut and starts.match(lines[cut - 1]) and lines[cut - 1].lstrip().startswith("@"):
+                cut -= 1                              # take the decorators with it
             lines = lines[:cut] if cut else []
     return None
 

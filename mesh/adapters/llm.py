@@ -105,10 +105,13 @@ class LLMGateway:
             text = "".join(b.get("text", "") for b in data["content"])
             u = data.get("usage", {})
             used = u.get("input_tokens", 0) + u.get("output_tokens", 0)
+            split = {"input_tokens": u.get("input_tokens", 0), "output_tokens": u.get("output_tokens", 0),
+                     "stop_reason": data.get("stop_reason")}
         else:
             raise GatewayError("unknown provider " + p)
         self.used_tokens += used
+        split = locals().get("split") or {}
         self.audit("llm-gateway", "llm.call", agent=agent, provider=p, tokens=used,
                    seconds=round(time.time() - t0, 1),
-                   prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest()[:16])
+                   prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest()[:16], **split)
         return text

@@ -77,7 +77,9 @@ def main():
     src = open(os.path.join(wd, module)).read()
     system = "You are a careful software engineer."
     prompt = ASK.format(module=module, test_file=TEST_FILE) + "\n\nFile `%s`:\n```python\n%s\n```" % (module, src)
-    tests = code_block(llm.complete("plain-ai", system, prompt, max_tokens=32000))
+    reply = llm.complete("plain-ai", system, prompt, max_tokens=32000)
+    open(os.path.join(out_dir, "reply1.txt"), "w").write(reply)    # kept so a failed parse can be inspected
+    tests = code_block(reply)
     if not tests:
         raise SystemExit("the model returned no test file")
     os.makedirs(os.path.join(wd, "tests_plain"), exist_ok=True)
