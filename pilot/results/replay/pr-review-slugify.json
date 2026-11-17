@@ -1,0 +1,1537 @@
+{
+ "library": "python-slugify",
+ "module": "slugify/slugify.py",
+ "window": [
+  "22d7e84b95",
+  "a07254479b",
+  "e52c35e348",
+  "26b81c2e22",
+  "6f381ac152",
+  "1ef698fa7a",
+  "f635127015",
+  "bc388221e3",
+  "df37f92c53",
+  "548b14fab3",
+  "3f9e9b79b1",
+  "8f9a550a90",
+  "cf6cd3dad4",
+  "c9e9698c70",
+  "cb0539e970"
+ ],
+ "start": "93d15b7f07",
+ "starting_suite": {
+  "tests": 9,
+  "skipped": [],
+  "env_errors": null,
+  "engine_errors": null,
+  "files": [
+   "tests/test_slugify_slugify_agent.py"
+  ],
+  "reverse": false,
+  "seconds": 12
+ },
+ "steps": [
+  {
+   "commit": "22d7e84b95",
+   "subject": "Update import order for unidecode vs text_unidecode (#126)",
+   "review": {
+    "seconds": 12,
+    "comment": "**agent-mesh test check** for `c4b20603899e`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `slugify/slugify.py` | 2 | none | 0 | n/a |\n",
+    "findings": [
+     {
+      "file": "slugify/slugify.py",
+      "changed": 2,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 12,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "a07254479b",
+   "subject": "Add typing and expose py.typed (#137)",
+   "review": {
+    "seconds": 14,
+    "comment": "**agent-mesh test check** for `8fcb9228435d`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `slugify/__main__.py` | 5 | none | 0 | n/a |\n| `slugify/__version__.py` | 1 | none | 0 | n/a |\n| `slugify/slugify.py` | 24 | none | 2 | 2 (100%) |\n| `slugify/special.py` | 3 | 13 | 1 | 0 (0%) |\n\n**2 of 3 planted bugs caught (67%).**\n\nBugs the tests let through (each would ship unnoticed):\n\n- `slugify/special.py` line 13 in `add_uppercase_char`: returns None instead, `return char_list`\n\nA test that fails on these changes would close the gap. This comment is advice only; it does not block the merge.",
+    "findings": [
+     {
+      "file": "slugify/__main__.py",
+      "changed": 5,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "slugify/__version__.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "slugify/slugify.py",
+      "changed": 24,
+      "uncovered": [],
+      "mutants": 2,
+      "caught": 2,
+      "survivors": []
+     },
+     {
+      "file": "slugify/special.py",
+      "changed": 3,
+      "uncovered": [
+       13
+      ],
+      "mutants": 1,
+      "caught": 0,
+      "survivors": [
+       {
+        "id": "add_uppercase_char:0",
+        "function": "add_uppercase_char",
+        "line": 13,
+        "mutation": "ret",
+        "source_line": "return char_list",
+        "change": [
+         "-    return char_list",
+         "+    return None"
+        ],
+        "code": "return char_list"
+       }
+      ]
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 12,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "e52c35e348",
+   "subject": "Ci - Normalize accented text twice. (#143)",
+   "review": {
+    "seconds": 12,
+    "comment": "**agent-mesh test check** for `c98d13312263`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `slugify/__version__.py` | 1 | none | 0 | n/a |\n| `slugify/slugify.py` | 4 | none | 1 | 1 (100%) |\n\n**1 of 1 planted bugs caught (100%).**",
+    "findings": [
+     {
+      "file": "slugify/__version__.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "slugify/slugify.py",
+      "changed": 4,
+      "uncovered": [],
+      "mutants": 1,
+      "caught": 1,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 12,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "26b81c2e22",
+   "subject": "Drop compatibility for unsupported Python Version (#147)",
+   "review": {
+    "seconds": 13,
+    "comment": "**agent-mesh test check** for `d54ac9377b90`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `slugify/__main__.py` | 1 | none | 0 | n/a |\n| `slugify/__version__.py` | 1 | none | 0 | n/a |\n| `slugify/slugify.py` | 1 | none | 0 | n/a |\n",
+    "findings": [
+     {
+      "file": "slugify/__main__.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "slugify/__version__.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "slugify/slugify.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 12,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "6f381ac152",
+   "subject": "Explain `save_order` more clearly (#157)",
+   "review": {
+    "seconds": 13,
+    "comment": "**agent-mesh test check** for `314f72b6dc72`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `slugify/__version__.py` | 1 | none | 0 | n/a |\n| `slugify/slugify.py` | 1 | none | 0 | n/a |\n",
+    "findings": [
+     {
+      "file": "slugify/__version__.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "slugify/slugify.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 12,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "1ef698fa7a",
+   "subject": "Reintroduce tox and thoroughly test the project",
+   "review": {
+    "seconds": 13,
+    "comment": "**agent-mesh test check** for `6c971b8eeeb0`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `slugify/__main__.py` | 3 | none | 0 | n/a |\n| `slugify/slugify.py` | 2 | none | 1 | 1 (100%) |\n\n**1 of 1 planted bugs caught (100%).**",
+    "findings": [
+     {
+      "file": "slugify/__main__.py",
+      "changed": 3,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "slugify/slugify.py",
+      "changed": 2,
+      "uncovered": [],
+      "mutants": 1,
+      "caught": 1,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 11,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "f635127015",
+   "subject": "Prepare 9.0.0 with legacy-default and opt-in modern algorithms (#191)",
+   "review": {
+    "seconds": 147,
+    "comment": "**agent-mesh test check** for `b1ec8458680f`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `slugify/__main__.py` | 13 | none | 4 | 4 (100%) |\n| `slugify/__version__.py` | 2 | none | 0 | n/a |\n| `slugify/slugify.py` | 134 | none | 30 | 29 (97%) |\n| `tools/check_algorithms.py` | 63 | 2-3, 5, 9, 16-27, 29, 31, 35, 38-39, 41, 43-46, 48, 50-52, 54, 56-58, 60-61, 63-66, 69-71 | 28 | 16 (57%) |\n| `tools/check_dist.py` | 97 | 2-11, 14, 18, 22-31, 35-58, 60-62, 65-78, 83-93, 95-96, 98-99, 101-102, 104-105, 108-109 | 30 | 0 (0%) |\n| `tools/legacy_reference.py` | 146 | 2, 4-7, 9-10, 12, 14, 17-25, 45, 47-48, 50-51, 53-54, 56-57, 59-67, 69-73, 110-112, 115-116, 119, 122-123, 125-126, 129-130, 133-134, 137-139, 141, 144-146, 148, 151-152, 154, 157-158, 161, 164, 167-168, 170, 172, 175, 178-181, 183-184, 187-189, 192-193, 195-196, 198 | 30 | 28 (93%) |\n\n**77 of 122 planted bugs caught (63%).**\n\nBugs the tests let through (each would ship unnoticed):\n\n- `slugify/slugify.py` line 32 in `_numeric_reference`: number changed by 1, `if 0xD800 <= value <= 0xDFFF:`\n- `tools/check_algorithms.py` line 13 in `check_goldens`: number changed by 1, `('xylophone x', {'separator': 'x', 'max_length': 100}, 'xylophonexx', 'xylophone`\n- `tools/check_algorithms.py` line 25 in `check_goldens`: and/or swapped, `assert parameter.kind == inspect.Parameter.KEYWORD_ONLY and parameter.default ==`\n- `tools/check_algorithms.py` line 40 in `check_differential`: number changed by 1, `corpus, ('-', '', '::', 'x'), (0, -1, 1, 3, 8, 100), (False, True), (False, True`\n- `tools/check_algorithms.py` line 40 in `check_differential`: number changed by 1, `corpus, ('-', '', '::', 'x'), (0, -1, 1, 3, 8, 100), (False, True), (False, True`\n- `tools/check_algorithms.py` line 40 in `check_differential`: number changed by 1, `corpus, ('-', '', '::', 'x'), (0, -1, 1, 3, 8, 100), (False, True), (False, True`\n- `tools/check_algorithms.py` line 40 in `check_differential`: number changed by 1, `corpus, ('-', '', '::', 'x'), (0, -1, 1, 3, 8, 100), (False, True), (False, True`\n- `tools/check_algorithms.py` line 40 in `check_differential`: number changed by 1, `corpus, ('-', '', '::', 'x'), (0, -1, 1, 3, 8, 100), (False, True), (False, True`\n- `tools/check_algorithms.py` line 40 in `check_differential`: number changed by 1, `corpus, ('-', '', '::', 'x'), (0, -1, 1, 3, 8, 100), (False, True), (False, True`\n- `tools/check_algorithms.py` line 55 in `check_differential`: number changed by 1, `('::alpha::', 'a b c', 'abcdef', ''), (' ', '::', '', 'x'), (0, -2, 1, 5), (Fals`\n- `tools/check_algorithms.py` line 55 in `check_differential`: number changed by 1, `('::alpha::', 'a b c', 'abcdef', ''), (' ', '::', '', 'x'), (0, -2, 1, 5), (Fals`\n- `tools/check_algorithms.py` line 55 in `check_differential`: number changed by 1, `('::alpha::', 'a b c', 'abcdef', ''), (' ', '::', '', 'x'), (0, -2, 1, 5), (Fals`\n- `tools/check_algorithms.py` line 55 in `check_differential`: number changed by 1, `('::alpha::', 'a b c', 'abcdef', ''), (' ', '::', '', 'x'), (0, -2, 1, 5), (Fals`\n- `tools/check_dist.py` line 23 in `check_metadata`: comparison flipped (e.g. < to <=), `assert metadata['Name'] == 'python-slugify'`\n- `tools/check_dist.py` line 24 in `check_metadata`: comparison flipped (e.g. < to <=), `assert metadata['Version'] == '9.0.0'`\n- `tools/check_dist.py` line 25 in `check_metadata`: comparison flipped (e.g. < to <=), `assert metadata['Requires-Python'] == '>=3.10'`\n- `tools/check_dist.py` line 26 in `check_metadata`: comparison flipped (e.g. < to <=), `assert metadata['License-Expression'] == 'MIT'`\n- `tools/check_dist.py` line 27 in `check_metadata`: comparison flipped (e.g. < to <=), `assert set(metadata.get_all('Provides-Extra')) == {'unidecode', 'anyascii'}`\n- `tools/check_dist.py` line 30 in `check_metadata`: and/or swapped, `assert any('unidecode' in value.lower() and 'extra ==' in value for value in req`\n- `tools/check_dist.py` line 30 in `check_metadata`: comparison flipped (e.g. < to <=), `assert any('unidecode' in value.lower() and 'extra ==' in value for value in req`\n- ... and 25 more\n\nA test that fails on these changes would close the gap. This comment is advice only; it does not block the merge.",
+    "findings": [
+     {
+      "file": "slugify/__main__.py",
+      "changed": 13,
+      "uncovered": [],
+      "mutants": 4,
+      "caught": 4,
+      "survivors": []
+     },
+     {
+      "file": "slugify/__version__.py",
+      "changed": 2,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "slugify/slugify.py",
+      "changed": 134,
+      "uncovered": [],
+      "mutants": 30,
+      "caught": 29,
+      "survivors": [
+       {
+        "id": "_numeric_reference:7",
+        "function": "_numeric_reference",
+        "line": 32,
+        "mutation": "const",
+        "source_line": "if 0xD800 <= value <= 0xDFFF:",
+        "change": [
+         "-        if 55296 <= value <= 57343:",
+         "+        if 55296 <= value <= 57344:"
+        ],
+        "code": "if 0xD800 <= value <= 0xDFFF:"
+       }
+      ]
+     },
+     {
+      "file": "tools/check_algorithms.py",
+      "changed": 63,
+      "uncovered": [
+       2,
+       3,
+       5,
+       9,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       29,
+       31,
+       35,
+       38,
+       39,
+       41,
+       43,
+       44,
+       45,
+       46,
+       48,
+       50,
+       51,
+       52,
+       54,
+       56,
+       57,
+       58,
+       60,
+       61,
+       63,
+       64,
+       65,
+       66,
+       69,
+       70,
+       71
+      ],
+      "mutants": 28,
+      "caught": 16,
+      "survivors": [
+       {
+        "id": "check_goldens:0",
+        "function": "check_goldens",
+        "line": 25,
+        "mutation": "bool",
+        "source_line": "assert parameter.kind == inspect.Parameter.KEYWORD_ONLY and parameter.default == 'legacy'",
+        "change": [
+         "-    assert parameter.kind == inspect.Parameter.KEYWORD_ONLY and parameter.default == 'legacy'",
+         "+    assert parameter.kind == inspect.Parameter.KEYWORD_ONLY or parameter.default == 'legacy'"
+        ],
+        "code": "assert parameter.kind == inspect.Parameter.KEYWORD_ONLY and parameter.default =="
+       },
+       {
+        "id": "check_goldens:8",
+        "function": "check_goldens",
+        "line": 13,
+        "mutation": "const",
+        "source_line": "('xylophone x', {'separator': 'x', 'max_length': 100}, 'xylophonexx', 'xylophonexx'),",
+        "change": [
+         "-    cases = (('a&#39;b', {}, 'ab', 'a-b'), ('a&eacute;b', {}, 'ae-b', 'aeb'), ('a&#20320;b', {}, 'a-b', 'ani-b'), ('xylophone x', {'separator': 'x', 'max_length': 100}, 'xylophonexx', 'xylophonexx'), ('a b c', {'separator': '::', 'max_length': 3}, 'a::b', 'a'))",
+         "+    cases = (('a&#39;b', {}, 'ab', 'a-b'), ('a&eacute;b', {}, 'ae-b', 'aeb'), ('a&#20320;b', {}, 'a-b', 'ani-b'), ('xylophone x', {'separator': 'x', 'max_length': 101}, 'xylophonexx', 'xylophonexx'), ('a b c', {'separator': '::', 'max_length': 3}, 'a::b', 'a'))"
+        ],
+        "code": "('xylophone x', {'separator': 'x', 'max_length': 100}, 'xylophonexx', 'xylophone"
+       },
+       {
+        "id": "check_differential:8",
+        "function": "check_differential",
+        "line": 40,
+        "mutation": "const",
+        "source_line": "corpus, ('-', '', '::', 'x'), (0, -1, 1, 3, 8, 100), (False, True), (False, True), (False, True)):",
+        "change": [
+         "-    for text, separator, limit, boundary, order, unicode in itertools.product(corpus, ('-', '', '::', 'x'), (0, -1, 1, 3, 8, 100), (False, True), (False, True), (False, True)):",
+         "+    for text, separator, limit, boundary, order, unicode in itertools.product(corpus, ('-', '', '::', 'x'), (1, -1, 1, 3, 8, 100), (False, True), (False, True), (False, True)):"
+        ],
+        "code": "corpus, ('-', '', '::', 'x'), (0, -1, 1, 3, 8, 100), (False, True), (False, True"
+       },
+       {
+        "id": "check_differential:9",
+        "function": "check_differential",
+        "line": 40,
+        "mutation": "const",
+        "source_line": "corpus, ('-', '', '::', 'x'), (0, -1, 1, 3, 8, 100), (False, True), (False, True), (False, True)):",
+        "change": [
+         "-    for text, separator, limit, boundary, order, unicode in itertools.product(corpus, ('-', '', '::', 'x'), (0, -1, 1, 3, 8, 100), (False, True), (False, True), (False, True)):",
+         "+    for text, separator, limit, boundary, order, unicode in itertools.product(corpus, ('-', '', '::', 'x'), (0, -1, 2, 3, 8, 100), (False, True), (False, True), (False, True)):"
+        ],
+        "code": "corpus, ('-', '', '::', 'x'), (0, -1, 1, 3, 8, 100), (False, True), (False, True"
+       },
+       {
+        "id": "check_differential:10",
+        "function": "check_differential",
+        "line": 40,
+        "mutation": "const",
+        "source_line": "corpus, ('-', '', '::', 'x'), (0, -1, 1, 3, 8, 100), (False, True), (False, True), (False, True)):",
+        "change": [
+         "-    for text, separator, limit, boundary, order, unicode in itertools.product(corpus, ('-', '', '::', 'x'), (0, -1, 1, 3, 8, 100), (False, True), (False, True), (False, True)):",
+         "+    for text, separator, limit, boundary, order, unicode in itertools.product(corpus, ('-', '', '::', 'x'), (0, -1, 1, 4, 8, 100), (False, True), (False, True), (False, True)):"
+        ],
+        "code": "corpus, ('-', '', '::', 'x'), (0, -1, 1, 3, 8, 100), (False, True), (False, True"
+       },
+       {
+        "id": "check_differential:11",
+        "function": "check_differential",
+        "line": 40,
+        "mutation": "const",
+        "source_line": "corpus, ('-', '', '::', 'x'), (0, -1, 1, 3, 8, 100), (False, True), (False, True), (False, True)):",
+        "change": [
+         "-    for text, separator, limit, boundary, order, unicode in itertools.product(corpus, ('-', '', '::', 'x'), (0, -1, 1, 3, 8, 100), (False, True), (False, True), (False, True)):",
+         "+    for text, separator, limit, boundary, order, unicode in itertools.product(corpus, ('-', '', '::', 'x'), (0, -1, 1, 3, 9, 100), (False, True), (False, True), (False, True)):"
+        ],
+        "code": "corpus, ('-', '', '::', 'x'), (0, -1, 1, 3, 8, 100), (False, True), (False, True"
+       },
+       {
+        "id": "check_differential:12",
+        "function": "check_differential",
+        "line": 40,
+        "mutation": "const",
+        "source_line": "corpus, ('-', '', '::', 'x'), (0, -1, 1, 3, 8, 100), (False, True), (False, True), (False, True)):",
+        "change": [
+         "-    for text, separator, limit, boundary, order, unicode in itertools.product(corpus, ('-', '', '::', 'x'), (0, -1, 1, 3, 8, 100), (False, True), (False, True), (False, True)):",
+         "+    for text, separator, limit, boundary, order, unicode in itertools.product(corpus, ('-', '', '::', 'x'), (0, -1, 1, 3, 8, 101), (False, True), (False, True), (False, True)):"
+        ],
+        "code": "corpus, ('-', '', '::', 'x'), (0, -1, 1, 3, 8, 100), (False, True), (False, True"
+       },
+       {
+        "id": "check_differential:13",
+        "function": "check_differential",
+        "line": 55,
+        "mutation": "const",
+        "source_line": "('::alpha::', 'a b c', 'abcdef', ''), (' ', '::', '', 'x'), (0, -2, 1, 5), (False, True), (False, True)):",
+        "change": [
+         "-    for text, separator, limit, boundary, order in itertools.product(('::alpha::', 'a b c', 'abcdef', ''), (' ', '::', '', 'x'), (0, -2, 1, 5), (False, True), (False, True)):",
+         "+    for text, separator, limit, boundary, order in itertools.product(('::alpha::', 'a b c', 'abcdef', ''), (' ', '::', '', 'x'), (1, -2, 1, 5), (False, True), (False, True)):"
+        ],
+        "code": "('::alpha::', 'a b c', 'abcdef', ''), (' ', '::', '', 'x'), (0, -2, 1, 5), (Fals"
+       },
+       {
+        "id": "check_differential:14",
+        "function": "check_differential",
+        "line": 55,
+        "mutation": "const",
+        "source_line": "('::alpha::', 'a b c', 'abcdef', ''), (' ', '::', '', 'x'), (0, -2, 1, 5), (False, True), (False, True)):",
+        "change": [
+         "-    for text, separator, limit, boundary, order in itertools.product(('::alpha::', 'a b c', 'abcdef', ''), (' ', '::', '', 'x'), (0, -2, 1, 5), (False, True), (False, True)):",
+         "+    for text, separator, limit, boundary, order in itertools.product(('::alpha::', 'a b c', 'abcdef', ''), (' ', '::', '', 'x'), (0, -2, 2, 5), (False, True), (False, True)):"
+        ],
+        "code": "('::alpha::', 'a b c', 'abcdef', ''), (' ', '::', '', 'x'), (0, -2, 1, 5), (Fals"
+       },
+       {
+        "id": "check_differential:15",
+        "function": "check_differential",
+        "line": 55,
+        "mutation": "const",
+        "source_line": "('::alpha::', 'a b c', 'abcdef', ''), (' ', '::', '', 'x'), (0, -2, 1, 5), (False, True), (False, True)):",
+        "change": [
+         "-    for text, separator, limit, boundary, order in itertools.product(('::alpha::', 'a b c', 'abcdef', ''), (' ', '::', '', 'x'), (0, -2, 1, 5), (False, True), (False, True)):",
+         "+    for text, separator, limit, boundary, order in itertools.product(('::alpha::', 'a b c', 'abcdef', ''), (' ', '::', '', 'x'), (0, -2, 1, 6), (False, True), (False, True)):"
+        ],
+        "code": "('::alpha::', 'a b c', 'abcdef', ''), (' ', '::', '', 'x'), (0, -2, 1, 5), (Fals"
+       },
+       {
+        "id": "check_differential:16",
+        "function": "check_differential",
+        "line": 40,
+        "mutation": "const",
+        "source_line": "corpus, ('-', '', '::', 'x'), (0, -1, 1, 3, 8, 100), (False, True), (False, True), (False, True)):",
+        "change": [
+         "-    for text, separator, limit, boundary, order, unicode in itertools.product(corpus, ('-', '', '::', 'x'), (0, -1, 1, 3, 8, 100), (False, True), (False, True), (False, True)):",
+         "+    for text, separator, limit, boundary, order, unicode in itertools.product(corpus, ('-', '', '::', 'x'), (0, -2, 1, 3, 8, 100), (False, True), (False, True), (False, True)):"
+        ],
+        "code": "corpus, ('-', '', '::', 'x'), (0, -1, 1, 3, 8, 100), (False, True), (False, True"
+       },
+       {
+        "id": "check_differential:17",
+        "function": "check_differential",
+        "line": 55,
+        "mutation": "const",
+        "source_line": "('::alpha::', 'a b c', 'abcdef', ''), (' ', '::', '', 'x'), (0, -2, 1, 5), (False, True), (False, True)):",
+        "change": [
+         "-    for text, separator, limit, boundary, order in itertools.product(('::alpha::', 'a b c', 'abcdef', ''), (' ', '::', '', 'x'), (0, -2, 1, 5), (False, True), (False, True)):",
+         "+    for text, separator, limit, boundary, order in itertools.product(('::alpha::', 'a b c', 'abcdef', ''), (' ', '::', '', 'x'), (0, -3, 1, 5), (False, True), (False, True)):"
+        ],
+        "code": "('::alpha::', 'a b c', 'abcdef', ''), (' ', '::', '', 'x'), (0, -2, 1, 5), (Fals"
+       }
+      ]
+     },
+     {
+      "file": "tools/check_dist.py",
+      "changed": 97,
+      "uncovered": [
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       14,
+       18,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       60,
+       61,
+       62,
+       65,
+       66,
+       67,
+       68,
+       69,
+       70,
+       71,
+       72,
+       73,
+       74,
+       75,
+       76,
+       77,
+       78,
+       83,
+       84,
+       85,
+       86,
+       87,
+       88,
+       89,
+       90,
+       91,
+       92,
+       93,
+       95,
+       96,
+       98,
+       99,
+       101,
+       102,
+       104,
+       105,
+       108,
+       109
+      ],
+      "mutants": 30,
+      "caught": 0,
+      "survivors": [
+       {
+        "id": "check_metadata:0",
+        "function": "check_metadata",
+        "line": 23,
+        "mutation": "cmp",
+        "source_line": "assert metadata['Name'] == 'python-slugify'",
+        "change": [
+         "-    assert metadata['Name'] == 'python-slugify'",
+         "+    assert metadata['Name'] != 'python-slugify'"
+        ],
+        "code": "assert metadata['Name'] == 'python-slugify'"
+       },
+       {
+        "id": "check_metadata:1",
+        "function": "check_metadata",
+        "line": 24,
+        "mutation": "cmp",
+        "source_line": "assert metadata['Version'] == '9.0.0'",
+        "change": [
+         "-    assert metadata['Version'] == '9.0.0'",
+         "+    assert metadata['Version'] != '9.0.0'"
+        ],
+        "code": "assert metadata['Version'] == '9.0.0'"
+       },
+       {
+        "id": "check_metadata:2",
+        "function": "check_metadata",
+        "line": 25,
+        "mutation": "cmp",
+        "source_line": "assert metadata['Requires-Python'] == '>=3.10'",
+        "change": [
+         "-    assert metadata['Requires-Python'] == '>=3.10'",
+         "+    assert metadata['Requires-Python'] != '>=3.10'"
+        ],
+        "code": "assert metadata['Requires-Python'] == '>=3.10'"
+       },
+       {
+        "id": "check_metadata:3",
+        "function": "check_metadata",
+        "line": 26,
+        "mutation": "cmp",
+        "source_line": "assert metadata['License-Expression'] == 'MIT'",
+        "change": [
+         "-    assert metadata['License-Expression'] == 'MIT'",
+         "+    assert metadata['License-Expression'] != 'MIT'"
+        ],
+        "code": "assert metadata['License-Expression'] == 'MIT'"
+       },
+       {
+        "id": "check_metadata:4",
+        "function": "check_metadata",
+        "line": 27,
+        "mutation": "cmp",
+        "source_line": "assert set(metadata.get_all('Provides-Extra')) == {'unidecode', 'anyascii'}",
+        "change": [
+         "-    assert set(metadata.get_all('Provides-Extra')) == {'unidecode', 'anyascii'}",
+         "+    assert set(metadata.get_all('Provides-Extra')) != {'unidecode', 'anyascii'}"
+        ],
+        "code": "assert set(metadata.get_all('Provides-Extra')) == {'unidecode', 'anyascii'}"
+       },
+       {
+        "id": "check_metadata:5",
+        "function": "check_metadata",
+        "line": 30,
+        "mutation": "bool",
+        "source_line": "assert any('unidecode' in value.lower() and 'extra ==' in value for value in requirements)",
+        "change": [
+         "-    assert any(('unidecode' in value.lower() and 'extra ==' in value for value in requirements))",
+         "+    assert any(('unidecode' in value.lower() or 'extra ==' in value for value in requirements))"
+        ],
+        "code": "assert any('unidecode' in value.lower() and 'extra ==' in value for value in req"
+       },
+       {
+        "id": "check_metadata:6",
+        "function": "check_metadata",
+        "line": 31,
+        "mutation": "bool",
+        "source_line": "assert any('anyascii' in value and 'extra ==' in value for value in requirements)",
+        "change": [
+         "-    assert any(('anyascii' in value and 'extra ==' in value for value in requirements))",
+         "+    assert any(('anyascii' in value or 'extra ==' in value for value in requirements))"
+        ],
+        "code": "assert any('anyascii' in value and 'extra ==' in value for value in requirements"
+       },
+       {
+        "id": "check_metadata:7",
+        "function": "check_metadata",
+        "line": 30,
+        "mutation": "cmp",
+        "source_line": "assert any('unidecode' in value.lower() and 'extra ==' in value for value in requirements)",
+        "change": [
+         "-    assert any(('unidecode' in value.lower() and 'extra ==' in value for value in requirements))",
+         "+    assert any(('unidecode' not in value.lower() and 'extra ==' in value for value in requirements))"
+        ],
+        "code": "assert any('unidecode' in value.lower() and 'extra ==' in value for value in req"
+       },
+       {
+        "id": "check_metadata:9",
+        "function": "check_metadata",
+        "line": 31,
+        "mutation": "cmp",
+        "source_line": "assert any('anyascii' in value and 'extra ==' in value for value in requirements)",
+        "change": [
+         "-    assert any(('anyascii' in value and 'extra ==' in value for value in requirements))",
+         "+    assert any(('anyascii' not in value and 'extra ==' in value for value in requirements))"
+        ],
+        "code": "assert any('anyascii' in value and 'extra ==' in value for value in requirements"
+       },
+       {
+        "id": "main:1",
+        "function": "main",
+        "line": 38,
+        "mutation": "cmp",
+        "source_line": "if args.outdir is not None:",
+        "change": [
+         "-    if args.outdir is not None:",
+         "+    if args.outdir is None:"
+        ],
+        "code": "if args.outdir is not None:"
+       },
+       {
+        "id": "main:2",
+        "function": "main",
+        "line": 40,
+        "mutation": "neg",
+        "source_line": "if args.outdir.exists() and any(args.outdir.iterdir()):",
+        "change": [
+         "-        if args.outdir.exists() and any(args.outdir.iterdir()):",
+         "+        if not (args.outdir.exists() and any(args.outdir.iterdir())):"
+        ],
+        "code": "if args.outdir.exists() and any(args.outdir.iterdir()):"
+       },
+       {
+        "id": "main:6",
+        "function": "main",
+        "line": 44,
+        "mutation": "cmp",
+        "source_line": "dist = args.outdir if args.outdir is not None else scratch / 'dist'",
+        "change": [
+         "-        dist = args.outdir if args.outdir is not None else scratch / 'dist'",
+         "+        dist = args.outdir if args.outdir is None else scratch / 'dist'"
+        ],
+        "code": "dist = args.outdir if args.outdir is not None else scratch / 'dist'"
+       },
+       {
+        "id": "main:7",
+        "function": "main",
+        "line": 44,
+        "mutation": "bin",
+        "source_line": "dist = args.outdir if args.outdir is not None else scratch / 'dist'",
+        "change": [
+         "-        dist = args.outdir if args.outdir is not None else scratch / 'dist'",
+         "+        dist = args.outdir if args.outdir is not None else scratch * 'dist'"
+        ],
+        "code": "dist = args.outdir if args.outdir is not None else scratch / 'dist'"
+       },
+       {
+        "id": "main:8",
+        "function": "main",
+        "line": 47,
+        "mutation": "const",
+        "source_line": "assert len(artifacts) == 2",
+        "change": [
+         "-        assert len(artifacts) == 2",
+         "+        assert len(artifacts) == 3"
+        ],
+        "code": "assert len(artifacts) == 2"
+       },
+       {
+        "id": "main:9",
+        "function": "main",
+        "line": 50,
+        "mutation": "cmp",
+        "source_line": "if artifact.suffix == '.whl':",
+        "change": [
+         "-            if artifact.suffix == '.whl':",
+         "+            if artifact.suffix != '.whl':"
+        ],
+        "code": "if artifact.suffix == '.whl':"
+       },
+       {
+        "id": "main:11",
+        "function": "main",
+        "line": 73,
+        "mutation": "bin",
+        "source_line": "bin_dir = env / ('Scripts' if os.name == 'nt' else 'bin')",
+        "change": [
+         "-            bin_dir = env / ('Scripts' if os.name == 'nt' else 'bin')",
+         "+            bin_dir = env * ('Scripts' if os.name == 'nt' else 'bin')"
+        ],
+        "code": "bin_dir = env / ('Scripts' if os.name == 'nt' else 'bin')"
+       },
+       {
+        "id": "main:12",
+        "function": "main",
+        "line": 74,
+        "mutation": "bin",
+        "source_line": "python = bin_dir / ('python.exe' if os.name == 'nt' else 'python')",
+        "change": [
+         "-            python = bin_dir / ('python.exe' if os.name == 'nt' else 'python')",
+         "+            python = bin_dir * ('python.exe' if os.name == 'nt' else 'python')"
+        ],
+        "code": "python = bin_dir / ('python.exe' if os.name == 'nt' else 'python')"
+       },
+       {
+        "id": "main:14",
+        "function": "main",
+        "line": 83,
+        "mutation": "bin",
+        "source_line": "checks = scratch / 'check_algorithms.py'",
+        "change": [
+         "-            checks = scratch / 'check_algorithms.py'",
+         "+            checks = scratch * 'check_algorithms.py'"
+        ],
+        "code": "checks = scratch / 'check_algorithms.py'"
+       },
+       {
+        "id": "main:16",
+        "function": "main",
+        "line": 98,
+        "mutation": "bool",
+        "source_line": "assert invalid.returncode == 2 and 'invalid choice' in invalid.stderr",
+        "change": [
+         "-                assert invalid.returncode == 2 and 'invalid choice' in invalid.stderr",
+         "+                assert invalid.returncode == 2 or 'invalid choice' in invalid.stderr"
+        ],
+        "code": "assert invalid.returncode == 2 and 'invalid choice' in invalid.stderr"
+       },
+       {
+        "id": "main:17",
+        "function": "main",
+        "line": 54,
+        "mutation": "cmp",
+        "source_line": "assert 'slugify/py.typed' in names",
+        "change": [
+         "-                    assert 'slugify/py.typed' in names",
+         "+                    assert 'slugify/py.typed' not in names"
+        ],
+        "code": "assert 'slugify/py.typed' in names"
+       },
+       {
+        "id": "main:18",
+        "function": "main",
+        "line": 58,
+        "mutation": "cmp",
+        "source_line": "assert b'slugify = slugify.__main__:main' in entry",
+        "change": [
+         "-                    assert b'slugify = slugify.__main__:main' in entry",
+         "+                    assert b'slugify = slugify.__main__:main' not in entry"
+        ],
+        "code": "assert b'slugify = slugify.__main__:main' in entry"
+       },
+       {
+        "id": "main:19",
+        "function": "main",
+        "line": 68,
+        "mutation": "cmp",
+        "source_line": "assert metadata is not None",
+        "change": [
+         "-                    assert metadata is not None",
+         "+                    assert metadata is None"
+        ],
+        "code": "assert metadata is not None"
+       },
+       {
+        "id": "main:21",
+        "function": "main",
+        "line": 73,
+        "mutation": "cmp",
+        "source_line": "bin_dir = env / ('Scripts' if os.name == 'nt' else 'bin')",
+        "change": [
+         "-            bin_dir = env / ('Scripts' if os.name == 'nt' else 'bin')",
+         "+            bin_dir = env / ('Scripts' if os.name != 'nt' else 'bin')"
+        ],
+        "code": "bin_dir = env / ('Scripts' if os.name == 'nt' else 'bin')"
+       },
+       {
+        "id": "main:22",
+        "function": "main",
+        "line": 74,
+        "mutation": "cmp",
+        "source_line": "python = bin_dir / ('python.exe' if os.name == 'nt' else 'python')",
+        "change": [
+         "-            python = bin_dir / ('python.exe' if os.name == 'nt' else 'python')",
+         "+            python = bin_dir / ('python.exe' if os.name != 'nt' else 'python')"
+        ],
+        "code": "python = bin_dir / ('python.exe' if os.name == 'nt' else 'python')"
+       },
+       {
+        "id": "main:23",
+        "function": "main",
+        "line": 75,
+        "mutation": "cmp",
+        "source_line": "command = bin_dir / ('slugify.exe' if os.name == 'nt' else 'slugify')",
+        "change": [
+         "-            command = bin_dir / ('slugify.exe' if os.name == 'nt' else 'slugify')",
+         "+            command = bin_dir / ('slugify.exe' if os.name != 'nt' else 'slugify')"
+        ],
+        "code": "command = bin_dir / ('slugify.exe' if os.name == 'nt' else 'slugify')"
+       },
+       {
+        "id": "main:24",
+        "function": "main",
+        "line": 95,
+        "mutation": "cmp",
+        "source_line": "assert output == expected + '\\n'",
+        "change": [
+         "-                    assert output == expected + '\\n'",
+         "+                    assert output != expected + '\\n'"
+        ],
+        "code": "assert output == expected + '\\n'"
+       },
+       {
+        "id": "main:25",
+        "function": "main",
+        "line": 98,
+        "mutation": "cmp",
+        "source_line": "assert invalid.returncode == 2 and 'invalid choice' in invalid.stderr",
+        "change": [
+         "-                assert invalid.returncode == 2 and 'invalid choice' in invalid.stderr",
+         "+                assert invalid.returncode != 2 and 'invalid choice' in invalid.stderr"
+        ],
+        "code": "assert invalid.returncode == 2 and 'invalid choice' in invalid.stderr"
+       },
+       {
+        "id": "main:27",
+        "function": "main",
+        "line": 70,
+        "mutation": "bool",
+        "source_line": "assert not any('__pycache__' in name or name.endswith(('.pyc', '.pyo')) for name in names)",
+        "change": [
+         "-            assert not any(('__pycache__' in name or name.endswith(('.pyc', '.pyo')) for name in names))",
+         "+            assert not any(('__pycache__' in name and name.endswith(('.pyc', '.pyo')) for name in names))"
+        ],
+        "code": "assert not any('__pycache__' in name or name.endswith(('.pyc', '.pyo')) for name"
+       },
+       {
+        "id": "main:29",
+        "function": "main",
+        "line": 95,
+        "mutation": "bin",
+        "source_line": "assert output == expected + '\\n'",
+        "change": [
+         "-                    assert output == expected + '\\n'",
+         "+                    assert output == expected - '\\n'"
+        ],
+        "code": "assert output == expected + '\\n'"
+       },
+       {
+        "id": "main:32",
+        "function": "main",
+        "line": 65,
+        "mutation": "bin",
+        "source_line": "assert any(name.endswith('/' + required) for name in names), required",
+        "change": [
+         "-                        assert any((name.endswith('/' + required) for name in names)), required",
+         "+                        assert any((name.endswith('/' - required) for name in names)), required"
+        ],
+        "code": "assert any(name.endswith('/' + required) for name in names), required"
+       }
+      ]
+     },
+     {
+      "file": "tools/legacy_reference.py",
+      "changed": 146,
+      "uncovered": [
+       2,
+       4,
+       5,
+       6,
+       7,
+       9,
+       10,
+       12,
+       14,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       45,
+       47,
+       48,
+       50,
+       51,
+       53,
+       54,
+       56,
+       57,
+       59,
+       60,
+       61,
+       62,
+       63,
+       64,
+       65,
+       66,
+       67,
+       69,
+       70,
+       71,
+       72,
+       73,
+       110,
+       111,
+       112,
+       115,
+       116,
+       119,
+       122,
+       123,
+       125,
+       126,
+       129,
+       130,
+       133,
+       134,
+       137,
+       138,
+       139,
+       141,
+       144,
+       145,
+       146,
+       148,
+       151,
+       152,
+       154,
+       157,
+       158,
+       161,
+       164,
+       167,
+       168,
+       170,
+       172,
+       175,
+       178,
+       179,
+       180,
+       181,
+       183,
+       184,
+       187,
+       188,
+       189,
+       192,
+       193,
+       195,
+       196,
+       198
+      ],
+      "mutants": 30,
+      "caught": 28,
+      "survivors": [
+       {
+        "id": "slugify:17",
+        "function": "slugify",
+        "line": 192,
+        "mutation": "cmp",
+        "source_line": "if max_length > 0:",
+        "change": [
+         "-    if max_length > 0:",
+         "+    if max_length >= 0:"
+        ],
+        "code": "if max_length > 0:"
+       },
+       {
+        "id": "smart_truncate:6",
+        "function": "smart_truncate",
+        "line": 30,
+        "mutation": "const",
+        "source_line": "max_length: int = 0,",
+        "change": [
+         "-def smart_truncate(string: str, max_length: int=0, word_boundary: bool=False, separator: str=' ', save_order: bool=False) -> str:",
+         "+def smart_truncate(string: str, max_length: int=1, word_boundary: bool=False, separator: str=' ', save_order: bool=False) -> str:"
+        ],
+        "code": "max_length: int = 0,"
+       }
+      ]
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 14,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "bc388221e3",
+   "subject": "Reject bool max_length and non-str separator (#196)",
+   "review": {
+    "seconds": 17,
+    "comment": "**agent-mesh test check** for `cd145da150dd`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `slugify/slugify.py` | 8 | none | 3 | 3 (100%) |\n\n**3 of 3 planted bugs caught (100%).**",
+    "findings": [
+     {
+      "file": "slugify/slugify.py",
+      "changed": 8,
+      "uncovered": [],
+      "mutants": 3,
+      "caught": 3,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 13,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "df37f92c53",
+   "subject": "Support uppercase hexadecimal references in modern slugs (#195)",
+   "review": {
+    "seconds": 17,
+    "comment": "**agent-mesh test check** for `caa692e4a7b3`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `slugify/slugify.py` | 2 | none | 1 | 1 (100%) |\n\n**1 of 1 planted bugs caught (100%).**",
+    "findings": [
+     {
+      "file": "slugify/slugify.py",
+      "changed": 2,
+      "uncovered": [],
+      "mutants": 1,
+      "caught": 1,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 13,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "548b14fab3",
+   "subject": "Preserve fitting post-replacement output during modern truncation (#193)",
+   "review": {
+    "seconds": 22,
+    "comment": "**agent-mesh test check** for `9a7c2cd97870`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `slugify/slugify.py` | 3 | none | 7 | 7 (100%) |\n\n**7 of 7 planted bugs caught (100%).**",
+    "findings": [
+     {
+      "file": "slugify/slugify.py",
+      "changed": 3,
+      "uncovered": [],
+      "mutants": 7,
+      "caught": 7,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 14,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "3f9e9b79b1",
+   "subject": "Freeze legacy into _legacy.py, reorganize tests, ship 9.1.0 (#198)",
+   "review": {
+    "seconds": 42,
+    "comment": "**agent-mesh test check** for `ee233ca351e8`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `slugify/__version__.py` | 1 | none | 0 | n/a |\n| `slugify/_legacy.py` | 139 | 56, 123 | 30 | 28 (93%) |\n| `slugify/slugify.py` | 69 | none | 10 | 10 (100%) |\n| `slugify/special.py` | 4 | none | 1 | 1 (100%) |\n| `tools/check_dist.py` | 4 | 24, 62 | 1 | 0 (0%) |\n\n**39 of 42 planted bugs caught (93%).**\n\nBugs the tests let through (each would ship unnoticed):\n\n- `slugify/_legacy.py` line 90 in `smart_truncate`: comparison flipped (e.g. < to <=), `if next_len < max_length:`\n- `slugify/_legacy.py` line 156 in `slugify`: comparison flipped (e.g. < to <=), `if max_length > 0:`\n- `tools/check_dist.py` line 24 in `check_metadata`: comparison flipped (e.g. < to <=), `assert metadata['Version'] == '9.1.0'`\n\nA test that fails on these changes would close the gap. This comment is advice only; it does not block the merge.",
+    "findings": [
+     {
+      "file": "slugify/__version__.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "slugify/_legacy.py",
+      "changed": 139,
+      "uncovered": [
+       56,
+       123
+      ],
+      "mutants": 30,
+      "caught": 28,
+      "survivors": [
+       {
+        "id": "slugify:17",
+        "function": "slugify",
+        "line": 156,
+        "mutation": "cmp",
+        "source_line": "if max_length > 0:",
+        "change": [
+         "-    if max_length > 0:",
+         "+    if max_length >= 0:"
+        ],
+        "code": "if max_length > 0:"
+       },
+       {
+        "id": "smart_truncate:16",
+        "function": "smart_truncate",
+        "line": 90,
+        "mutation": "cmp",
+        "source_line": "if next_len < max_length:",
+        "change": [
+         "-            if next_len < max_length:",
+         "+            if next_len <= max_length:"
+        ],
+        "code": "if next_len < max_length:"
+       }
+      ]
+     },
+     {
+      "file": "slugify/slugify.py",
+      "changed": 69,
+      "uncovered": [],
+      "mutants": 10,
+      "caught": 10,
+      "survivors": []
+     },
+     {
+      "file": "slugify/special.py",
+      "changed": 4,
+      "uncovered": [],
+      "mutants": 1,
+      "caught": 1,
+      "survivors": []
+     },
+     {
+      "file": "tools/check_dist.py",
+      "changed": 4,
+      "uncovered": [
+       24,
+       62
+      ],
+      "mutants": 1,
+      "caught": 0,
+      "survivors": [
+       {
+        "id": "check_metadata:1",
+        "function": "check_metadata",
+        "line": 24,
+        "mutation": "cmp",
+        "source_line": "assert metadata['Version'] == '9.1.0'",
+        "change": [
+         "-    assert metadata['Version'] == '9.1.0'",
+         "+    assert metadata['Version'] != '9.1.0'"
+        ],
+        "code": "assert metadata['Version'] == '9.1.0'"
+       }
+      ]
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 14,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "8f9a550a90",
+   "subject": "Avoid trailing post-replacement delimiters in modern hard cuts (#200)",
+   "review": {
+    "seconds": 19,
+    "comment": "**agent-mesh test check** for `b9f627540e02`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `slugify/slugify.py` | 5 | none | 4 | 3 (75%) |\n\n**3 of 4 planted bugs caught (75%).**\n\nBugs the tests let through (each would ship unnoticed):\n\n- `slugify/slugify.py` line 100 in `_modern_truncate`: arithmetic operator swapped, `delimiter = separator * (index - previous_index)`\n\nA test that fails on these changes would close the gap. This comment is advice only; it does not block the merge.",
+    "findings": [
+     {
+      "file": "slugify/slugify.py",
+      "changed": 5,
+      "uncovered": [],
+      "mutants": 4,
+      "caught": 3,
+      "survivors": [
+       {
+        "id": "_modern_truncate:30",
+        "function": "_modern_truncate",
+        "line": 100,
+        "mutation": "bin",
+        "source_line": "delimiter = separator * (index - previous_index)",
+        "change": [
+         "-        delimiter = separator * (index - previous_index)",
+         "+        delimiter = separator * (index + previous_index)"
+        ],
+        "code": "delimiter = separator * (index - previous_index)"
+       }
+      ]
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 14,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "cf6cd3dad4",
+   "subject": "Skip the transliteration backend for ASCII text (#201)",
+   "review": {
+    "seconds": 19,
+    "comment": "**agent-mesh test check** for `a56d69862c1e`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `slugify/__version__.py` | 1 | none | 0 | n/a |\n| `slugify/_legacy.py` | 2 | none | 2 | 2 (100%) |\n| `slugify/slugify.py` | 2 | none | 2 | 2 (100%) |\n| `tools/check_dist.py` | 2 | 24 | 1 | 0 (0%) |\n\n**4 of 5 planted bugs caught (80%).**\n\nBugs the tests let through (each would ship unnoticed):\n\n- `tools/check_dist.py` line 24 in `check_metadata`: comparison flipped (e.g. < to <=), `assert metadata['Version'] == '9.1.1'`\n\nA test that fails on these changes would close the gap. This comment is advice only; it does not block the merge.",
+    "findings": [
+     {
+      "file": "slugify/__version__.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "slugify/_legacy.py",
+      "changed": 2,
+      "uncovered": [],
+      "mutants": 2,
+      "caught": 2,
+      "survivors": []
+     },
+     {
+      "file": "slugify/slugify.py",
+      "changed": 2,
+      "uncovered": [],
+      "mutants": 2,
+      "caught": 2,
+      "survivors": []
+     },
+     {
+      "file": "tools/check_dist.py",
+      "changed": 2,
+      "uncovered": [
+       24
+      ],
+      "mutants": 1,
+      "caught": 0,
+      "survivors": [
+       {
+        "id": "check_metadata:1",
+        "function": "check_metadata",
+        "line": 24,
+        "mutation": "cmp",
+        "source_line": "assert metadata['Version'] == '9.1.1'",
+        "change": [
+         "-    assert metadata['Version'] == '9.1.1'",
+         "+    assert metadata['Version'] != '9.1.1'"
+        ],
+        "code": "assert metadata['Version'] == '9.1.1'"
+       }
+      ]
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 13,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "c9e9698c70",
+   "subject": "Preserve modern word-boundary replacement delimiters (#204)",
+   "review": {
+    "seconds": 21,
+    "comment": "**agent-mesh test check** for `785e173f53bd`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `slugify/__version__.py` | 1 | none | 0 | n/a |\n| `slugify/slugify.py` | 9 | none | 8 | 8 (100%) |\n| `tools/check_dist.py` | 2 | 24 | 1 | 0 (0%) |\n\n**8 of 9 planted bugs caught (89%).**\n\nBugs the tests let through (each would ship unnoticed):\n\n- `tools/check_dist.py` line 24 in `check_metadata`: comparison flipped (e.g. < to <=), `assert metadata['Version'] == '9.1.2'`\n\nA test that fails on these changes would close the gap. This comment is advice only; it does not block the merge.",
+    "findings": [
+     {
+      "file": "slugify/__version__.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "slugify/slugify.py",
+      "changed": 9,
+      "uncovered": [],
+      "mutants": 8,
+      "caught": 8,
+      "survivors": []
+     },
+     {
+      "file": "tools/check_dist.py",
+      "changed": 2,
+      "uncovered": [
+       24
+      ],
+      "mutants": 1,
+      "caught": 0,
+      "survivors": [
+       {
+        "id": "check_metadata:1",
+        "function": "check_metadata",
+        "line": 24,
+        "mutation": "cmp",
+        "source_line": "assert metadata['Version'] == '9.1.2'",
+        "change": [
+         "-    assert metadata['Version'] == '9.1.2'",
+         "+    assert metadata['Version'] != '9.1.2'"
+        ],
+        "code": "assert metadata['Version'] == '9.1.2'"
+       }
+      ]
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 13,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "cb0539e970",
+   "subject": "Release 9.2.0: keep combining marks and in-word joiners in modern Unicode slugs (#215)",
+   "review": {
+    "seconds": 41,
+    "comment": "**agent-mesh test check** for `6e73cc83b11c`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `slugify/__version__.py` | 1 | none | 0 | n/a |\n| `slugify/slugify.py` | 37 | none | 29 | 22 (76%) |\n| `tools/check_dist.py` | 2 | 24 | 1 | 0 (0%) |\n\n**22 of 30 planted bugs caught (73%).**\n\nBugs the tests let through (each would ship unnoticed):\n\n- `slugify/slugify.py` line 77 in `_is_combining_mark`: comparison flipped (e.g. < to <=), `if '\\ufe00' <= char <= '\\ufe0f' or '\\U000e0100' <= char <= '\\U000e01ef':`\n- `slugify/slugify.py` line 77 in `_is_combining_mark`: comparison flipped (e.g. < to <=), `if '\\ufe00' <= char <= '\\ufe0f' or '\\U000e0100' <= char <= '\\U000e01ef':`\n- `slugify/slugify.py` line 77 in `_is_combining_mark`: comparison flipped (e.g. < to <=), `if '\\ufe00' <= char <= '\\ufe0f' or '\\U000e0100' <= char <= '\\U000e01ef':`\n- `slugify/slugify.py` line 78 in `_is_combining_mark`: returns None instead, `return False`\n- `slugify/slugify.py` line 93 in `_replace_disallowed_unicode`: number changed by 1, `last = len(text) - 1`\n- `slugify/slugify.py` line 100 in `_replace_disallowed_unicode`: arithmetic operator swapped, `text[index + 1].isalnum() or _is_combining_mark(text[index + 1])):`\n- `slugify/slugify.py` line 100 in `_replace_disallowed_unicode`: number changed by 1, `text[index + 1].isalnum() or _is_combining_mark(text[index + 1])):`\n- `tools/check_dist.py` line 24 in `check_metadata`: comparison flipped (e.g. < to <=), `assert metadata['Version'] == '9.2.0'`\n\nA test that fails on these changes would close the gap. This comment is advice only; it does not block the merge.",
+    "findings": [
+     {
+      "file": "slugify/__version__.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "slugify/slugify.py",
+      "changed": 37,
+      "uncovered": [],
+      "mutants": 29,
+      "caught": 22,
+      "survivors": [
+       {
+        "id": "_is_combining_mark:3",
+        "function": "_is_combining_mark",
+        "line": 78,
+        "mutation": "ret",
+        "source_line": "return False",
+        "change": [
+         "-        return False",
+         "+        return None"
+        ],
+        "code": "return False"
+       },
+       {
+        "id": "_is_combining_mark:5",
+        "function": "_is_combining_mark",
+        "line": 77,
+        "mutation": "cmp",
+        "source_line": "if '\\ufe00' <= char <= '\\ufe0f' or '\\U000e0100' <= char <= '\\U000e01ef':",
+        "change": [
+         "-    if '\ufe00' <= char <= '\ufe0f' or '\udb40\udd00' <= char <= '\udb40\uddef':",
+         "+    if '\ufe00' < char <= '\ufe0f' or '\udb40\udd00' <= char <= '\udb40\uddef':"
+        ],
+        "code": "if '\\ufe00' <= char <= '\\ufe0f' or '\\U000e0100' <= char <= '\\U000e01ef':"
+       },
+       {
+        "id": "_is_combining_mark:7",
+        "function": "_is_combining_mark",
+        "line": 77,
+        "mutation": "cmp",
+        "source_line": "if '\\ufe00' <= char <= '\\ufe0f' or '\\U000e0100' <= char <= '\\U000e01ef':",
+        "change": [
+         "-    if '\ufe00' <= char <= '\ufe0f' or '\udb40\udd00' <= char <= '\udb40\uddef':",
+         "+    if '\ufe00' <= char <= '\ufe0f' or '\udb40\udd00' < char <= '\udb40\uddef':"
+        ],
+        "code": "if '\\ufe00' <= char <= '\\ufe0f' or '\\U000e0100' <= char <= '\\U000e01ef':"
+       },
+       {
+        "id": "_is_combining_mark:8",
+        "function": "_is_combining_mark",
+        "line": 77,
+        "mutation": "cmp",
+        "source_line": "if '\\ufe00' <= char <= '\\ufe0f' or '\\U000e0100' <= char <= '\\U000e01ef':",
+        "change": [
+         "-    if '\ufe00' <= char <= '\ufe0f' or '\udb40\udd00' <= char <= '\udb40\uddef':",
+         "+    if '\ufe00' <= char <= '\ufe0f' or '\udb40\udd00' <= char < '\udb40\uddef':"
+        ],
+        "code": "if '\\ufe00' <= char <= '\\ufe0f' or '\\U000e0100' <= char <= '\\U000e01ef':"
+       },
+       {
+        "id": "_replace_disallowed_unicode:5",
+        "function": "_replace_disallowed_unicode",
+        "line": 93,
+        "mutation": "const",
+        "source_line": "last = len(text) - 1",
+        "change": [
+         "-    last = len(text) - 1",
+         "+    last = len(text) - 2"
+        ],
+        "code": "last = len(text) - 1"
+       },
+       {
+        "id": "_replace_disallowed_unicode:13",
+        "function": "_replace_disallowed_unicode",
+        "line": 100,
+        "mutation": "bin",
+        "source_line": "text[index + 1].isalnum() or _is_combining_mark(text[index + 1])):",
+        "change": [
+         "-        elif in_word and char in WORD_JOINERS and (index < last) and (text[index + 1].isalnum() or _is_combining_mark(text[index + 1])):",
+         "+        elif in_word and char in WORD_JOINERS and (index < last) and (text[index + 1].isalnum() or _is_combining_mark(text[index - 1])):"
+        ],
+        "code": "text[index + 1].isalnum() or _is_combining_mark(text[index + 1])):"
+       },
+       {
+        "id": "_replace_disallowed_unicode:15",
+        "function": "_replace_disallowed_unicode",
+        "line": 100,
+        "mutation": "const",
+        "source_line": "text[index + 1].isalnum() or _is_combining_mark(text[index + 1])):",
+        "change": [
+         "-        elif in_word and char in WORD_JOINERS and (index < last) and (text[index + 1].isalnum() or _is_combining_mark(text[index + 1])):",
+         "+        elif in_word and char in WORD_JOINERS and (index < last) and (text[index + 1].isalnum() or _is_combining_mark(text[index + 2])):"
+        ],
+        "code": "text[index + 1].isalnum() or _is_combining_mark(text[index + 1])):"
+       }
+      ]
+     },
+     {
+      "file": "tools/check_dist.py",
+      "changed": 2,
+      "uncovered": [
+       24
+      ],
+      "mutants": 1,
+      "caught": 0,
+      "survivors": [
+       {
+        "id": "check_metadata:1",
+        "function": "check_metadata",
+        "line": 24,
+        "mutation": "cmp",
+        "source_line": "assert metadata['Version'] == '9.2.0'",
+        "change": [
+         "-    assert metadata['Version'] == '9.2.0'",
+         "+    assert metadata['Version'] != '9.2.0'"
+        ],
+        "code": "assert metadata['Version'] == '9.2.0'"
+       }
+      ]
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 14,
+    "findings": [],
+    "pr": null
+   }
+  }
+ ]
+}

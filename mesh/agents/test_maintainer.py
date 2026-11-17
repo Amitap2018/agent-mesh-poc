@@ -16,6 +16,7 @@ import ast
 import json
 import os
 import re
+import shlex
 import subprocess
 import tempfile
 
@@ -57,6 +58,52 @@ def _norm(code):
         return ast.dump(ast.parse(code.strip()))   # ignores formatting and comments
     except SyntaxError:
         return code
+
+
+def changed_globals(old_src, new_src):
+    """Names of module-level assignments whose value changed (tables of formats, constants)."""
+    def top(src):
+        try:
+            tree = ast.parse(src)
+        except SyntaxError:
+            return {}
+        out = {}
+        for n in tree.body:
+            if isinstance(n, (ast.Assign, ast.AnnAssign)):
+                targets = n.targets if isinstance(n, ast.Assign) else [n.target]
+                for tg in targets:
+                    if isinstance(tg, ast.Name):
+                        out[tg.id] = ast.dump(n.value) if n.value is not None else ""
+        return out
+    old, new = top(old_src), top(new_src)
+    return sorted(k for k in new if k in old and old[k] != new[k])
+
+
+def referenced_names(test_src):
+    """{test function: identifiers it uses (names and attribute names)}."""
+    try:
+        tree = ast.parse(test_src)
+    except SyntaxError:
+        return {}
+    def names(node):
+        return {x.id for x in ast.walk(node) if isinstance(x, ast.Name)} | \
+               {x.attr for x in ast.walk(node) if isinstance(x, ast.Attribute)} | \
+               {a.arg for a in getattr(getattr(node, "args", None), "args", [])}     # fixtures by parameter
+    helpers = {n.name: n for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+               and not n.name.startswith("test")}
+    out = {}
+    for n in tree.body:
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name.startswith("test"):
+            seen, todo = set(), names(n)
+            while todo:                            # through the file's own helpers and fixtures
+                x = todo.pop()
+                if x in seen:
+                    continue
+                seen.add(x)
+                if x in helpers:
+                    todo |= names(helpers[x]) - seen
+            out[n.name] = seen
+    return out
 
 
 def unit_lines(src, names):
@@ -129,7 +176,8 @@ def classify(test_id, error_text, touched_units, changed, removed, flaky):
         return "removed", "uses %s, which no longer exists" % ", ".join(gone)
     hit = sorted(set(touched_units) & set(changed))
     if hit:
-        return "changed", "exercises %s, changed since the last check" % ", ".join(hit)
+        return "changed", "exercises %s, changed since the last check" % ", ".join(
+            "module setting " + h[8:] if h.startswith("<global>") else h for h in hit)
     return "unrelated", "touches no changed code: likely a dependency or environment change"
 
 
@@ -159,7 +207,7 @@ class TestMaintainerAgent(Agent):
             out = os.path.join(tmp, "c.json")
             self.ctx.sandbox.run("%s -m coverage run --rcfile=%s --include=%s -m pytest -q -p no:cacheprovider %s; "
                                  "%s -m coverage json --rcfile=%s --show-contexts -o %s" % (
-                                     self._py(wd), rc, src_rel, " ".join(test_ids), self._py(wd), rc, out),
+                                     self._py(wd), rc, src_rel, " ".join(shlex.quote(t) for t in test_ids), self._py(wd), rc, out),
                                  wd, timeout=900, offline=True)
             if not os.path.exists(out):
                 return {}
@@ -241,17 +289,36 @@ class TestMaintainerAgent(Agent):
                 if src_rel and os.path.exists(os.path.join(wd, src_rel)):
                     old = subprocess.run(["git", "show", "%s:%s" % (base_sha, src_rel)], cwd=wd,
                                          capture_output=True, text=True).stdout
-                    changed, removed = changed_units(old, open(os.path.join(wd, src_rel)).read())
+                    new_src = open(os.path.join(wd, src_rel)).read()
+                    changed, removed = changed_units(old, new_src)
+                    # module-level settings that changed (tables, constants): count as changed code too
+                    changed += ["<global>%s" % g for g in changed_globals(old, new_src)]
                 touched = self._touched(wd, ids, src_rel) if src_rel and os.path.exists(os.path.join(wd, src_rel)) else {}
+                # a test that fails at the call itself (a changed signature) runs no line of the module, so
+                # per-test coverage misses it: also count the changed names the test refers to directly
+                refs = referenced_names(head_txt)
                 for t in ids:
-                    passes = sum(self._pytest(wd, t, timeout=300)[0] == 0 for _ in range(RERUNS))
+                    fn = t.split("::")[-1].split("[")[0]
+                    direct = [u for u in changed if (u[8:] if u.startswith("<global>") else u.split(".")[-1])
+                              in refs.get(fn, set())]
+                    ran = set(touched.get(t, []))
+                    if ran:      # it runs the module's code, and the module's settings changed under it
+                        direct += [u for u in changed if u.startswith("<global>")]
+                    touched[t] = sorted(ran | set(direct))
+                for t in ids:
+                    # node ids of parametrized tests carry their parameters ("&#X41;" etc.): always quote them
+                    passes = sum(self._pytest(wd, shlex.quote(t), timeout=300)[0] == 0 for _ in range(RERUNS))
                     err = out.split(t, 1)[-1][:600] if t in out else ""
                     case, detail = classify(t, err, touched.get(t, []), changed, removed,
                                             (passes, RERUNS) if passes else None)
+                    gone = [u for u in removed if u.split(".")[-1] in refs.get(t.split("::")[-1].split("[")[0], set())]
+                    if gone and case not in ("flaky",):  # it uses code that no longer exists
+                        case, detail = "removed", "uses %s, which no longer exists" % ", ".join(gone)
                     findings.append({"test": t, "case": case, "detail": detail, "source": src_rel})
                     edits.setdefault(test_rel, []).append((t.split("::")[-1].split("[")[0], case, detail))
                     if case == "changed":
-                        regenerate.setdefault(src_rel, set()).update(set(touched.get(t, [])) & set(changed))
+                        regenerate.setdefault(src_rel, set()).update(
+                            u for u in set(touched.get(t, [])) & set(changed) if not u.startswith("<global>"))
             findings = pre + findings + human
 
             touched_files = bool(pre)

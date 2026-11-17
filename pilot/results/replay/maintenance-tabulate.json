@@ -1,0 +1,170 @@
+{
+ "library": "python-tabulate",
+ "module": "tabulate/__init__.py",
+ "window": [
+  "3681fa565d",
+  "5f877749b6",
+  "4c39df9755",
+  "2f7f69d6f8",
+  "cf15727ee7",
+  "b47acc1b80",
+  "c327d6c419",
+  "382a933132",
+  "315f6c1725",
+  "e6a24aa6e0"
+ ],
+ "start": "268615a5c2",
+ "starting_suite": {
+  "tests": 162,
+  "skipped": [],
+  "env_errors": null,
+  "engine_errors": null,
+  "files": [
+   "tests_mesh/test_mesh_suite.py"
+  ],
+  "reverse": true,
+  "seconds": 10
+ },
+ "steps": [
+  {
+   "commit": "3681fa565d",
+   "subject": "UNDO: Enforce ruff/flake8-bugbear rules (B)",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 13,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "5f877749b6",
+   "subject": "UNDO: Apply ruff/pyupgrade rule UP035",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 13,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "4c39df9755",
+   "subject": "UNDO: Apply ruff/pyupgrade rule UP031",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 13,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "2f7f69d6f8",
+   "subject": "UNDO: Apply ruff/pyupgrade rule UP007",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 14,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "cf15727ee7",
+   "subject": "UNDO: ruff format & ruff check",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 13,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "b47acc1b80",
+   "subject": "UNDO: move implementation of the CLI utility to tabulate/cli.py",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 13,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "c327d6c419",
+   "subject": "UNDO: implement support of JSONL and CSV input formats in command line utility",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 14,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "382a933132",
+   "subject": "UNDO: Simplify version and imports",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 13,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "315f6c1725",
+   "subject": "UNDO: One last fix for flit builds",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 13,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "e6a24aa6e0",
+   "subject": "UNDO: fix #241 - escape pipe character in github and pipe formats",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 22,
+    "findings": [
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_pipe_escapes_pipe_char",
+      "case": "changed",
+      "detail": "exercises module setting _table_formats, changed since the last check",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_regression.py::test_github_escape_pipe_character",
+      "case": "human-written",
+      "detail": "reported only"
+     }
+    ],
+    "pr": {
+     "title": "Test maintenance: 1 generated test(s) after changes to main",
+     "body": "Generated tests failed on main after changes between `3351fe2baa89` and `d04745ed1cb3`.\n\n| Test | Case | Why |\n|---|---|---|\n| `tests_mesh/test_mesh_suite.py::test_pipe_escapes_pipe_char` | changed | exercises module setting _table_formats, changed since the last check |\n| `test/test_regression.py::test_github_escape_pipe_character` | human-written | reported only |\n\n**changed**: the old test is removed and 0 new test(s) pin the code as it is now. Please check the new expectations: if the change was intended, approve; if it is a regression, reject this PR and fix the code instead.\n**flaky**: quarantined with a skip marker and the evidence.\n**removed**: the code it tested is gone.\n**unrelated** and **human-written** failures are only reported; nothing was edited for them.",
+     "labels": [
+      "ai-generated",
+      "test-maintenance",
+      "needs-human-review"
+     ]
+    }
+   }
+  }
+ ]
+}

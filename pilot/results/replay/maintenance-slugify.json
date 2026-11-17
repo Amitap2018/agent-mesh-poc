@@ -1,0 +1,1416 @@
+{
+ "library": "python-slugify",
+ "module": "slugify/slugify.py",
+ "window": [
+  "c9e9698c70",
+  "cf6cd3dad4",
+  "8f9a550a90",
+  "3f9e9b79b1",
+  "548b14fab3",
+  "df37f92c53",
+  "bc388221e3",
+  "f635127015",
+  "1ef698fa7a",
+  "6f381ac152"
+ ],
+ "start": "35aca63fc2",
+ "starting_suite": {
+  "tests": 112,
+  "skipped": [],
+  "env_errors": null,
+  "engine_errors": null,
+  "files": [
+   "tests_mesh/test_mesh_suite.py"
+  ],
+  "reverse": true,
+  "seconds": 12
+ },
+ "steps": [
+  {
+   "commit": "c9e9698c70",
+   "subject": "UNDO: Preserve modern word-boundary replacement delimiters (#204)",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 21,
+    "findings": [
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_r1b1_kill_word_boundary_leading_delimiter_run_kept_for_first_word",
+      "case": "changed",
+      "detail": "exercises _modern_truncate, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_truncation_with_repeated_delimiters_from_post_replacement",
+      "case": "changed",
+      "detail": "exercises _modern_truncate, changed since the last check",
+      "source": "slugify/slugify.py"
+     }
+    ],
+    "pr": {
+     "title": "Test maintenance: 2 generated test(s) after changes to main",
+     "body": "Generated tests failed on main after changes between `b19415b93692` and `a28f20f12951`.\n\n| Test | Case | Why |\n|---|---|---|\n| `tests_mesh/test_mesh_suite.py::test_r1b1_kill_word_boundary_leading_delimiter_run_kept_for_first_word` | changed | exercises _modern_truncate, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_truncation_with_repeated_delimiters_from_post_replacement` | changed | exercises _modern_truncate, changed since the last check |\n\n**changed**: the old test is removed and 5 new test(s) pin the code as it is now. Please check the new expectations: if the change was intended, approve; if it is a regression, reject this PR and fix the code instead.\n**flaky**: quarantined with a skip marker and the evidence.\n**removed**: the code it tested is gone.\n**unrelated** and **human-written** failures are only reported; nothing was edited for them.",
+     "labels": [
+      "ai-generated",
+      "test-maintenance",
+      "needs-human-review"
+     ]
+    }
+   }
+  },
+  {
+   "commit": "cf6cd3dad4",
+   "subject": "UNDO: Skip the transliteration backend for ASCII text (#201)",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 23,
+    "findings": [
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_ascii_text_never_imports_backend",
+      "case": "changed",
+      "detail": "exercises _transliterate, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_fullwidth_ascii_needs_no_backend",
+      "case": "changed",
+      "detail": "exercises _transliterate, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_non_ascii_text_that_becomes_ascii_after_nfkd_skips_backend",
+      "case": "changed",
+      "detail": "exercises _transliterate, changed since the last check",
+      "source": "slugify/slugify.py"
+     }
+    ],
+    "pr": {
+     "title": "Test maintenance: 3 generated test(s) after changes to main",
+     "body": "Generated tests failed on main after changes between `30f4b1478f11` and `4a6dadc8a59f`.\n\n| Test | Case | Why |\n|---|---|---|\n| `tests_mesh/test_mesh_suite.py::test_ascii_text_never_imports_backend` | changed | exercises _transliterate, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_fullwidth_ascii_needs_no_backend` | changed | exercises _transliterate, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_non_ascii_text_that_becomes_ascii_after_nfkd_skips_backend` | changed | exercises _transliterate, changed since the last check |\n\n**changed**: the old test is removed and 2 new test(s) pin the code as it is now. Please check the new expectations: if the change was intended, approve; if it is a regression, reject this PR and fix the code instead.\n**flaky**: quarantined with a skip marker and the evidence.\n**removed**: the code it tested is gone.\n**unrelated** and **human-written** failures are only reported; nothing was edited for them.",
+     "labels": [
+      "ai-generated",
+      "test-maintenance",
+      "needs-human-review"
+     ]
+    }
+   }
+  },
+  {
+   "commit": "8f9a550a90",
+   "subject": "UNDO: Avoid trailing post-replacement delimiters in modern hard cuts (#200)",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 20,
+    "findings": [
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_truncation_with_leading_delimiter_from_post_replacement",
+      "case": "changed",
+      "detail": "exercises _modern_truncate, changed since the last check",
+      "source": "slugify/slugify.py"
+     }
+    ],
+    "pr": {
+     "title": "Test maintenance: 1 generated test(s) after changes to main",
+     "body": "Generated tests failed on main after changes between `b68c11d575f0` and `929566fc3108`.\n\n| Test | Case | Why |\n|---|---|---|\n| `tests_mesh/test_mesh_suite.py::test_truncation_with_leading_delimiter_from_post_replacement` | changed | exercises _modern_truncate, changed since the last check |\n\n**changed**: the old test is removed and 5 new test(s) pin the code as it is now. Please check the new expectations: if the change was intended, approve; if it is a regression, reject this PR and fix the code instead.\n**flaky**: quarantined with a skip marker and the evidence.\n**removed**: the code it tested is gone.\n**unrelated** and **human-written** failures are only reported; nothing was edited for them.",
+     "labels": [
+      "ai-generated",
+      "test-maintenance",
+      "needs-human-review"
+     ]
+    }
+   }
+  },
+  {
+   "commit": "3f9e9b79b1",
+   "subject": "UNDO: Freeze legacy into _legacy.py, reorganize tests, ship 9.1.0 (#198)",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 22,
+    "findings": [
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_default_algorithm_dispatches_to_legacy_with_all_args",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_explicit_legacy_dispatch_passes_values",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_modern_does_not_call_legacy",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     }
+    ],
+    "pr": {
+     "title": "Test maintenance: 3 generated test(s) after changes to main",
+     "body": "Generated tests failed on main after changes between `0bca06c3bb4d` and `bdb4b40f72e3`.\n\n| Test | Case | Why |\n|---|---|---|\n| `tests_mesh/test_mesh_suite.py::test_default_algorithm_dispatches_to_legacy_with_all_args` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_explicit_legacy_dispatch_passes_values` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_modern_does_not_call_legacy` | changed | exercises slugify, changed since the last check |\n\n**changed**: the old test is removed and 12 new test(s) pin the code as it is now. Please check the new expectations: if the change was intended, approve; if it is a regression, reject this PR and fix the code instead.\n**flaky**: quarantined with a skip marker and the evidence.\n**removed**: the code it tested is gone.\n**unrelated** and **human-written** failures are only reported; nothing was edited for them.",
+     "labels": [
+      "ai-generated",
+      "test-maintenance",
+      "needs-human-review"
+     ]
+    }
+   }
+  },
+  {
+   "commit": "548b14fab3",
+   "subject": "UNDO: Preserve fitting post-replacement output during modern truncation (#193)",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 20,
+    "findings": [
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_r1b1_kill_modern_truncate_fits_exactly_keeps_trailing_delimiter",
+      "case": "changed",
+      "detail": "exercises _modern_truncate, changed since the last check",
+      "source": "slugify/slugify.py"
+     }
+    ],
+    "pr": {
+     "title": "Test maintenance: 1 generated test(s) after changes to main",
+     "body": "Generated tests failed on main after changes between `bc5af979e9fb` and `c25c847eaaec`.\n\n| Test | Case | Why |\n|---|---|---|\n| `tests_mesh/test_mesh_suite.py::test_r1b1_kill_modern_truncate_fits_exactly_keeps_trailing_delimiter` | changed | exercises _modern_truncate, changed since the last check |\n\n**changed**: the old test is removed and 6 new test(s) pin the code as it is now. Please check the new expectations: if the change was intended, approve; if it is a regression, reject this PR and fix the code instead.\n**flaky**: quarantined with a skip marker and the evidence.\n**removed**: the code it tested is gone.\n**unrelated** and **human-written** failures are only reported; nothing was edited for them.",
+     "labels": [
+      "ai-generated",
+      "test-maintenance",
+      "needs-human-review"
+     ]
+    }
+   }
+  },
+  {
+   "commit": "df37f92c53",
+   "subject": "UNDO: Support uppercase hexadecimal references in modern slugs (#195)",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 19,
+    "findings": [
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_entities_decoded[&#X41;-a]",
+      "case": "changed",
+      "detail": "exercises _decode_entities, changed since the last check",
+      "source": "slugify/slugify.py"
+     }
+    ],
+    "pr": {
+     "title": "Test maintenance: 1 generated test(s) after changes to main",
+     "body": "Generated tests failed on main after changes between `98c7fab9c50d` and `aa2df3cbd909`.\n\n| Test | Case | Why |\n|---|---|---|\n| `tests_mesh/test_mesh_suite.py::test_entities_decoded[&#X41;-a]` | changed | exercises _decode_entities, changed since the last check |\n\n**changed**: the old test is removed and 5 new test(s) pin the code as it is now. Please check the new expectations: if the change was intended, approve; if it is a regression, reject this PR and fix the code instead.\n**flaky**: quarantined with a skip marker and the evidence.\n**removed**: the code it tested is gone.\n**unrelated** and **human-written** failures are only reported; nothing was edited for them.",
+     "labels": [
+      "ai-generated",
+      "test-maintenance",
+      "needs-human-review"
+     ]
+    }
+   }
+  },
+  {
+   "commit": "bc388221e3",
+   "subject": "UNDO: Reject bool max_length and non-str separator (#196)",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 38,
+    "findings": [
+     {
+      "test": "tests/test_slugify_slugify_agent4.py::test_slugify__contact_jane_d_1000_5__raises_typeerror",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_bad_max_length_type[5.0]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_bad_max_length_type[5]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_bad_max_length_type[False]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_bad_max_length_type[None]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_bad_max_length_type[True]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_bad_max_length_type[bad5]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_bad_separator_type[-]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_bad_separator_type[1]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_bad_separator_type[None]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_bad_separator_type[bad3]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_type_validation_message_names_type",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     }
+    ],
+    "pr": {
+     "title": "Test maintenance: 12 generated test(s) after changes to main",
+     "body": "Generated tests failed on main after changes between `243a4c562e4d` and `bebb39f270bd`.\n\n| Test | Case | Why |\n|---|---|---|\n| `tests/test_slugify_slugify_agent4.py::test_slugify__contact_jane_d_1000_5__raises_typeerror` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_bad_max_length_type[5.0]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_bad_max_length_type[5]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_bad_max_length_type[False]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_bad_max_length_type[None]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_bad_max_length_type[True]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_bad_max_length_type[bad5]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_bad_separator_type[-]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_bad_separator_type[1]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_bad_separator_type[None]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_bad_separator_type[bad3]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_type_validation_message_names_type` | changed | exercises slugify, changed since the last check |\n\n**changed**: the old test is removed and 10 new test(s) pin the code as it is now. Please check the new expectations: if the change was intended, approve; if it is a regression, reject this PR and fix the code instead.\n**flaky**: quarantined with a skip marker and the evidence.\n**removed**: the code it tested is gone.\n**unrelated** and **human-written** failures are only reported; nothing was edited for them.",
+     "labels": [
+      "ai-generated",
+      "test-maintenance",
+      "needs-human-review"
+     ]
+    }
+   }
+  },
+  {
+   "commit": "f635127015",
+   "subject": "UNDO: Prepare 9.0.0 with legacy-default and opt-in modern algorithms (#191)",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 278,
+    "findings": [
+     {
+      "test": "tests/test_slugify_slugify_agent6.py::test__decode_entities__contact_jane_d_1_1_1_aelig__returns_contact_jane_do",
+      "case": "removed",
+      "detail": "uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent6.py::test__decode_entities__contact_jane_d_0_1_1_aelig__returns_contact_jane_do",
+      "case": "removed",
+      "detail": "uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent6.py::test__decode_entities__contact_jane_d_1_0_1_aelig__returns_contact_jane_do",
+      "case": "removed",
+      "detail": "uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent6.py::test__decode_entities__contact_jane_d_1_1_0_aelig__returns_contact_jane_do",
+      "case": "removed",
+      "detail": "uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent6.py::test__decode_entities__contact_jane_d_1_1_1_modern__returns_contact_jane_do",
+      "case": "removed",
+      "detail": "uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent.py::test__modern_truncate__contact_jane_d_1_1_empty_1__returns_c",
+      "case": "removed",
+      "detail": "uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent.py::test__modern_truncate__empty_1_1_empty_1__returns_empty",
+      "case": "removed",
+      "detail": "uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent.py::test__modern_truncate__contact_jane_d_0_1_empty_1__returns_contact_jane_do",
+      "case": "removed",
+      "detail": "uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent.py::test__modern_truncate__contact_jane_d_1_0_empty_1__returns_c",
+      "case": "removed",
+      "detail": "uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent.py::test__modern_truncate__contact_jane_d_1_1_empty_0__returns_c",
+      "case": "removed",
+      "detail": "uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent5.py::test__modern_truncate__contact_jane_d_1_1_1_1__returns_c",
+      "case": "removed",
+      "detail": "uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent5.py::test__modern_truncate__empty_1_1_1_1__returns_empty",
+      "case": "removed",
+      "detail": "uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent5.py::test__modern_truncate__contact_jane_d_1_0_1_1__returns_c",
+      "case": "removed",
+      "detail": "uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent5.py::test__modern_truncate__contact_jane_d_1_1_1_0__returns_c",
+      "case": "removed",
+      "detail": "uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent5.py::test__modern_truncate__3_0_gbp_inr_1__returns_inr3",
+      "case": "removed",
+      "detail": "uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent5.py::test__modern_truncate__eur_1000_5_eur_empty_1__returns_eur",
+      "case": "removed",
+      "detail": "uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent3.py::test__modern_truncate__contact_jane_d_1_1_empty_1__returns_c",
+      "case": "removed",
+      "detail": "uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent3.py::test__modern_truncate__empty_1_1_empty_1__returns_empty",
+      "case": "removed",
+      "detail": "uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent3.py::test__modern_truncate__contact_jane_d_0_1_empty_1__returns_contact_jane_do",
+      "case": "removed",
+      "detail": "uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent3.py::test__modern_truncate__contact_jane_d_1_0_empty_1__returns_c",
+      "case": "removed",
+      "detail": "uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent3.py::test__modern_truncate__contact_jane_d_1_1_empty_0__returns_c",
+      "case": "removed",
+      "detail": "uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent2.py::test__transliterate__contact_jane_d_auto__returns_contact_jane_do",
+      "case": "removed",
+      "detail": "uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent2.py::test__transliterate__contact_jane_d_text_unidecode__returns_contact_jane_do",
+      "case": "removed",
+      "detail": "uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent4.py::test_slugify__contact_jane_d_empty__raises_valueerror",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent4.py::test_slugify__contact_jane_d_empty__raises_valueerror_10",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent4.py::test_slugify__contact_jane_d_empty__raises_valueerror_11",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent4.py::test_slugify__contact_jane_d_modern__returns_contact_jane_do",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent7.py::test_slugify__contact_jane_d_empty__raises_valueerror",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent7.py::test_slugify__contact_jane_d_empty__raises_valueerror_8",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent7.py::test_slugify__contact_jane_d_empty__raises_valueerror_9",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests/test_slugify_slugify_agent7.py::test_slugify__contact_jane_d_modern__returns_contact_jane_do",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_all_exports",
+      "case": "changed",
+      "detail": "exercises module setting __all__, smart_truncate, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_allow_unicode_keeps_cyrillic",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_allow_unicode_lowercase",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_allow_unicode_never_calls_backend",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_allow_unicode_nfkc_compat",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_allow_unicode_nfkc_composes",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_allow_unicode_punctuation_removed",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_allow_unicode_underscore_is_separator",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_ascii_apostrophe_becomes_separator",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_auto_falls_back_to_text_unidecode",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_auto_prefers_unidecode",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_auto_raises_when_no_backend_available",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_backend_receives_nfkd_text",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_bad_text_type[1.5]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_bad_text_type[123]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_bad_text_type[None]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_bad_text_type[bad3]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_bad_text_type[bad4]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_bad_text_type[bad5]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_basic_slugs[!!!-]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_basic_slugs[----]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_basic_slugs[-]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_basic_slugs[-a--a]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_basic_slugs[ABC123-abc123]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_basic_slugs[a",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_basic_slugs[a--b-a-b]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_basic_slugs[a\\tb\\nc-a-b-c]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_basic_slugs[foo_bar-foo-bar]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_bytearray_input",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_bytes_input",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_bytes_invalid_utf8_ignored",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_bytes_utf8_decoded",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_curly_apostrophe_removed_after_transliteration",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_curly_apostrophe_with_allow_unicode_becomes_separator",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_decimal_disabled",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_decimal_disabled_keeps_hex_working",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_disabling_one_kind_keeps_others",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_empty_bytes",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_empty_regex_pattern_falls_back_to_default",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_entities_disabled",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_entity_decoded_before_quote_handling",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_explicit_anyascii_backend_uses_anyascii_function",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_explicit_backend_does_not_fall_back[anyascii-anyascii]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_explicit_backend_does_not_fall_back[text-unidecode-text_unidecode]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_explicit_backend_does_not_fall_back[unidecode-unidecode]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_explicit_text_unidecode_backend",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_explicit_unidecode_backend",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_hard_cut_mid_word",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_hard_cut_never_leaves_trailing_delimiter",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_hard_cut_whole_words",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_hex_disabled_keeps_decimal_working",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_hexadecimal_disabled",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_idempotent_on_ascii[x--y]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_invalid_algorithm_raises",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_invalid_backend_even_for_ascii[AUTO]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_invalid_backend_even_for_ascii[None]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_invalid_backend_even_for_ascii[]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_invalid_backend_even_for_ascii[bogus]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_invalid_backend_even_for_ascii[text_unidecode]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_invalid_numeric_references_left_for_filtering[&#1114112;-1114112]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_invalid_numeric_references_left_for_filtering[&#55296;-55296]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_invalid_numeric_references_left_for_filtering[&#57343;-57343]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_invalid_numeric_references_left_for_filtering[&#99999999999;-99999999999]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_invalid_numeric_references_left_for_filtering[&#x110000;-x110000]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_invalid_numeric_references_left_for_filtering[&#xD800;-xd800]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_invalid_reference_does_not_affect_neighbors",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_invalid_replacement_stage[Both]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_invalid_replacement_stage[None]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_invalid_replacement_stage[PRE]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_invalid_replacement_stage[]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_invalid_replacement_stage[after]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_legacy_default_matches_explicit_legacy[]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_legacy_default_matches_explicit_legacy[foo_bar]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_lowercase_false_preserves_case",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_lowercase_true_is_default",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_modern_matches_legacy_on_simple_ascii[foo_bar]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_no_truncation_for_zero_or_negative",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_no_truncation_when_fits_exactly",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_null_reference_becomes_separator",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_number_commas[1,000,000-1000000]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_number_commas[1,000-1000]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_number_commas[1,5-15]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_number_commas[1,a-1-a]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_number_commas[a,1-a-1]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_number_commas[a,b-a-b]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_numeric_reference_without_semicolon_not_decoded",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_post_replacement_can_target_dash",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_post_replacement_dashes_mapped_to_separator",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_post_replacements_are_not_filtered",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_pre_replacements_are_filtered",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_quoted_text_is_stripped",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_r1b1_kill_numeric_reference_e000_is_decoded",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_real_auto_backend_transliterates",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_real_backend_transliterates[text-unidecode-text_unidecode]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_regex_pattern_applied_after_lowercasing",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_regex_pattern_compiled",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_regex_pattern_keeps_underscore",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_regex_pattern_string",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_replacement_applied_before_cleanup",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_replacement_order_is_respected",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_replacement_simple",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_replacement_stage_both_applies_post",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_replacement_stage_post_only",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_replacement_stage_pre_only",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_replacements_applied_before_stopwords_filtering_post",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_replacements_empty",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_replacements_iterator_is_materialized_once",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_separator[+-a+b+c]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_separator[--a-b-c]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_separator[-abc]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_separator[_-a_b_c]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_separator[__-a__b__c]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_separator_with_no_words",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_stopwords_case_insensitive_when_lowercasing",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_stopwords_case_sensitive_when_not_lowercasing",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_stopwords_empty_iterable_noop",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_stopwords_generator_is_consumed_once_and_works",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_stopwords_match_whole_words_only",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_stopwords_multiple",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_stopwords_remove_everything",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_stopwords_removed",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_stopwords_with_separator",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_stopwords_with_set_and_tuple",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_truncation_applies_after_stopwords_and_replacements",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_truncation_invariants[False-False---one]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_truncation_invariants[False-False-_-one]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_truncation_invariants[False-False-__-one]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_truncation_invariants[False-True---one]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_truncation_invariants[False-True-_-one]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_truncation_invariants[False-True-__-one]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_truncation_invariants[True-False---one]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_truncation_invariants[True-False-_-one]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_truncation_invariants[True-False-__-one]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_truncation_invariants[True-True---one]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_truncation_invariants[True-True-_-one]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_truncation_invariants[True-True-__-one]",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_truncation_multichar_separator_counts_output_length",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_truncation_with_empty_separator",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_truncation_with_single_char_custom_separator",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_word_boundary_basic",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_word_boundary_fills_with_later_words_when_not_save_order",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_word_boundary_nothing_fits_falls_back_to_hard_cut",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_word_boundary_oversized_first_word_no_leading_delimiter",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_word_boundary_oversized_first_word_save_order_hard_cuts",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     },
+     {
+      "test": "tests_mesh/test_mesh_suite.py::test_word_boundary_save_order_stops_at_first_miss",
+      "case": "changed",
+      "detail": "exercises slugify, changed since the last check",
+      "source": "slugify/slugify.py"
+     }
+    ],
+    "pr": {
+     "title": "Test maintenance: 176 generated test(s) after changes to main",
+     "body": "Generated tests failed on main after changes between `9751940b7907` and `a45988c5ba33`.\n\n| Test | Case | Why |\n|---|---|---|\n| `tests/test_slugify_slugify_agent6.py::test__decode_entities__contact_jane_d_1_1_1_aelig__returns_contact_jane_do` | removed | uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists |\n| `tests/test_slugify_slugify_agent6.py::test__decode_entities__contact_jane_d_0_1_1_aelig__returns_contact_jane_do` | removed | uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists |\n| `tests/test_slugify_slugify_agent6.py::test__decode_entities__contact_jane_d_1_0_1_aelig__returns_contact_jane_do` | removed | uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists |\n| `tests/test_slugify_slugify_agent6.py::test__decode_entities__contact_jane_d_1_1_0_aelig__returns_contact_jane_do` | removed | uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists |\n| `tests/test_slugify_slugify_agent6.py::test__decode_entities__contact_jane_d_1_1_1_modern__returns_contact_jane_do` | removed | uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists |\n| `tests/test_slugify_slugify_agent.py::test__modern_truncate__contact_jane_d_1_1_empty_1__returns_c` | removed | uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists |\n| `tests/test_slugify_slugify_agent.py::test__modern_truncate__empty_1_1_empty_1__returns_empty` | removed | uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists |\n| `tests/test_slugify_slugify_agent.py::test__modern_truncate__contact_jane_d_0_1_empty_1__returns_contact_jane_do` | removed | uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists |\n| `tests/test_slugify_slugify_agent.py::test__modern_truncate__contact_jane_d_1_0_empty_1__returns_c` | removed | uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists |\n| `tests/test_slugify_slugify_agent.py::test__modern_truncate__contact_jane_d_1_1_empty_0__returns_c` | removed | uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists |\n| `tests/test_slugify_slugify_agent5.py::test__modern_truncate__contact_jane_d_1_1_1_1__returns_c` | removed | uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists |\n| `tests/test_slugify_slugify_agent5.py::test__modern_truncate__empty_1_1_1_1__returns_empty` | removed | uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists |\n| `tests/test_slugify_slugify_agent5.py::test__modern_truncate__contact_jane_d_1_0_1_1__returns_c` | removed | uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists |\n| `tests/test_slugify_slugify_agent5.py::test__modern_truncate__contact_jane_d_1_1_1_0__returns_c` | removed | uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists |\n| `tests/test_slugify_slugify_agent5.py::test__modern_truncate__3_0_gbp_inr_1__returns_inr3` | removed | uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists |\n| `tests/test_slugify_slugify_agent5.py::test__modern_truncate__eur_1000_5_eur_empty_1__returns_eur` | removed | uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists |\n| `tests/test_slugify_slugify_agent3.py::test__modern_truncate__contact_jane_d_1_1_empty_1__returns_c` | removed | uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists |\n| `tests/test_slugify_slugify_agent3.py::test__modern_truncate__empty_1_1_empty_1__returns_empty` | removed | uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists |\n| `tests/test_slugify_slugify_agent3.py::test__modern_truncate__contact_jane_d_0_1_empty_1__returns_contact_jane_do` | removed | uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists |\n| `tests/test_slugify_slugify_agent3.py::test__modern_truncate__contact_jane_d_1_0_empty_1__returns_c` | removed | uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists |\n| `tests/test_slugify_slugify_agent3.py::test__modern_truncate__contact_jane_d_1_1_empty_0__returns_c` | removed | uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists |\n| `tests/test_slugify_slugify_agent2.py::test__transliterate__contact_jane_d_auto__returns_contact_jane_do` | removed | uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists |\n| `tests/test_slugify_slugify_agent2.py::test__transliterate__contact_jane_d_text_unidecode__returns_contact_jane_do` | removed | uses _decode_entities, _modern_truncate, _numeric_reference, _transliterate, which no longer exists |\n| `tests/test_slugify_slugify_agent4.py::test_slugify__contact_jane_d_empty__raises_valueerror` | changed | exercises slugify, changed since the last check |\n| `tests/test_slugify_slugify_agent4.py::test_slugify__contact_jane_d_empty__raises_valueerror_10` | changed | exercises slugify, changed since the last check |\n| `tests/test_slugify_slugify_agent4.py::test_slugify__contact_jane_d_empty__raises_valueerror_11` | changed | exercises slugify, changed since the last check |\n| `tests/test_slugify_slugify_agent4.py::test_slugify__contact_jane_d_modern__returns_contact_jane_do` | changed | exercises slugify, changed since the last check |\n| `tests/test_slugify_slugify_agent7.py::test_slugify__contact_jane_d_empty__raises_valueerror` | changed | exercises slugify, changed since the last check |\n| `tests/test_slugify_slugify_agent7.py::test_slugify__contact_jane_d_empty__raises_valueerror_8` | changed | exercises slugify, changed since the last check |\n| `tests/test_slugify_slugify_agent7.py::test_slugify__contact_jane_d_empty__raises_valueerror_9` | changed | exercises slugify, changed since the last check |\n| `tests/test_slugify_slugify_agent7.py::test_slugify__contact_jane_d_modern__returns_contact_jane_do` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_all_exports` | changed | exercises module setting __all__, smart_truncate, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_allow_unicode_keeps_cyrillic` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_allow_unicode_lowercase` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_allow_unicode_never_calls_backend` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_allow_unicode_nfkc_compat` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_allow_unicode_nfkc_composes` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_allow_unicode_punctuation_removed` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_allow_unicode_underscore_is_separator` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_ascii_apostrophe_becomes_separator` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_auto_falls_back_to_text_unidecode` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_auto_prefers_unidecode` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_auto_raises_when_no_backend_available` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_backend_receives_nfkd_text` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_bad_text_type[1.5]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_bad_text_type[123]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_bad_text_type[None]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_bad_text_type[bad3]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_bad_text_type[bad4]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_bad_text_type[bad5]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_basic_slugs[!!!-]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_basic_slugs[----]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_basic_slugs[-]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_basic_slugs[-a--a]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_basic_slugs[ABC123-abc123]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_basic_slugs[a` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_basic_slugs[a--b-a-b]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_basic_slugs[a\\tb\\nc-a-b-c]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_basic_slugs[foo_bar-foo-bar]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_bytearray_input` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_bytes_input` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_bytes_invalid_utf8_ignored` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_bytes_utf8_decoded` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_curly_apostrophe_removed_after_transliteration` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_curly_apostrophe_with_allow_unicode_becomes_separator` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_decimal_disabled` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_decimal_disabled_keeps_hex_working` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_disabling_one_kind_keeps_others` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_empty_bytes` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_empty_regex_pattern_falls_back_to_default` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_entities_disabled` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_entity_decoded_before_quote_handling` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_explicit_anyascii_backend_uses_anyascii_function` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_explicit_backend_does_not_fall_back[anyascii-anyascii]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_explicit_backend_does_not_fall_back[text-unidecode-text_unidecode]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_explicit_backend_does_not_fall_back[unidecode-unidecode]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_explicit_text_unidecode_backend` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_explicit_unidecode_backend` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_hard_cut_mid_word` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_hard_cut_never_leaves_trailing_delimiter` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_hard_cut_whole_words` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_hex_disabled_keeps_decimal_working` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_hexadecimal_disabled` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_idempotent_on_ascii[x--y]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_invalid_algorithm_raises` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_invalid_backend_even_for_ascii[AUTO]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_invalid_backend_even_for_ascii[None]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_invalid_backend_even_for_ascii[]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_invalid_backend_even_for_ascii[bogus]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_invalid_backend_even_for_ascii[text_unidecode]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_invalid_numeric_references_left_for_filtering[&#1114112;-1114112]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_invalid_numeric_references_left_for_filtering[&#55296;-55296]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_invalid_numeric_references_left_for_filtering[&#57343;-57343]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_invalid_numeric_references_left_for_filtering[&#99999999999;-99999999999]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_invalid_numeric_references_left_for_filtering[&#x110000;-x110000]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_invalid_numeric_references_left_for_filtering[&#xD800;-xd800]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_invalid_reference_does_not_affect_neighbors` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_invalid_replacement_stage[Both]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_invalid_replacement_stage[None]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_invalid_replacement_stage[PRE]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_invalid_replacement_stage[]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_invalid_replacement_stage[after]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_legacy_default_matches_explicit_legacy[]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_legacy_default_matches_explicit_legacy[foo_bar]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_lowercase_false_preserves_case` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_lowercase_true_is_default` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_modern_matches_legacy_on_simple_ascii[foo_bar]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_no_truncation_for_zero_or_negative` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_no_truncation_when_fits_exactly` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_null_reference_becomes_separator` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_number_commas[1,000,000-1000000]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_number_commas[1,000-1000]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_number_commas[1,5-15]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_number_commas[1,a-1-a]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_number_commas[a,1-a-1]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_number_commas[a,b-a-b]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_numeric_reference_without_semicolon_not_decoded` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_post_replacement_can_target_dash` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_post_replacement_dashes_mapped_to_separator` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_post_replacements_are_not_filtered` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_pre_replacements_are_filtered` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_quoted_text_is_stripped` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_r1b1_kill_numeric_reference_e000_is_decoded` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_real_auto_backend_transliterates` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_real_backend_transliterates[text-unidecode-text_unidecode]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_regex_pattern_applied_after_lowercasing` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_regex_pattern_compiled` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_regex_pattern_keeps_underscore` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_regex_pattern_string` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_replacement_applied_before_cleanup` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_replacement_order_is_respected` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_replacement_simple` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_replacement_stage_both_applies_post` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_replacement_stage_post_only` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_replacement_stage_pre_only` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_replacements_applied_before_stopwords_filtering_post` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_replacements_empty` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_replacements_iterator_is_materialized_once` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_separator[+-a+b+c]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_separator[--a-b-c]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_separator[-abc]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_separator[_-a_b_c]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_separator[__-a__b__c]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_separator_with_no_words` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_stopwords_case_insensitive_when_lowercasing` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_stopwords_case_sensitive_when_not_lowercasing` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_stopwords_empty_iterable_noop` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_stopwords_generator_is_consumed_once_and_works` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_stopwords_match_whole_words_only` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_stopwords_multiple` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_stopwords_remove_everything` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_stopwords_removed` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_stopwords_with_separator` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_stopwords_with_set_and_tuple` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_truncation_applies_after_stopwords_and_replacements` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_truncation_invariants[False-False---one]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_truncation_invariants[False-False-_-one]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_truncation_invariants[False-False-__-one]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_truncation_invariants[False-True---one]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_truncation_invariants[False-True-_-one]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_truncation_invariants[False-True-__-one]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_truncation_invariants[True-False---one]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_truncation_invariants[True-False-_-one]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_truncation_invariants[True-False-__-one]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_truncation_invariants[True-True---one]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_truncation_invariants[True-True-_-one]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_truncation_invariants[True-True-__-one]` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_truncation_multichar_separator_counts_output_length` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_truncation_with_empty_separator` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_truncation_with_single_char_custom_separator` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_word_boundary_basic` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_word_boundary_fills_with_later_words_when_not_save_order` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_word_boundary_nothing_fits_falls_back_to_hard_cut` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_word_boundary_oversized_first_word_no_leading_delimiter` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_word_boundary_oversized_first_word_save_order_hard_cuts` | changed | exercises slugify, changed since the last check |\n| `tests_mesh/test_mesh_suite.py::test_word_boundary_save_order_stops_at_first_miss` | changed | exercises slugify, changed since the last check |\n\n**changed**: the old test is removed and 9 new test(s) pin the code as it is now. Please check the new expectations: if the change was intended, approve; if it is a regression, reject this PR and fix the code instead.\n**flaky**: quarantined with a skip marker and the evidence.\n**removed**: the code it tested is gone.\n**unrelated** and **human-written** failures are only reported; nothing was edited for them.",
+     "labels": [
+      "ai-generated",
+      "test-maintenance",
+      "needs-human-review"
+     ]
+    }
+   }
+  },
+  {
+   "commit": "1ef698fa7a",
+   "subject": "UNDO: Reintroduce tox and thoroughly test the project",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 12,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "6f381ac152",
+   "subject": "UNDO: Explain `save_order` more clearly (#157)",
+   "review": {
+    "error": "review not run in this replay"
+   },
+   "maintenance": {
+    "seconds": 12,
+    "findings": [],
+    "pr": null
+   }
+  }
+ ]
+}

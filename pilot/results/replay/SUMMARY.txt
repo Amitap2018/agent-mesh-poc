@@ -1,0 +1,10 @@
+PR REVIEW (forward, real commits as PRs)
+  schedule: 15 commits, 15 reviewed, planted 98, caught 87, comments with gaps 9, could-not-run 0, median 15s, max 36s
+  slugify: 15 commits, 15 reviewed, planted 228, caught 168, comments with gaps 12, could-not-run 0, median 17s, max 147s
+  tabulate: 15 commits, 15 reviewed, planted 102, caught 65, comments with gaps 11, could-not-run 0, median 19s, max 62s
+  tqdm: 10 commits, 10 reviewed, planted 88, caught 45, comments with gaps 16, could-not-run 0, median 121s, max 385s
+TEST MAINTENANCE (backward, undoing real commits against the loop suites)
+  schedule: start 105 tests, 10 undone commits, steps with failures 3, cases {'removed': 4, 'changed': 3}, repair PRs 3, errors 0, median 14s
+  slugify: start 112 tests, 10 undone commits, steps with failures 8, cases {'changed': 176, 'removed': 23}, repair PRs 8, errors 0, median 21s
+  tabulate: start 162 tests, 10 undone commits, steps with failures 1, cases {'changed': 1, 'human-written': 1}, repair PRs 1, errors 0, median 13s
+  tqdm: start 169 tests, 10 undone commits, steps with failures 10, cases {'human-written': 10, 'changed': 5}, repair PRs 4, errors 0, median 29s

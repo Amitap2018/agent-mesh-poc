@@ -1,0 +1,1270 @@
+{
+ "library": "tqdm",
+ "module": "tqdm/std.py",
+ "window": [
+  "4b3395272d",
+  "55156ce4be",
+  "74ff9929df",
+  "ef15578141",
+  "90f59704b5",
+  "494372e2be",
+  "9f92bc6439",
+  "426a0988a1",
+  "4664b5701e",
+  "5dcb022b55"
+ ],
+ "start": "b10848f8aa",
+ "starting_suite": {
+  "tests": 143,
+  "skipped": [
+   {
+    "file": "tqdm/std.py",
+    "unit": "TqdmDefaultWriteLock.create_mp_lock",
+    "reason": "changes shared class or module state - needs isolation; LLM provider is 'offline'"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "TqdmDefaultWriteLock.create_th_lock",
+    "reason": "search engine error"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "Bar.__init__",
+    "reason": "search engine error"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "Bar.colour",
+    "reason": "search engine error"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "Bar.colour",
+    "reason": "search engine error"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "Bar.__format__",
+    "reason": "search engine error"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "EMA.__init__",
+    "reason": "search engine error"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "EMA.__call__",
+    "reason": "search engine error"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "tqdm.format_sizeof",
+    "reason": "search engine error"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "tqdm.format_interval",
+    "reason": "search engine output unreadable"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "tqdm.format_num",
+    "reason": "search engine output unreadable"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "tqdm.status_printer",
+    "reason": "search engine output unreadable"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "tqdm.format_meter",
+    "reason": "search engine output unreadable"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "tqdm._get_free_pos",
+    "reason": "search engine output unreadable"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "tqdm._decr_instances",
+    "reason": "search engine output unreadable"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "tqdm.write",
+    "reason": "search engine output unreadable"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "tqdm.__new__",
+    "reason": "changes shared class or module state - needs isolation; LLM provider is 'offline'"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "tqdm.external_write_mode",
+    "reason": "async function or generator; LLM provider is 'offline'"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "tqdm.set_lock",
+    "reason": "changes shared class or module state - needs isolation; LLM provider is 'offline'"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "tqdm.get_lock",
+    "reason": "changes shared class or module state - needs isolation; LLM provider is 'offline'"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "tqdm.__contains__",
+    "reason": "search engine error"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "tqdm.__enter__",
+    "reason": "search engine error"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "tqdm.__exit__",
+    "reason": "search engine error"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "tqdm.__del__",
+    "reason": "search engine error"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "tqdm.__str__",
+    "reason": "search engine error"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "tqdm._comparable",
+    "reason": "search engine error"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "tqdm.__hash__",
+    "reason": "search engine error"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "tqdm.__iter__",
+    "reason": "async function or generator; LLM provider is 'offline'"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "tqdm.set_postfix",
+    "reason": "search engine error"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "tqdm.set_postfix_str",
+    "reason": "search engine error"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "tqdm.moveto",
+    "reason": "search engine error"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "tqdm.format_dict",
+    "reason": "search engine error"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "tqdm.display",
+    "reason": "search engine error"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "trange",
+    "reason": "search engine error"
+   },
+   {
+    "file": "tqdm/std.py",
+    "unit": "tqdm.wrapattr",
+    "reason": "async function or generator; LLM provider is 'offline'"
+   }
+  ],
+  "env_errors": null,
+  "files": [
+   "tests/test_tqdm_std_agent.py",
+   "tests/test_tqdm_std_agent2.py"
+  ],
+  "seconds": 20
+ },
+ "steps": [
+  {
+   "commit": "4b3395272d",
+   "subject": "revert accidental change to `tqdm(ascii)` default",
+   "upstream_commits": 1,
+   "review": {
+    "seconds": 71,
+    "comment": "**agent-mesh test check** for `81b21e14927a`: would the tests catch a bug in the changed code?\n\n1 test(s) already fail on this PR without any planted bug and were left out: `tests/tests_version.py::test_version`\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `tqdm/std.py` | 1 | none | 0 | n/a |\n",
+    "findings": [
+     {
+      "file": "tqdm/std.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 28,
+    "findings": [
+     {
+      "test": "tests/tests_version.py::test_version",
+      "case": "human-written",
+      "detail": "reported only"
+     }
+    ],
+    "pr": null
+   }
+  },
+  {
+   "commit": "55156ce4be",
+   "subject": "fix: apply disp_trim to all format_meter return paths (#1658)",
+   "upstream_commits": 14,
+   "review": {
+    "seconds": 125,
+    "comment": "**agent-mesh test check** for `8bf80cee1301`: would the tests catch a bug in the changed code?\n\n1 test(s) already fail on this PR without any planted bug and were left out: `tests/tests_version.py::test_version`\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `.meta/mkcompletion.py` | 2 | 9-10 | 0 | n/a |\n| `.meta/mkdocs.py` | 29 | 4-5, 7, 12-13, 78-80, 82-83, 85-86, 88-91, 93, 95-96, 99, 101, 105-106, 108 | 0 | n/a |\n| `.meta/mksnap.py` | 1 | none | 0 | n/a |\n| `tqdm/autonotebook.py` | 11 | 15-19, 22 | 0 | n/a |\n| `tqdm/cli.py` | 6 | none | 3 | 3 (100%) |\n| `tqdm/contrib/discord.py` | 1 | 38 | 0 | n/a |\n| `tqdm/contrib/itertools.py` | 8 | none | 0 | n/a |\n| `tqdm/contrib/logging.py` | 1 | none | 0 | n/a |\n| `tqdm/contrib/telegram.py` | 1 | 35 | 0 | n/a |\n| `tqdm/notebook.py` | 3 | 32, 36 | 0 | n/a |\n| `tqdm/std.py` | 5 | none | 4 | 4 (100%) |\n| `tqdm/utils.py` | 3 | 272 | 0 | n/a |\n| `tqdm/version.py` | 1 | none | 0 | n/a |\n\n**7 of 7 planted bugs caught (100%).**",
+    "findings": [
+     {
+      "file": ".meta/mkcompletion.py",
+      "changed": 2,
+      "uncovered": [
+       9,
+       10
+      ],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": ".meta/mkdocs.py",
+      "changed": 29,
+      "uncovered": [
+       4,
+       5,
+       7,
+       12,
+       13,
+       78,
+       79,
+       80,
+       82,
+       83,
+       85,
+       86,
+       88,
+       89,
+       90,
+       91,
+       93,
+       95,
+       96,
+       99,
+       101,
+       105,
+       106,
+       108
+      ],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": ".meta/mksnap.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "tqdm/autonotebook.py",
+      "changed": 11,
+      "uncovered": [
+       15,
+       16,
+       17,
+       18,
+       19,
+       22
+      ],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "tqdm/cli.py",
+      "changed": 6,
+      "uncovered": [],
+      "mutants": 3,
+      "caught": 3,
+      "survivors": []
+     },
+     {
+      "file": "tqdm/contrib/discord.py",
+      "changed": 1,
+      "uncovered": [
+       38
+      ],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "tqdm/contrib/itertools.py",
+      "changed": 8,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "tqdm/contrib/logging.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "tqdm/contrib/telegram.py",
+      "changed": 1,
+      "uncovered": [
+       35
+      ],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "tqdm/notebook.py",
+      "changed": 3,
+      "uncovered": [
+       32,
+       36
+      ],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "tqdm/std.py",
+      "changed": 5,
+      "uncovered": [],
+      "mutants": 4,
+      "caught": 4,
+      "survivors": []
+     },
+     {
+      "file": "tqdm/utils.py",
+      "changed": 3,
+      "uncovered": [
+       272
+      ],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "tqdm/version.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 29,
+    "findings": [
+     {
+      "test": "tests/tests_version.py::test_version",
+      "case": "human-written",
+      "detail": "reported only"
+     }
+    ],
+    "pr": null
+   }
+  },
+  {
+   "commit": "74ff9929df",
+   "subject": "fix: prevent tqdm.write from crashing when sys.stdout is none",
+   "upstream_commits": 3,
+   "review": {
+    "seconds": 121,
+    "comment": "**agent-mesh test check** for `d630627d59d5`: would the tests catch a bug in the changed code?\n\n1 test(s) already fail on this PR without any planted bug and were left out: `tests/tests_version.py::test_version`\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `tqdm/std.py` | 6 | 736-737 | 4 | 4 (100%) |\n\n**4 of 4 planted bugs caught (100%).**",
+    "findings": [
+     {
+      "file": "tqdm/std.py",
+      "changed": 6,
+      "uncovered": [
+       736,
+       737
+      ],
+      "mutants": 4,
+      "caught": 4,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 28,
+    "findings": [
+     {
+      "test": "tests/tests_version.py::test_version",
+      "case": "human-written",
+      "detail": "reported only"
+     }
+    ],
+    "pr": null
+   }
+  },
+  {
+   "commit": "ef15578141",
+   "subject": "fix: handle total=inf in format_meter to avoid OverflowError",
+   "upstream_commits": 4,
+   "review": {
+    "seconds": 109,
+    "comment": "**agent-mesh test check** for `e9e140ca3319`: would the tests catch a bug in the changed code?\n\n1 test(s) already fail on this PR without any planted bug and were left out: `tests/tests_version.py::test_version`\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `tqdm/asyncio.py` | 8 | 82 | 0 | n/a |\n| `tqdm/std.py` | 3 | none | 7 | 5 (71%) |\n\n**5 of 7 planted bugs caught (71%).**\n\nBugs the tests let through (each would ship unnoticed):\n\n- `tqdm/std.py` line 536 in `tqdm.format_meter`: comparison flipped (e.g. < to <=), `elif total and n >= (total + 0.5):  # allow float imprecision (#849)`\n- `tqdm/std.py` line 536 in `tqdm.format_meter`: number changed by 1, `elif total and n >= (total + 0.5):  # allow float imprecision (#849)`\n\nA test that fails on these changes would close the gap. This comment is advice only; it does not block the merge.",
+    "findings": [
+     {
+      "file": "tqdm/asyncio.py",
+      "changed": 8,
+      "uncovered": [
+       82
+      ],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "tqdm/std.py",
+      "changed": 3,
+      "uncovered": [],
+      "mutants": 7,
+      "caught": 5,
+      "survivors": [
+       {
+        "id": "tqdm.format_meter:45",
+        "function": "tqdm.format_meter",
+        "line": 536,
+        "mutation": "cmp",
+        "source_line": "elif total and n >= (total + 0.5):  # allow float imprecision (#849)",
+        "change": [
+         "-    elif total and n >= total + 0.5:",
+         "+    elif total and n > total + 0.5:"
+        ],
+        "code": "elif total and n >= (total + 0.5):  # allow float imprecision (#849)"
+       },
+       {
+        "id": "tqdm.format_meter:68",
+        "function": "tqdm.format_meter",
+        "line": 536,
+        "mutation": "const",
+        "source_line": "elif total and n >= (total + 0.5):  # allow float imprecision (#849)",
+        "change": [
+         "-    elif total and n >= total + 0.5:",
+         "+    elif total and n >= total + 1.5:"
+        ],
+        "code": "elif total and n >= (total + 0.5):  # allow float imprecision (#849)"
+       }
+      ]
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 27,
+    "findings": [
+     {
+      "test": "tests/tests_version.py::test_version",
+      "case": "human-written",
+      "detail": "reported only"
+     }
+    ],
+    "pr": null
+   }
+  },
+  {
+   "commit": "90f59704b5",
+   "subject": "minor tidy",
+   "upstream_commits": 1,
+   "review": {
+    "seconds": 128,
+    "comment": "**agent-mesh test check** for `686bc55d5134`: would the tests catch a bug in the changed code?\n\n1 test(s) already fail on this PR without any planted bug and were left out: `tests/tests_version.py::test_version`\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `tqdm/std.py` | 1 | none | 7 | 5 (71%) |\n\n**5 of 7 planted bugs caught (71%).**\n\nBugs the tests let through (each would ship unnoticed):\n\n- `tqdm/std.py` line 533 in `tqdm.format_meter`: comparison flipped (e.g. < to <=), `if total and (n >= (total + 0.5) or total == float(\"inf\")):`\n- `tqdm/std.py` line 533 in `tqdm.format_meter`: number changed by 1, `if total and (n >= (total + 0.5) or total == float(\"inf\")):`\n\nA test that fails on these changes would close the gap. This comment is advice only; it does not block the merge.",
+    "findings": [
+     {
+      "file": "tqdm/std.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 7,
+      "caught": 5,
+      "survivors": [
+       {
+        "id": "tqdm.format_meter:44",
+        "function": "tqdm.format_meter",
+        "line": 533,
+        "mutation": "cmp",
+        "source_line": "if total and (n >= (total + 0.5) or total == float(\"inf\")):",
+        "change": [
+         "-    if total and (n >= total + 0.5 or total == float('inf')):",
+         "+    if total and (n > total + 0.5 or total == float('inf')):"
+        ],
+        "code": "if total and (n >= (total + 0.5) or total == float(\"inf\")):"
+       },
+       {
+        "id": "tqdm.format_meter:68",
+        "function": "tqdm.format_meter",
+        "line": 533,
+        "mutation": "const",
+        "source_line": "if total and (n >= (total + 0.5) or total == float(\"inf\")):",
+        "change": [
+         "-    if total and (n >= total + 0.5 or total == float('inf')):",
+         "+    if total and (n >= total + 1.5 or total == float('inf')):"
+        ],
+        "code": "if total and (n >= (total + 0.5) or total == float(\"inf\")):"
+       }
+      ]
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 28,
+    "findings": [
+     {
+      "test": "tests/tests_version.py::test_version",
+      "case": "human-written",
+      "detail": "reported only"
+     }
+    ],
+    "pr": null
+   }
+  },
+  {
+   "commit": "494372e2be",
+   "subject": "Fix AttributeError in `close()` on failed `__init__`",
+   "upstream_commits": 1,
+   "review": {
+    "seconds": 116,
+    "comment": "**agent-mesh test check** for `214936da70a6`: would the tests catch a bug in the changed code?\n\n1 test(s) already fail on this PR without any planted bug and were left out: `tests/tests_version.py::test_version`\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `tqdm/std.py` | 4 | 1287 | 7 | 5 (71%) |\n\n**5 of 7 planted bugs caught (71%).**\n\nBugs the tests let through (each would ship unnoticed):\n\n- `tqdm/std.py` line 533 in `tqdm.format_meter`: comparison flipped (e.g. < to <=), `if total and n >= (total + 0.5):  # allow float imprecision (#849)`\n- `tqdm/std.py` line 533 in `tqdm.format_meter`: number changed by 1, `if total and n >= (total + 0.5):  # allow float imprecision (#849)`\n\nA test that fails on these changes would close the gap. This comment is advice only; it does not block the merge.",
+    "findings": [
+     {
+      "file": "tqdm/std.py",
+      "changed": 4,
+      "uncovered": [
+       1287
+      ],
+      "mutants": 7,
+      "caught": 5,
+      "survivors": [
+       {
+        "id": "tqdm.format_meter:21",
+        "function": "tqdm.format_meter",
+        "line": 533,
+        "mutation": "cmp",
+        "source_line": "if total and n >= (total + 0.5):  # allow float imprecision (#849)",
+        "change": [
+         "-    if total and n >= total + 0.5:",
+         "+    if total and n > total + 0.5:"
+        ],
+        "code": "if total and n >= (total + 0.5):  # allow float imprecision (#849)"
+       },
+       {
+        "id": "tqdm.format_meter:60",
+        "function": "tqdm.format_meter",
+        "line": 533,
+        "mutation": "const",
+        "source_line": "if total and n >= (total + 0.5):  # allow float imprecision (#849)",
+        "change": [
+         "-    if total and n >= total + 0.5:",
+         "+    if total and n >= total + 1.5:"
+        ],
+        "code": "if total and n >= (total + 0.5):  # allow float imprecision (#849)"
+       }
+      ]
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 27,
+    "findings": [
+     {
+      "test": "tests/tests_version.py::test_version",
+      "case": "human-written",
+      "detail": "reported only"
+     }
+    ],
+    "pr": null
+   }
+  },
+  {
+   "commit": "9f92bc6439",
+   "subject": "remove unnecessary comments",
+   "upstream_commits": 1,
+   "review": {
+    "seconds": 0,
+    "comment": "**agent-mesh test check** for `51b0c931b76d`: would the tests catch a bug in the changed code?\n\nNo changed Python source lines to check.",
+    "findings": []
+   },
+   "maintenance": {
+    "seconds": 28,
+    "findings": [
+     {
+      "test": "tests/tests_version.py::test_version",
+      "case": "human-written",
+      "detail": "reported only"
+     }
+    ],
+    "pr": null
+   }
+  },
+  {
+   "commit": "426a0988a1",
+   "subject": "Treat inf total as unknown in reset() too",
+   "upstream_commits": 33,
+   "review": {
+    "seconds": 385,
+    "comment": "**agent-mesh test check** for `0ccd7a866f27`: would the tests catch a bug in the changed code?\n\n1 test(s) already fail on this PR without any planted bug and were left out: `tests/tests_version.py::test_version`\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `tqdm/asyncio.py` | 4 | none | 1 | 1 (100%) |\n| `tqdm/contrib/concurrent.py` | 80 | 55, 59, 65 | 20 | 11 (55%) |\n| `tqdm/contrib/logging.py` | 2 | none | 0 | n/a |\n| `tqdm/rich.py` | 7 | 32-33, 41, 43, 130 | 7 | 0 (0%) |\n| `tqdm/std.py` | 2 | none | 8 | 6 (75%) |\n\n**18 of 36 planted bugs caught (50%).**\n\nBugs the tests let through (each would ship unnoticed):\n\n- `tqdm/contrib/concurrent.py` line 30 in `_min_map_len`: number changed by 1, `return min(n for it in iterables if (n := length_hint(it, -1)) >= 0)`\n- `tqdm/contrib/concurrent.py` line 61 in `_executor_map`: if-condition negated, `if kwargs['total'] and 'miniters' not in kwargs:`\n- `tqdm/contrib/concurrent.py` line 67 in `_executor_map`: number changed by 1, `rough_max = max_workers or min(32, (cpu_count() or 1) + 4)`\n- `tqdm/contrib/concurrent.py` line 67 in `_executor_map`: number changed by 1, `rough_max = max_workers or min(32, (cpu_count() or 1) + 4)`\n- `tqdm/contrib/concurrent.py` line 67 in `_executor_map`: number changed by 1, `rough_max = max_workers or min(32, (cpu_count() or 1) + 4)`\n- `tqdm/contrib/concurrent.py` line 68 in `_executor_map`: if-condition negated, `if kwargs['total'] > rough_max:`\n- `tqdm/contrib/concurrent.py` line 68 in `_executor_map`: comparison flipped (e.g. < to <=), `if kwargs['total'] > rough_max:`\n- `tqdm/contrib/concurrent.py` line 76 in `_executor_map`: if-condition negated, `if dynamic_miniters is not None:`\n- `tqdm/contrib/concurrent.py` line 76 in `_executor_map`: comparison flipped (e.g. < to <=), `if dynamic_miniters is not None:`\n- `tqdm/rich.py` line 32 in `FractionColumn.render`: comparison flipped (e.g. < to <=), `total = int(task.total) if task.total is not None else None`\n- `tqdm/rich.py` line 33 in `FractionColumn.render`: comparison flipped (e.g. < to <=), `base = total if total is not None else completed`\n- `tqdm/rich.py` line 41 in `FractionColumn.render`: number changed by 1, `unit, suffix = filesize.pick_unit_and_suffix(base, [\"\"], 1)`\n- `tqdm/rich.py` line 43 in `FractionColumn.render`: comparison flipped (e.g. < to <=), `total_str = f\"{total/unit:,.{precision}f}\" if total is not None else \"?\"`\n- `tqdm/rich.py` line 43 in `FractionColumn.render`: arithmetic operator swapped, `total_str = f\"{total/unit:,.{precision}f}\" if total is not None else \"?\"`\n- `tqdm/rich.py` line 45 in `FractionColumn.render`: arithmetic operator swapped, `f\"{completed/unit:,.{precision}f}/{total_str} {suffix}\",`\n- `tqdm/rich.py` line 130 in `tqdm_rich.display`: if-condition negated, `if not hasattr(self, '_task_id'):`\n- `tqdm/std.py` line 533 in `tqdm.format_meter`: comparison flipped (e.g. < to <=), `if total and (n >= (total + 0.5) or total == float(\"inf\")):`\n- `tqdm/std.py` line 533 in `tqdm.format_meter`: number changed by 1, `if total and (n >= (total + 0.5) or total == float(\"inf\")):`\n\nA test that fails on these changes would close the gap. This comment is advice only; it does not block the merge.",
+    "findings": [
+     {
+      "file": "tqdm/asyncio.py",
+      "changed": 4,
+      "uncovered": [],
+      "mutants": 1,
+      "caught": 1,
+      "survivors": []
+     },
+     {
+      "file": "tqdm/contrib/concurrent.py",
+      "changed": 80,
+      "uncovered": [
+       55,
+       59,
+       65
+      ],
+      "mutants": 20,
+      "caught": 11,
+      "survivors": [
+       {
+        "id": "_executor_map:2",
+        "function": "_executor_map",
+        "line": 61,
+        "mutation": "neg",
+        "source_line": "if kwargs['total'] and 'miniters' not in kwargs:",
+        "change": [
+         "-    if kwargs['total'] and 'miniters' not in kwargs:",
+         "+    if not (kwargs['total'] and 'miniters' not in kwargs):"
+        ],
+        "code": "if kwargs['total'] and 'miniters' not in kwargs:"
+       },
+       {
+        "id": "_executor_map:9",
+        "function": "_executor_map",
+        "line": 68,
+        "mutation": "neg",
+        "source_line": "if kwargs['total'] > rough_max:",
+        "change": [
+         "-        if kwargs['total'] > rough_max:",
+         "+        if not kwargs['total'] > rough_max:"
+        ],
+        "code": "if kwargs['total'] > rough_max:"
+       },
+       {
+        "id": "_executor_map:13",
+        "function": "_executor_map",
+        "line": 68,
+        "mutation": "cmp",
+        "source_line": "if kwargs['total'] > rough_max:",
+        "change": [
+         "-        if kwargs['total'] > rough_max:",
+         "+        if kwargs['total'] >= rough_max:"
+        ],
+        "code": "if kwargs['total'] > rough_max:"
+       },
+       {
+        "id": "_executor_map:14",
+        "function": "_executor_map",
+        "line": 76,
+        "mutation": "neg",
+        "source_line": "if dynamic_miniters is not None:",
+        "change": [
+         "-                if dynamic_miniters is not None:",
+         "+                if not dynamic_miniters is not None:"
+        ],
+        "code": "if dynamic_miniters is not None:"
+       },
+       {
+        "id": "_executor_map:16",
+        "function": "_executor_map",
+        "line": 67,
+        "mutation": "const",
+        "source_line": "rough_max = max_workers or min(32, (cpu_count() or 1) + 4)",
+        "change": [
+         "-        rough_max = max_workers or min(32, (cpu_count() or 1) + 4)",
+         "+        rough_max = max_workers or min(33, (cpu_count() or 1) + 4)"
+        ],
+        "code": "rough_max = max_workers or min(32, (cpu_count() or 1) + 4)"
+       },
+       {
+        "id": "_executor_map:18",
+        "function": "_executor_map",
+        "line": 76,
+        "mutation": "cmp",
+        "source_line": "if dynamic_miniters is not None:",
+        "change": [
+         "-                if dynamic_miniters is not None:",
+         "+                if dynamic_miniters is None:"
+        ],
+        "code": "if dynamic_miniters is not None:"
+       },
+       {
+        "id": "_executor_map:21",
+        "function": "_executor_map",
+        "line": 67,
+        "mutation": "const",
+        "source_line": "rough_max = max_workers or min(32, (cpu_count() or 1) + 4)",
+        "change": [
+         "-        rough_max = max_workers or min(32, (cpu_count() or 1) + 4)",
+         "+        rough_max = max_workers or min(32, (cpu_count() or 1) + 5)"
+        ],
+        "code": "rough_max = max_workers or min(32, (cpu_count() or 1) + 4)"
+       },
+       {
+        "id": "_executor_map:22",
+        "function": "_executor_map",
+        "line": 67,
+        "mutation": "const",
+        "source_line": "rough_max = max_workers or min(32, (cpu_count() or 1) + 4)",
+        "change": [
+         "-        rough_max = max_workers or min(32, (cpu_count() or 1) + 4)",
+         "+        rough_max = max_workers or min(32, (cpu_count() or 2) + 4)"
+        ],
+        "code": "rough_max = max_workers or min(32, (cpu_count() or 1) + 4)"
+       },
+       {
+        "id": "_min_map_len:3",
+        "function": "_min_map_len",
+        "line": 30,
+        "mutation": "const",
+        "source_line": "return min(n for it in iterables if (n := length_hint(it, -1)) >= 0)",
+        "change": [
+         "-    return min((n for it in iterables if (n := length_hint(it, -1)) >= 0))",
+         "+    return min((n for it in iterables if (n := length_hint(it, -2)) >= 0))"
+        ],
+        "code": "return min(n for it in iterables if (n := length_hint(it, -1)) >= 0)"
+       }
+      ]
+     },
+     {
+      "file": "tqdm/contrib/logging.py",
+      "changed": 2,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "tqdm/rich.py",
+      "changed": 7,
+      "uncovered": [
+       32,
+       33,
+       41,
+       43,
+       130
+      ],
+      "mutants": 7,
+      "caught": 0,
+      "survivors": [
+       {
+        "id": "FractionColumn.render:2",
+        "function": "FractionColumn.render",
+        "line": 32,
+        "mutation": "cmp",
+        "source_line": "total = int(task.total) if task.total is not None else None",
+        "change": [
+         "-    total = int(task.total) if task.total is not None else None",
+         "+    total = int(task.total) if task.total is None else None"
+        ],
+        "code": "total = int(task.total) if task.total is not None else None"
+       },
+       {
+        "id": "FractionColumn.render:3",
+        "function": "FractionColumn.render",
+        "line": 33,
+        "mutation": "cmp",
+        "source_line": "base = total if total is not None else completed",
+        "change": [
+         "-    base = total if total is not None else completed",
+         "+    base = total if total is None else completed"
+        ],
+        "code": "base = total if total is not None else completed"
+       },
+       {
+        "id": "FractionColumn.render:7",
+        "function": "FractionColumn.render",
+        "line": 43,
+        "mutation": "cmp",
+        "source_line": "total_str = f\"{total/unit:,.{precision}f}\" if total is not None else \"?\"",
+        "change": [
+         "-    total_str = f'{total / unit:,.{precision}f}' if total is not None else '?'",
+         "+    total_str = f'{total / unit:,.{precision}f}' if total is None else '?'"
+        ],
+        "code": "total_str = f\"{total/unit:,.{precision}f}\" if total is not None else \"?\""
+       },
+       {
+        "id": "FractionColumn.render:8",
+        "function": "FractionColumn.render",
+        "line": 41,
+        "mutation": "const",
+        "source_line": "unit, suffix = filesize.pick_unit_and_suffix(base, [\"\"], 1)",
+        "change": [
+         "-        unit, suffix = filesize.pick_unit_and_suffix(base, [''], 1)",
+         "+        unit, suffix = filesize.pick_unit_and_suffix(base, [''], 2)"
+        ],
+        "code": "unit, suffix = filesize.pick_unit_and_suffix(base, [\"\"], 1)"
+       },
+       {
+        "id": "FractionColumn.render:10",
+        "function": "FractionColumn.render",
+        "line": 43,
+        "mutation": "bin",
+        "source_line": "total_str = f\"{total/unit:,.{precision}f}\" if total is not None else \"?\"",
+        "change": [
+         "-    total_str = f'{total / unit:,.{precision}f}' if total is not None else '?'",
+         "+    total_str = f'{total * unit:,.{precision}f}' if total is not None else '?'"
+        ],
+        "code": "total_str = f\"{total/unit:,.{precision}f}\" if total is not None else \"?\""
+       },
+       {
+        "id": "FractionColumn.render:11",
+        "function": "FractionColumn.render",
+        "line": 45,
+        "mutation": "bin",
+        "source_line": "f\"{completed/unit:,.{precision}f}/{total_str} {suffix}\",",
+        "change": [
+         "-    return Text(f'{completed / unit:,.{precision}f}/{total_str} {suffix}', style='progress.download')",
+         "+    return Text(f'{completed * unit:,.{precision}f}/{total_str} {suffix}', style='progress.download')"
+        ],
+        "code": "f\"{completed/unit:,.{precision}f}/{total_str} {suffix}\","
+       },
+       {
+        "id": "tqdm_rich.display:0",
+        "function": "tqdm_rich.display",
+        "line": 130,
+        "mutation": "neg",
+        "source_line": "if not hasattr(self, '_task_id'):",
+        "change": [
+         "-    if not hasattr(self, '_task_id'):",
+         "+    if not not hasattr(self, '_task_id'):"
+        ],
+        "code": "if not hasattr(self, '_task_id'):"
+       }
+      ]
+     },
+     {
+      "file": "tqdm/std.py",
+      "changed": 2,
+      "uncovered": [],
+      "mutants": 8,
+      "caught": 6,
+      "survivors": [
+       {
+        "id": "tqdm.format_meter:44",
+        "function": "tqdm.format_meter",
+        "line": 533,
+        "mutation": "cmp",
+        "source_line": "if total and (n >= (total + 0.5) or total == float(\"inf\")):",
+        "change": [
+         "-    if total and (n >= total + 0.5 or total == float('inf')):",
+         "+    if total and (n > total + 0.5 or total == float('inf')):"
+        ],
+        "code": "if total and (n >= (total + 0.5) or total == float(\"inf\")):"
+       },
+       {
+        "id": "tqdm.format_meter:68",
+        "function": "tqdm.format_meter",
+        "line": 533,
+        "mutation": "const",
+        "source_line": "if total and (n >= (total + 0.5) or total == float(\"inf\")):",
+        "change": [
+         "-    if total and (n >= total + 0.5 or total == float('inf')):",
+         "+    if total and (n >= total + 1.5 or total == float('inf')):"
+        ],
+        "code": "if total and (n >= (total + 0.5) or total == float(\"inf\")):"
+       }
+      ]
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 26,
+    "findings": [
+     {
+      "test": "tests/tests_version.py::test_version",
+      "case": "human-written",
+      "detail": "reported only"
+     }
+    ],
+    "pr": null
+   }
+  },
+  {
+   "commit": "4664b5701e",
+   "subject": "minor tidy",
+   "upstream_commits": 1,
+   "review": {
+    "seconds": 65,
+    "comment": "**agent-mesh test check** for `00dd85b13b65`: would the tests catch a bug in the changed code?\n\n1 test(s) already fail on this PR without any planted bug and were left out: `tests/tests_version.py::test_version`\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `tqdm/std.py` | 1 | none | 0 | n/a |\n",
+    "findings": [
+     {
+      "file": "tqdm/std.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 27,
+    "findings": [
+     {
+      "test": "tests/tests_version.py::test_version",
+      "case": "human-written",
+      "detail": "reported only"
+     }
+    ],
+    "pr": null
+   }
+  },
+  {
+   "commit": "5dcb022b55",
+   "subject": "minor syntax update",
+   "upstream_commits": 12,
+   "review": {
+    "seconds": 361,
+    "comment": "**agent-mesh test check** for `f4003d310f7c`: would the tests catch a bug in the changed code?\n\n1 test(s) already fail on this PR without any planted bug and were left out: `tests/tests_version.py::test_version`\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `tqdm/contrib/concurrent.py` | 99 | 21-25, 28-31, 33-43, 45-46, 48-52, 55-61, 64-65, 68, 88, 99, 209-214 | 20 | 1 (5%) |\n| `tqdm/std.py` | 1 | none | 0 | n/a |\n\n**1 of 20 planted bugs caught (5%).**\n\nBugs the tests let through (each would ship unnoticed):\n\n- `tqdm/contrib/concurrent.py` line 30 in `_InterpreterLock.acquire`: if-condition negated, `if timeout == -1:`\n- `tqdm/contrib/concurrent.py` line 34 in `_InterpreterLock.acquire`: if-condition negated, `if not acquired:`\n- `tqdm/contrib/concurrent.py` line 35 in `_InterpreterLock.acquire`: returns None instead, `return False`\n- `tqdm/contrib/concurrent.py` line 36 in `_InterpreterLock.acquire`: if-condition negated, `if self._depth:`\n- `tqdm/contrib/concurrent.py` line 37 in `_InterpreterLock.acquire`: number changed by 1, `self._depth += 1`\n- `tqdm/contrib/concurrent.py` line 42 in `_InterpreterLock.acquire`: if-condition negated, `elif timeout == -1:`\n- `tqdm/contrib/concurrent.py` line 42 in `_InterpreterLock.acquire`: number changed by 1, `elif timeout == -1:`\n- `tqdm/contrib/concurrent.py` line 45 in `_InterpreterLock.acquire`: number changed by 1, `remaining = max(0, timeout - (self._time() - start))`\n- `tqdm/contrib/concurrent.py` line 45 in `_InterpreterLock.acquire`: arithmetic operator swapped, `remaining = max(0, timeout - (self._time() - start))`\n- `tqdm/contrib/concurrent.py` line 49 in `_InterpreterLock.acquire`: returns None instead, `return False`\n- `tqdm/contrib/concurrent.py` line 51 in `_InterpreterLock.acquire`: number changed by 1, `self._depth = 1`\n- `tqdm/contrib/concurrent.py` line 55 in `_InterpreterLock.release`: if-condition negated, `if self._owner != self.get_ident():`\n- `tqdm/contrib/concurrent.py` line 55 in `_InterpreterLock.release`: comparison flipped (e.g. < to <=), `if self._owner != self.get_ident():`\n- `tqdm/contrib/concurrent.py` line 58 in `_InterpreterLock.release`: if-condition negated, `if not self._depth:`\n- `tqdm/contrib/concurrent.py` line 65 in `_InterpreterLock.__enter__`: returns None instead, `return self`\n- `tqdm/contrib/concurrent.py` line 76 in `ensure_lock`: and/or swapped, `lock = old_lock or tqdm_class.get_lock()  # maybe create a new lock`\n- `tqdm/contrib/concurrent.py` line 99 in `_get_interpreter_init`: returns None instead, `return exec, (code,)`\n- `tqdm/contrib/concurrent.py` line 109 in `_executor_map`: number changed by 1, `tqdm_class=tqdm_auto, smoothing=0.0, _lock=None, _initializer=None, _initargs=No`\n- `tqdm/contrib/concurrent.py` line 214 in `interpreter_map`: returns None instead, `return _executor_map(`\n\nA test that fails on these changes would close the gap. This comment is advice only; it does not block the merge.",
+    "findings": [
+     {
+      "file": "tqdm/contrib/concurrent.py",
+      "changed": 99,
+      "uncovered": [
+       21,
+       22,
+       23,
+       24,
+       25,
+       28,
+       29,
+       30,
+       31,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       45,
+       46,
+       48,
+       49,
+       50,
+       51,
+       52,
+       55,
+       56,
+       57,
+       58,
+       59,
+       60,
+       61,
+       64,
+       65,
+       68,
+       88,
+       99,
+       209,
+       210,
+       211,
+       212,
+       213,
+       214
+      ],
+      "mutants": 20,
+      "caught": 1,
+      "survivors": [
+       {
+        "id": "_InterpreterLock.__enter__:0",
+        "function": "_InterpreterLock.__enter__",
+        "line": 65,
+        "mutation": "ret",
+        "source_line": "return self",
+        "change": [
+         "-    return self",
+         "+    return None"
+        ],
+        "code": "return self"
+       },
+       {
+        "id": "_InterpreterLock.acquire:0",
+        "function": "_InterpreterLock.acquire",
+        "line": 30,
+        "mutation": "neg",
+        "source_line": "if timeout == -1:",
+        "change": [
+         "-    if timeout == -1:",
+         "+    if not timeout == -1:"
+        ],
+        "code": "if timeout == -1:"
+       },
+       {
+        "id": "_InterpreterLock.acquire:1",
+        "function": "_InterpreterLock.acquire",
+        "line": 34,
+        "mutation": "neg",
+        "source_line": "if not acquired:",
+        "change": [
+         "-    if not acquired:",
+         "+    if not not acquired:"
+        ],
+        "code": "if not acquired:"
+       },
+       {
+        "id": "_InterpreterLock.acquire:2",
+        "function": "_InterpreterLock.acquire",
+        "line": 36,
+        "mutation": "neg",
+        "source_line": "if self._depth:",
+        "change": [
+         "-    if self._depth:",
+         "+    if not self._depth:"
+        ],
+        "code": "if self._depth:"
+       },
+       {
+        "id": "_InterpreterLock.acquire:5",
+        "function": "_InterpreterLock.acquire",
+        "line": 35,
+        "mutation": "ret",
+        "source_line": "return False",
+        "change": [
+         "-        return False",
+         "+        return None"
+        ],
+        "code": "return False"
+       },
+       {
+        "id": "_InterpreterLock.acquire:8",
+        "function": "_InterpreterLock.acquire",
+        "line": 51,
+        "mutation": "const",
+        "source_line": "self._depth = 1",
+        "change": [
+         "-    self._depth = 1",
+         "+    self._depth = 2"
+        ],
+        "code": "self._depth = 1"
+       },
+       {
+        "id": "_InterpreterLock.acquire:10",
+        "function": "_InterpreterLock.acquire",
+        "line": 37,
+        "mutation": "const",
+        "source_line": "self._depth += 1",
+        "change": [
+         "-        self._depth += 1",
+         "+        self._depth += 2"
+        ],
+        "code": "self._depth += 1"
+       },
+       {
+        "id": "_InterpreterLock.acquire:11",
+        "function": "_InterpreterLock.acquire",
+        "line": 42,
+        "mutation": "neg",
+        "source_line": "elif timeout == -1:",
+        "change": [
+         "-        elif timeout == -1:",
+         "+        elif not timeout == -1:"
+        ],
+        "code": "elif timeout == -1:"
+       },
+       {
+        "id": "_InterpreterLock.acquire:12",
+        "function": "_InterpreterLock.acquire",
+        "line": 49,
+        "mutation": "ret",
+        "source_line": "return False",
+        "change": [
+         "-        return False",
+         "+        return None"
+        ],
+        "code": "return False"
+       },
+       {
+        "id": "_InterpreterLock.acquire:15",
+        "function": "_InterpreterLock.acquire",
+        "line": 42,
+        "mutation": "const",
+        "source_line": "elif timeout == -1:",
+        "change": [
+         "-        elif timeout == -1:",
+         "+        elif timeout == -2:"
+        ],
+        "code": "elif timeout == -1:"
+       },
+       {
+        "id": "_InterpreterLock.acquire:16",
+        "function": "_InterpreterLock.acquire",
+        "line": 45,
+        "mutation": "const",
+        "source_line": "remaining = max(0, timeout - (self._time() - start))",
+        "change": [
+         "-            remaining = max(0, timeout - (self._time() - start))",
+         "+            remaining = max(1, timeout - (self._time() - start))"
+        ],
+        "code": "remaining = max(0, timeout - (self._time() - start))"
+       },
+       {
+        "id": "_InterpreterLock.acquire:17",
+        "function": "_InterpreterLock.acquire",
+        "line": 45,
+        "mutation": "bin",
+        "source_line": "remaining = max(0, timeout - (self._time() - start))",
+        "change": [
+         "-            remaining = max(0, timeout - (self._time() - start))",
+         "+            remaining = max(0, timeout + (self._time() - start))"
+        ],
+        "code": "remaining = max(0, timeout - (self._time() - start))"
+       },
+       {
+        "id": "_InterpreterLock.release:0",
+        "function": "_InterpreterLock.release",
+        "line": 55,
+        "mutation": "neg",
+        "source_line": "if self._owner != self.get_ident():",
+        "change": [
+         "-    if self._owner != self.get_ident():",
+         "+    if not self._owner != self.get_ident():"
+        ],
+        "code": "if self._owner != self.get_ident():"
+       },
+       {
+        "id": "_InterpreterLock.release:1",
+        "function": "_InterpreterLock.release",
+        "line": 58,
+        "mutation": "neg",
+        "source_line": "if not self._depth:",
+        "change": [
+         "-    if not self._depth:",
+         "+    if not not self._depth:"
+        ],
+        "code": "if not self._depth:"
+       },
+       {
+        "id": "_InterpreterLock.release:2",
+        "function": "_InterpreterLock.release",
+        "line": 55,
+        "mutation": "cmp",
+        "source_line": "if self._owner != self.get_ident():",
+        "change": [
+         "-    if self._owner != self.get_ident():",
+         "+    if self._owner == self.get_ident():"
+        ],
+        "code": "if self._owner != self.get_ident():"
+       },
+       {
+        "id": "_executor_map:4",
+        "function": "_executor_map",
+        "line": 109,
+        "mutation": "const",
+        "source_line": "tqdm_class=tqdm_auto, smoothing=0.0, _lock=None, _initializer=None, _initargs=None,",
+        "change": [
+         "-def _executor_map(PoolExecutor, fn, *iterables, max_workers=None, timeout=None, chunksize=1, lock_name='', tqdm_class=tqdm_auto, smoothing=0.0, _lock=None, _initializer=None, _initargs=None, **tqdm_kwargs):",
+         "+def _executor_map(PoolExecutor, fn, *iterables, max_workers=None, timeout=None, chunksize=1, lock_name='', tqdm_class=tqdm_auto, smoothing=1.0, _lock=None, _initializer=None, _initargs=None, **tqdm_kwargs):"
+        ],
+        "code": "tqdm_class=tqdm_auto, smoothing=0.0, _lock=None, _initializer=None, _initargs=No"
+       },
+       {
+        "id": "_get_interpreter_init:0",
+        "function": "_get_interpreter_init",
+        "line": 99,
+        "mutation": "ret",
+        "source_line": "return exec, (code,)",
+        "change": [
+         "-    return (exec, (code,))",
+         "+    return None"
+        ],
+        "code": "return exec, (code,)"
+       },
+       {
+        "id": "ensure_lock:4",
+        "function": "ensure_lock",
+        "line": 76,
+        "mutation": "bool",
+        "source_line": "lock = old_lock or tqdm_class.get_lock()  # maybe create a new lock",
+        "change": [
+         "-        lock = old_lock or tqdm_class.get_lock()",
+         "+        lock = old_lock and tqdm_class.get_lock()"
+        ],
+        "code": "lock = old_lock or tqdm_class.get_lock()  # maybe create a new lock"
+       },
+       {
+        "id": "interpreter_map:0",
+        "function": "interpreter_map",
+        "line": 214,
+        "mutation": "ret",
+        "source_line": "return _executor_map(",
+        "change": [
+         "-    return _executor_map(InterpreterPoolExecutor, fn, *iterables, _lock=_InterpreterLock(lock_queue), _initializer=initializer, _initargs=initargs, **tqdm_kwargs)",
+         "+    return None"
+        ],
+        "code": "return _executor_map("
+       }
+      ]
+     },
+     {
+      "file": "tqdm/std.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 29,
+    "findings": [
+     {
+      "test": "tests/tests_version.py::test_version",
+      "case": "human-written",
+      "detail": "reported only"
+     }
+    ],
+    "pr": null
+   }
+  }
+ ]
+}

@@ -1,0 +1,1324 @@
+{
+ "library": "python-tabulate",
+ "module": "tabulate/__init__.py",
+ "window": [
+  "3aa568c669",
+  "8014ec6682",
+  "ce67960bda",
+  "e9a56a6530",
+  "46c9fe38d3",
+  "e6a24aa6e0",
+  "315f6c1725",
+  "382a933132",
+  "c327d6c419",
+  "b47acc1b80",
+  "cf15727ee7",
+  "2f7f69d6f8",
+  "4c39df9755",
+  "5f877749b6",
+  "3681fa565d"
+ ],
+ "start": "2939dc1d17",
+ "starting_suite": {
+  "tests": 96,
+  "files": [
+   "test/test_tabulate_agent.py",
+   "test/test_tabulate_agent2.py",
+   "test/test_tabulate_agent3.py",
+   "test/test_tabulate_agent4.py",
+   "test/test_tabulate_agent5.py",
+   "test/test_tabulate_agent6.py",
+   "test/test_tabulate_agent7.py",
+   "test/test_tabulate_agent8.py"
+  ],
+  "seconds": 24
+ },
+ "steps": [
+  {
+   "commit": "3aa568c669",
+   "subject": "fix #408 - remove trailing whitespace from asciidoc output",
+   "upstream_commits": 1,
+   "review": {
+    "seconds": 31,
+    "comment": "**agent-mesh test check** for `83e5eab85069`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `tabulate/__init__.py` | 7 | none | 6 | 6 (100%) |\n\n**6 of 6 planted bugs caught (100%).**",
+    "findings": [
+     {
+      "file": "tabulate/__init__.py",
+      "changed": 7,
+      "uncovered": [],
+      "mutants": 6,
+      "caught": 6,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 20,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "8014ec6682",
+   "subject": "Fix alignments in `github` tables",
+   "upstream_commits": 2,
+   "review": {
+    "seconds": 20,
+    "comment": "**agent-mesh test check** for `bc06e93b3b28`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `tabulate/__init__.py` | 1 | none | 0 | n/a |\n",
+    "findings": [
+     {
+      "file": "tabulate/__init__.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 18,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "ce67960bda",
+   "subject": "Apply ruff/flake8-comprehensions C416",
+   "upstream_commits": 1,
+   "review": {
+    "seconds": 19,
+    "comment": "**agent-mesh test check** for `c315d479e81c`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `tabulate/__init__.py` | 3 | none | 0 | n/a |\n",
+    "findings": [
+     {
+      "file": "tabulate/__init__.py",
+      "changed": 3,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 18,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "e9a56a6530",
+   "subject": "Apply ruff/flake8-comprehensions rule C417",
+   "upstream_commits": 1,
+   "review": {
+    "seconds": 21,
+    "comment": "**agent-mesh test check** for `b9b6a60f8310`: would the tests catch a bug in the changed code?\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `benchmark/benchmark.py` | 1 | 78 | 1 | 0 (0%) |\n| `tabulate/__init__.py` | 1 | none | 0 | n/a |\n\n**0 of 1 planted bugs caught (0%).**\n\nBugs the tests let through (each would ship unnoticed):\n\n- `benchmark/benchmark.py` line 78 in `benchmark`: number changed by 1, `mintime = min(x[1] for x in results)`\n\nA test that fails on these changes would close the gap. This comment is advice only; it does not block the merge.",
+    "findings": [
+     {
+      "file": "benchmark/benchmark.py",
+      "changed": 1,
+      "uncovered": [
+       78
+      ],
+      "mutants": 1,
+      "caught": 0,
+      "survivors": [
+       {
+        "id": "benchmark:7",
+        "function": "benchmark",
+        "line": 78,
+        "mutation": "const",
+        "source_line": "mintime = min(x[1] for x in results)",
+        "change": [
+         "-    mintime = min((x[1] for x in results))",
+         "+    mintime = min((x[2] for x in results))"
+        ],
+        "code": "mintime = min(x[1] for x in results)"
+       }
+      ]
+     },
+     {
+      "file": "tabulate/__init__.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 18,
+    "findings": [],
+    "pr": null
+   }
+  },
+  {
+   "commit": "46c9fe38d3",
+   "subject": "replace DataRow namedtuple with a dataclass with the same name and an optional escape_map",
+   "upstream_commits": 7,
+   "review": {
+    "seconds": 28,
+    "comment": "**agent-mesh test check** for `4d8a263e5774`: would the tests catch a bug in the changed code?\n\n5 test(s) already fail on this PR without any planted bug and were left out: `test/test_regression.py::test_github_escape_pipe_character`, `test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty`, `test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty_2`, `test/test_tabulate_agent7.py::test__build_row__gbp_1_1_usd__returns_ugsbspd`, `test/test_tabulate_agent7.py::test__build_simple_row__jpy_gbp__returns_gjbpbyp`\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `tabulate/__init__.py` | 26 | none | 6 | 6 (100%) |\n\n**6 of 6 planted bugs caught (100%).**",
+    "findings": [
+     {
+      "file": "tabulate/__init__.py",
+      "changed": 26,
+      "uncovered": [],
+      "mutants": 6,
+      "caught": 6,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "error": "git add -A -- . :(exclude,glob)**/__pycache__/** :(exclude,glob)**/.pytest_cache/** :(exclude)coverage.xml :(exclude,glob)target/** :(exclude,glob).gen/** :(exclude,glob)**/.scannerwork/** :(exclude).coverage :(exclude,glob)**/*.pyc :(exclude,glob).venv/** :(exclude,glob).wheels/** failed: The follo"
+   }
+  },
+  {
+   "commit": "e6a24aa6e0",
+   "subject": "fix #241 - escape pipe character in github and pipe formats",
+   "upstream_commits": 1,
+   "review": {
+    "seconds": 19,
+    "comment": "**agent-mesh test check** for `03f2b43f5163`: would the tests catch a bug in the changed code?\n\n4 test(s) already fail on this PR without any planted bug and were left out: `test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty`, `test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty_2`, `test/test_tabulate_agent7.py::test__build_row__gbp_1_1_usd__returns_ugsbspd`, `test/test_tabulate_agent7.py::test__build_simple_row__jpy_gbp__returns_gjbpbyp`\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `tabulate/__init__.py` | 10 | none | 0 | n/a |\n",
+    "findings": [
+     {
+      "file": "tabulate/__init__.py",
+      "changed": 10,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 30,
+    "findings": [
+     {
+      "test": "test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty_2",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent7.py::test__build_row__gbp_1_1_usd__returns_ugsbspd",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent7.py::test__build_simple_row__jpy_gbp__returns_gjbpbyp",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     }
+    ],
+    "pr": null
+   }
+  },
+  {
+   "commit": "315f6c1725",
+   "subject": "One last fix for flit builds",
+   "upstream_commits": 2,
+   "review": {
+    "seconds": 16,
+    "comment": "**agent-mesh test check** for `dbffe617295b`: would the tests catch a bug in the changed code?\n\n4 test(s) already fail on this PR without any planted bug and were left out: `test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty`, `test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty_2`, `test/test_tabulate_agent7.py::test__build_row__gbp_1_1_usd__returns_ugsbspd`, `test/test_tabulate_agent7.py::test__build_simple_row__jpy_gbp__returns_gjbpbyp`\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `tabulate/__init__.py` | 2 | 13 | 0 | n/a |\n",
+    "findings": [
+     {
+      "file": "tabulate/__init__.py",
+      "changed": 2,
+      "uncovered": [
+       13
+      ],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 29,
+    "findings": [
+     {
+      "test": "test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty_2",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent7.py::test__build_row__gbp_1_1_usd__returns_ugsbspd",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent7.py::test__build_simple_row__jpy_gbp__returns_gjbpbyp",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     }
+    ],
+    "pr": null
+   }
+  },
+  {
+   "commit": "382a933132",
+   "subject": "Simplify version and imports",
+   "upstream_commits": 2,
+   "review": {
+    "seconds": 17,
+    "comment": "**agent-mesh test check** for `a4105a9e538c`: would the tests catch a bug in the changed code?\n\n4 test(s) already fail on this PR without any planted bug and were left out: `test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty`, `test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty_2`, `test/test_tabulate_agent7.py::test__build_row__gbp_1_1_usd__returns_ugsbspd`, `test/test_tabulate_agent7.py::test__build_simple_row__jpy_gbp__returns_gjbpbyp`\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `tabulate/__init__.py` | 11 | 28-29, 31 | 1 | 1 (100%) |\n\n**1 of 1 planted bugs caught (100%).**",
+    "findings": [
+     {
+      "file": "tabulate/__init__.py",
+      "changed": 11,
+      "uncovered": [
+       28,
+       29,
+       31
+      ],
+      "mutants": 1,
+      "caught": 1,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 26,
+    "findings": [
+     {
+      "test": "test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty_2",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent7.py::test__build_row__gbp_1_1_usd__returns_ugsbspd",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent7.py::test__build_simple_row__jpy_gbp__returns_gjbpbyp",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     }
+    ],
+    "pr": null
+   }
+  },
+  {
+   "commit": "c327d6c419",
+   "subject": "implement support of JSONL and CSV input formats in command line utility",
+   "upstream_commits": 4,
+   "review": {
+    "seconds": 62,
+    "comment": "**agent-mesh test check** for `482b73bed337`: would the tests catch a bug in the changed code?\n\n4 test(s) already fail on this PR without any planted bug and were left out: `test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty`, `test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty_2`, `test/test_tabulate_agent7.py::test__build_row__gbp_1_1_usd__returns_ugsbspd`, `test/test_tabulate_agent7.py::test__build_simple_row__jpy_gbp__returns_gjbpbyp`\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `tabulate/__init__.py` | 81 | 2962, 2970, 2973, 2979-2981, 2983, 2992-2993, 2996, 3006-3008, 3010-3013, 3015-3020, 3022-3023, 3025-3027, 3029-3030, 3037, 3050, 3054-3057, 3061-3064, 3068-3069, 3071-3072, 3076 | 30 | 12 (40%) |\n\n**12 of 30 planted bugs caught (40%).**\n\nBugs the tests let through (each would ship unnoticed):\n\n- `tabulate/__init__.py` line 2980 in `_main`: if-condition negated, `if value in special_headers_values:`\n- `tabulate/__init__.py` line 2980 in `_main`: comparison flipped (e.g. < to <=), `if value in special_headers_values:`\n- `tabulate/__init__.py` line 3011 in `_main`: if-condition negated, `elif fileformat == \"csv\":`\n- `tabulate/__init__.py` line 3011 in `_main`: comparison flipped (e.g. < to <=), `elif fileformat == \"csv\":`\n- `tabulate/__init__.py` line 3013 in `_main`: if-condition negated, `if type(headers) is str and headers not in special_headers_values:`\n- `tabulate/__init__.py` line 3013 in `_main`: and/or swapped, `if type(headers) is str and headers not in special_headers_values:`\n- `tabulate/__init__.py` line 3013 in `_main`: comparison flipped (e.g. < to <=), `if type(headers) is str and headers not in special_headers_values:`\n- `tabulate/__init__.py` line 3013 in `_main`: comparison flipped (e.g. < to <=), `if type(headers) is str and headers not in special_headers_values:`\n- `tabulate/__init__.py` line 3016 in `_main`: if-condition negated, `elif fileformat == \"jsonl\":`\n- `tabulate/__init__.py` line 3016 in `_main`: comparison flipped (e.g. < to <=), `elif fileformat == \"jsonl\":`\n- `tabulate/__init__.py` line 3018 in `_main`: if-condition negated, `if not headers:`\n- `tabulate/__init__.py` line 3020 in `_main`: if-condition negated, `if type(headers) is str and headers not in special_headers_values:`\n- `tabulate/__init__.py` line 3020 in `_main`: and/or swapped, `if type(headers) is str and headers not in special_headers_values:`\n- `tabulate/__init__.py` line 3020 in `_main`: comparison flipped (e.g. < to <=), `if type(headers) is str and headers not in special_headers_values:`\n- `tabulate/__init__.py` line 3020 in `_main`: comparison flipped (e.g. < to <=), `if type(headers) is str and headers not in special_headers_values:`\n- `tabulate/__init__.py` line 3023 in `_main`: number changed by 1, `headers2 = dict(tuple(hh.split(\":\",2)) for hh in headers.split(\",\"))`\n- `tabulate/__init__.py` line 3030 in `_main`: number changed by 1, `sys.exit(3)`\n- `tabulate/__init__.py` line 3064 in `_read_csv_file`: returns None instead, `return table`\n\nA test that fails on these changes would close the gap. This comment is advice only; it does not block the merge.",
+    "findings": [
+     {
+      "file": "tabulate/__init__.py",
+      "changed": 81,
+      "uncovered": [
+       2962,
+       2970,
+       2973,
+       2979,
+       2980,
+       2981,
+       2983,
+       2992,
+       2993,
+       2996,
+       3006,
+       3007,
+       3008,
+       3010,
+       3011,
+       3012,
+       3013,
+       3015,
+       3016,
+       3017,
+       3018,
+       3019,
+       3020,
+       3022,
+       3023,
+       3025,
+       3026,
+       3027,
+       3029,
+       3030,
+       3037,
+       3050,
+       3054,
+       3055,
+       3056,
+       3057,
+       3061,
+       3062,
+       3063,
+       3064,
+       3068,
+       3069,
+       3071,
+       3072,
+       3076
+      ],
+      "mutants": 30,
+      "caught": 12,
+      "survivors": [
+       {
+        "id": "_main:5",
+        "function": "_main",
+        "line": 3011,
+        "mutation": "neg",
+        "source_line": "elif fileformat == \"csv\":",
+        "change": [
+         "-    elif fileformat == 'csv':",
+         "+    elif not fileformat == 'csv':"
+        ],
+        "code": "elif fileformat == \"csv\":"
+       },
+       {
+        "id": "_main:8",
+        "function": "_main",
+        "line": 2980,
+        "mutation": "neg",
+        "source_line": "if value in special_headers_values:",
+        "change": [
+         "-            if value in special_headers_values:",
+         "+            if not value in special_headers_values:"
+        ],
+        "code": "if value in special_headers_values:"
+       },
+       {
+        "id": "_main:11",
+        "function": "_main",
+        "line": 3011,
+        "mutation": "cmp",
+        "source_line": "elif fileformat == \"csv\":",
+        "change": [
+         "-    elif fileformat == 'csv':",
+         "+    elif fileformat != 'csv':"
+        ],
+        "code": "elif fileformat == \"csv\":"
+       },
+       {
+        "id": "_main:12",
+        "function": "_main",
+        "line": 3013,
+        "mutation": "neg",
+        "source_line": "if type(headers) is str and headers not in special_headers_values:",
+        "change": [
+         "-        if type(headers) is str and headers not in special_headers_values:",
+         "+        if not (type(headers) is str and headers not in special_headers_values):"
+        ],
+        "code": "if type(headers) is str and headers not in special_headers_values:"
+       },
+       {
+        "id": "_main:13",
+        "function": "_main",
+        "line": 3016,
+        "mutation": "neg",
+        "source_line": "elif fileformat == \"jsonl\":",
+        "change": [
+         "-    elif fileformat == 'jsonl':",
+         "+    elif not fileformat == 'jsonl':"
+        ],
+        "code": "elif fileformat == \"jsonl\":"
+       },
+       {
+        "id": "_main:15",
+        "function": "_main",
+        "line": 2980,
+        "mutation": "cmp",
+        "source_line": "if value in special_headers_values:",
+        "change": [
+         "-            if value in special_headers_values:",
+         "+            if value not in special_headers_values:"
+        ],
+        "code": "if value in special_headers_values:"
+       },
+       {
+        "id": "_main:20",
+        "function": "_main",
+        "line": 3013,
+        "mutation": "bool",
+        "source_line": "if type(headers) is str and headers not in special_headers_values:",
+        "change": [
+         "-        if type(headers) is str and headers not in special_headers_values:",
+         "+        if type(headers) is str or headers not in special_headers_values:"
+        ],
+        "code": "if type(headers) is str and headers not in special_headers_values:"
+       },
+       {
+        "id": "_main:21",
+        "function": "_main",
+        "line": 3016,
+        "mutation": "cmp",
+        "source_line": "elif fileformat == \"jsonl\":",
+        "change": [
+         "-    elif fileformat == 'jsonl':",
+         "+    elif fileformat != 'jsonl':"
+        ],
+        "code": "elif fileformat == \"jsonl\":"
+       },
+       {
+        "id": "_main:22",
+        "function": "_main",
+        "line": 3018,
+        "mutation": "neg",
+        "source_line": "if not headers:",
+        "change": [
+         "-        if not headers:",
+         "+        if not not headers:"
+        ],
+        "code": "if not headers:"
+       },
+       {
+        "id": "_main:23",
+        "function": "_main",
+        "line": 3020,
+        "mutation": "neg",
+        "source_line": "if type(headers) is str and headers not in special_headers_values:",
+        "change": [
+         "-        if type(headers) is str and headers not in special_headers_values:",
+         "+        if not (type(headers) is str and headers not in special_headers_values):"
+        ],
+        "code": "if type(headers) is str and headers not in special_headers_values:"
+       },
+       {
+        "id": "_main:29",
+        "function": "_main",
+        "line": 3013,
+        "mutation": "cmp",
+        "source_line": "if type(headers) is str and headers not in special_headers_values:",
+        "change": [
+         "-        if type(headers) is str and headers not in special_headers_values:",
+         "+        if type(headers) is not str and headers not in special_headers_values:"
+        ],
+        "code": "if type(headers) is str and headers not in special_headers_values:"
+       },
+       {
+        "id": "_main:30",
+        "function": "_main",
+        "line": 3013,
+        "mutation": "cmp",
+        "source_line": "if type(headers) is str and headers not in special_headers_values:",
+        "change": [
+         "-        if type(headers) is str and headers not in special_headers_values:",
+         "+        if type(headers) is str and headers in special_headers_values:"
+        ],
+        "code": "if type(headers) is str and headers not in special_headers_values:"
+       },
+       {
+        "id": "_main:31",
+        "function": "_main",
+        "line": 3020,
+        "mutation": "bool",
+        "source_line": "if type(headers) is str and headers not in special_headers_values:",
+        "change": [
+         "-        if type(headers) is str and headers not in special_headers_values:",
+         "+        if type(headers) is str or headers not in special_headers_values:"
+        ],
+        "code": "if type(headers) is str and headers not in special_headers_values:"
+       },
+       {
+        "id": "_main:35",
+        "function": "_main",
+        "line": 3020,
+        "mutation": "cmp",
+        "source_line": "if type(headers) is str and headers not in special_headers_values:",
+        "change": [
+         "-        if type(headers) is str and headers not in special_headers_values:",
+         "+        if type(headers) is not str and headers not in special_headers_values:"
+        ],
+        "code": "if type(headers) is str and headers not in special_headers_values:"
+       },
+       {
+        "id": "_main:36",
+        "function": "_main",
+        "line": 3020,
+        "mutation": "cmp",
+        "source_line": "if type(headers) is str and headers not in special_headers_values:",
+        "change": [
+         "-        if type(headers) is str and headers not in special_headers_values:",
+         "+        if type(headers) is str and headers in special_headers_values:"
+        ],
+        "code": "if type(headers) is str and headers not in special_headers_values:"
+       },
+       {
+        "id": "_main:37",
+        "function": "_main",
+        "line": 3030,
+        "mutation": "const",
+        "source_line": "sys.exit(3)",
+        "change": [
+         "-        sys.exit(3)",
+         "+        sys.exit(4)"
+        ],
+        "code": "sys.exit(3)"
+       },
+       {
+        "id": "_main:49",
+        "function": "_main",
+        "line": 3023,
+        "mutation": "const",
+        "source_line": "headers2 = dict(tuple(hh.split(\":\",2)) for hh in headers.split(\",\"))",
+        "change": [
+         "-                headers2 = dict((tuple(hh.split(':', 2)) for hh in headers.split(',')))",
+         "+                headers2 = dict((tuple(hh.split(':', 3)) for hh in headers.split(',')))"
+        ],
+        "code": "headers2 = dict(tuple(hh.split(\":\",2)) for hh in headers.split(\",\"))"
+       },
+       {
+        "id": "_read_csv_file:0",
+        "function": "_read_csv_file",
+        "line": 3064,
+        "mutation": "ret",
+        "source_line": "return table",
+        "change": [
+         "-    return table",
+         "+    return None"
+        ],
+        "code": "return table"
+       }
+      ]
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 29,
+    "findings": [
+     {
+      "test": "test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty_2",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent7.py::test__build_row__gbp_1_1_usd__returns_ugsbspd",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent7.py::test__build_simple_row__jpy_gbp__returns_gjbpbyp",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     }
+    ],
+    "pr": null
+   }
+  },
+  {
+   "commit": "b47acc1b80",
+   "subject": "move implementation of the CLI utility to tabulate/cli.py",
+   "upstream_commits": 2,
+   "review": {
+    "seconds": 55,
+    "comment": "**agent-mesh test check** for `384e93a71d9a`: would the tests catch a bug in the changed code?\n\n4 test(s) already fail on this PR without any planted bug and were left out: `test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty`, `test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty_2`, `test/test_tabulate_agent7.py::test__build_row__gbp_1_1_usd__returns_ugsbspd`, `test/test_tabulate_agent7.py::test__build_simple_row__jpy_gbp__returns_gjbpbyp`\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `tabulate/__init__.py` | 1 | 2899 | 0 | n/a |\n| `tabulate/__main__.py` | 2 | 1, 3 | 0 | n/a |\n| `tabulate/cli.py` | 188 | 3-6, 8-9, 18-21, 72, 74-76, 93-106, 109-112, 114-135, 137-139, 141-144, 146-151, 153-154, 156-158, 160-161, 163-168, 179-181, 185-188, 192-195, 199-200, 202-203, 207-208, 221-222 | 30 | 19 (63%) |\n\n**19 of 30 planted bugs caught (63%).**\n\nBugs the tests let through (each would ship unnoticed):\n\n- `tabulate/cli.py` line 95 in `_main`: number changed by 1, `sys.exit(2)`\n- `tabulate/cli.py` line 111 in `_main`: comparison flipped (e.g. < to <=), `if value in special_headers_values:`\n- `tabulate/cli.py` line 129 in `_main`: number changed by 1, `sys.exit(3)`\n- `tabulate/cli.py` line 135 in `_main`: number changed by 1, `sys.exit(0)`\n- `tabulate/cli.py` line 142 in `_main`: if-condition negated, `elif fileformat == \"csv\":`\n- `tabulate/cli.py` line 144 in `_main`: and/or swapped, `if type(headers) is str and headers not in special_headers_values:`\n- `tabulate/cli.py` line 144 in `_main`: comparison flipped (e.g. < to <=), `if type(headers) is str and headers not in special_headers_values:`\n- `tabulate/cli.py` line 147 in `_main`: if-condition negated, `elif fileformat == \"jsonl\":`\n- `tabulate/cli.py` line 151 in `_main`: if-condition negated, `if type(headers) is str and headers not in special_headers_values:`\n- `tabulate/cli.py` line 151 in `_main`: comparison flipped (e.g. < to <=), `if type(headers) is str and headers not in special_headers_values:`\n- `tabulate/cli.py` line 161 in `_main`: number changed by 1, `sys.exit(3)`\n\nA test that fails on these changes would close the gap. This comment is advice only; it does not block the merge.",
+    "findings": [
+     {
+      "file": "tabulate/__init__.py",
+      "changed": 1,
+      "uncovered": [
+       2899
+      ],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "tabulate/__main__.py",
+      "changed": 2,
+      "uncovered": [
+       1,
+       3
+      ],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "tabulate/cli.py",
+      "changed": 188,
+      "uncovered": [
+       3,
+       4,
+       5,
+       6,
+       8,
+       9,
+       18,
+       19,
+       20,
+       21,
+       72,
+       74,
+       75,
+       76,
+       93,
+       94,
+       95,
+       96,
+       97,
+       98,
+       99,
+       100,
+       101,
+       102,
+       103,
+       104,
+       105,
+       106,
+       109,
+       110,
+       111,
+       112,
+       114,
+       115,
+       116,
+       117,
+       118,
+       119,
+       120,
+       121,
+       122,
+       123,
+       124,
+       125,
+       126,
+       127,
+       128,
+       129,
+       130,
+       131,
+       132,
+       133,
+       134,
+       135,
+       137,
+       138,
+       139,
+       141,
+       142,
+       143,
+       144,
+       146,
+       147,
+       148,
+       149,
+       150,
+       151,
+       153,
+       154,
+       156,
+       157,
+       158,
+       160,
+       161,
+       163,
+       164,
+       165,
+       166,
+       167,
+       168,
+       179,
+       180,
+       181,
+       185,
+       186,
+       187,
+       188,
+       192,
+       193,
+       194,
+       195,
+       199,
+       200,
+       202,
+       203,
+       207,
+       208,
+       221,
+       222
+      ],
+      "mutants": 30,
+      "caught": 19,
+      "survivors": [
+       {
+        "id": "_main:5",
+        "function": "_main",
+        "line": 142,
+        "mutation": "neg",
+        "source_line": "elif fileformat == \"csv\":",
+        "change": [
+         "-    elif fileformat == 'csv':",
+         "+    elif not fileformat == 'csv':"
+        ],
+        "code": "elif fileformat == \"csv\":"
+       },
+       {
+        "id": "_main:13",
+        "function": "_main",
+        "line": 147,
+        "mutation": "neg",
+        "source_line": "elif fileformat == \"jsonl\":",
+        "change": [
+         "-    elif fileformat == 'jsonl':",
+         "+    elif not fileformat == 'jsonl':"
+        ],
+        "code": "elif fileformat == \"jsonl\":"
+       },
+       {
+        "id": "_main:15",
+        "function": "_main",
+        "line": 111,
+        "mutation": "cmp",
+        "source_line": "if value in special_headers_values:",
+        "change": [
+         "-            if value in special_headers_values:",
+         "+            if value not in special_headers_values:"
+        ],
+        "code": "if value in special_headers_values:"
+       },
+       {
+        "id": "_main:20",
+        "function": "_main",
+        "line": 144,
+        "mutation": "bool",
+        "source_line": "if type(headers) is str and headers not in special_headers_values:",
+        "change": [
+         "-        if type(headers) is str and headers not in special_headers_values:",
+         "+        if type(headers) is str or headers not in special_headers_values:"
+        ],
+        "code": "if type(headers) is str and headers not in special_headers_values:"
+       },
+       {
+        "id": "_main:23",
+        "function": "_main",
+        "line": 151,
+        "mutation": "neg",
+        "source_line": "if type(headers) is str and headers not in special_headers_values:",
+        "change": [
+         "-        if type(headers) is str and headers not in special_headers_values:",
+         "+        if not (type(headers) is str and headers not in special_headers_values):"
+        ],
+        "code": "if type(headers) is str and headers not in special_headers_values:"
+       },
+       {
+        "id": "_main:26",
+        "function": "_main",
+        "line": 95,
+        "mutation": "const",
+        "source_line": "sys.exit(2)",
+        "change": [
+         "-        sys.exit(2)",
+         "+        sys.exit(3)"
+        ],
+        "code": "sys.exit(2)"
+       },
+       {
+        "id": "_main:30",
+        "function": "_main",
+        "line": 144,
+        "mutation": "cmp",
+        "source_line": "if type(headers) is str and headers not in special_headers_values:",
+        "change": [
+         "-        if type(headers) is str and headers not in special_headers_values:",
+         "+        if type(headers) is str and headers in special_headers_values:"
+        ],
+        "code": "if type(headers) is str and headers not in special_headers_values:"
+       },
+       {
+        "id": "_main:35",
+        "function": "_main",
+        "line": 151,
+        "mutation": "cmp",
+        "source_line": "if type(headers) is str and headers not in special_headers_values:",
+        "change": [
+         "-        if type(headers) is str and headers not in special_headers_values:",
+         "+        if type(headers) is not str and headers not in special_headers_values:"
+        ],
+        "code": "if type(headers) is str and headers not in special_headers_values:"
+       },
+       {
+        "id": "_main:37",
+        "function": "_main",
+        "line": 161,
+        "mutation": "const",
+        "source_line": "sys.exit(3)",
+        "change": [
+         "-        sys.exit(3)",
+         "+        sys.exit(4)"
+        ],
+        "code": "sys.exit(3)"
+       },
+       {
+        "id": "_main:50",
+        "function": "_main",
+        "line": 129,
+        "mutation": "const",
+        "source_line": "sys.exit(3)",
+        "change": [
+         "-                sys.exit(3)",
+         "+                sys.exit(4)"
+        ],
+        "code": "sys.exit(3)"
+       },
+       {
+        "id": "_main:51",
+        "function": "_main",
+        "line": 135,
+        "mutation": "const",
+        "source_line": "sys.exit(0)",
+        "change": [
+         "-            sys.exit(0)",
+         "+            sys.exit(1)"
+        ],
+        "code": "sys.exit(0)"
+       }
+      ]
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 26,
+    "findings": [
+     {
+      "test": "test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty_2",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent7.py::test__build_row__gbp_1_1_usd__returns_ugsbspd",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent7.py::test__build_simple_row__jpy_gbp__returns_gjbpbyp",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     }
+    ],
+    "pr": null
+   }
+  },
+  {
+   "commit": "cf15727ee7",
+   "subject": "ruff format & ruff check",
+   "upstream_commits": 3,
+   "review": {
+    "seconds": 18,
+    "comment": "**agent-mesh test check** for `98c9e0a0dc40`: would the tests catch a bug in the changed code?\n\n4 test(s) already fail on this PR without any planted bug and were left out: `test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty`, `test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty_2`, `test/test_tabulate_agent7.py::test__build_row__gbp_1_1_usd__returns_ugsbspd`, `test/test_tabulate_agent7.py::test__build_simple_row__jpy_gbp__returns_gjbpbyp`\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `tabulate/__init__.py` | 0 | none | 0 | n/a |\n| `tabulate/cli.py` | 19 | 19, 226 | 1 | 0 (0%) |\n\n**0 of 1 planted bugs caught (0%).**\n\nBugs the tests let through (each would ship unnoticed):\n\n- `tabulate/cli.py` line 155 in `_main`: number changed by 1, `headers2 = dict(tuple(hh.split(\":\", 2)) for hh in headers.split(\",\"))`\n\nA test that fails on these changes would close the gap. This comment is advice only; it does not block the merge.",
+    "findings": [
+     {
+      "file": "tabulate/__init__.py",
+      "changed": 0,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "tabulate/cli.py",
+      "changed": 19,
+      "uncovered": [
+       19,
+       226
+      ],
+      "mutants": 1,
+      "caught": 0,
+      "survivors": [
+       {
+        "id": "_main:49",
+        "function": "_main",
+        "line": 155,
+        "mutation": "const",
+        "source_line": "headers2 = dict(tuple(hh.split(\":\", 2)) for hh in headers.split(\",\"))",
+        "change": [
+         "-                headers2 = dict((tuple(hh.split(':', 2)) for hh in headers.split(',')))",
+         "+                headers2 = dict((tuple(hh.split(':', 3)) for hh in headers.split(',')))"
+        ],
+        "code": "headers2 = dict(tuple(hh.split(\":\", 2)) for hh in headers.split(\",\"))"
+       }
+      ]
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 27,
+    "findings": [
+     {
+      "test": "test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty_2",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent7.py::test__build_row__gbp_1_1_usd__returns_ugsbspd",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent7.py::test__build_simple_row__jpy_gbp__returns_gjbpbyp",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     }
+    ],
+    "pr": null
+   }
+  },
+  {
+   "commit": "2f7f69d6f8",
+   "subject": "Apply ruff/pyupgrade rule UP007",
+   "upstream_commits": 1,
+   "review": {
+    "seconds": 51,
+    "comment": "**agent-mesh test check** for `5fe1a26227a1`: would the tests catch a bug in the changed code?\n\n4 test(s) already fail on this PR without any planted bug and were left out: `test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty`, `test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty_2`, `test/test_tabulate_agent7.py::test__build_row__gbp_1_1_usd__returns_ugsbspd`, `test/test_tabulate_agent7.py::test__build_simple_row__jpy_gbp__returns_gjbpbyp`\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `tabulate/__init__.py` | 116 | 2923, 2925-2927, 2942-2980, 2991-2992, 3005-3007 | 27 | 21 (78%) |\n\n**21 of 27 planted bugs caught (78%).**\n\nBugs the tests let through (each would ship unnoticed):\n\n- `tabulate/__init__.py` line 2944 in `_main`: number changed by 1, `sys.exit(2)`\n- `tabulate/__init__.py` line 2965 in `_main`: arithmetic operator swapped, `print(\"%s is not a supported table format\" % value)`\n- `tabulate/__init__.py` line 2967 in `_main`: number changed by 1, `sys.exit(3)`\n- `tabulate/__init__.py` line 2971 in `_main`: if-condition negated, `elif opt in [\"-h\", \"--help\"]:`\n- `tabulate/__init__.py` line 2971 in `_main`: comparison flipped (e.g. < to <=), `elif opt in [\"-h\", \"--help\"]:`\n- `tabulate/__init__.py` line 2973 in `_main`: number changed by 1, `sys.exit(0)`\n\nA test that fails on these changes would close the gap. This comment is advice only; it does not block the merge.",
+    "findings": [
+     {
+      "file": "tabulate/__init__.py",
+      "changed": 116,
+      "uncovered": [
+       2923,
+       2925,
+       2926,
+       2927,
+       2942,
+       2943,
+       2944,
+       2945,
+       2946,
+       2947,
+       2948,
+       2949,
+       2950,
+       2951,
+       2952,
+       2953,
+       2954,
+       2955,
+       2956,
+       2957,
+       2958,
+       2959,
+       2960,
+       2961,
+       2962,
+       2963,
+       2964,
+       2965,
+       2966,
+       2967,
+       2968,
+       2969,
+       2970,
+       2971,
+       2972,
+       2973,
+       2974,
+       2975,
+       2976,
+       2977,
+       2978,
+       2979,
+       2980,
+       2991,
+       2992,
+       3005,
+       3006,
+       3007
+      ],
+      "mutants": 27,
+      "caught": 21,
+      "survivors": [
+       {
+        "id": "_main:9",
+        "function": "_main",
+        "line": 2944,
+        "mutation": "const",
+        "source_line": "sys.exit(2)",
+        "change": [
+         "-        sys.exit(2)",
+         "+        sys.exit(3)"
+        ],
+        "code": "sys.exit(2)"
+       },
+       {
+        "id": "_main:22",
+        "function": "_main",
+        "line": 2971,
+        "mutation": "neg",
+        "source_line": "elif opt in [\"-h\", \"--help\"]:",
+        "change": [
+         "-        elif opt in ['-h', '--help']:",
+         "+        elif not opt in ['-h', '--help']:"
+        ],
+        "code": "elif opt in [\"-h\", \"--help\"]:"
+       },
+       {
+        "id": "_main:23",
+        "function": "_main",
+        "line": 2971,
+        "mutation": "cmp",
+        "source_line": "elif opt in [\"-h\", \"--help\"]:",
+        "change": [
+         "-        elif opt in ['-h', '--help']:",
+         "+        elif opt not in ['-h', '--help']:"
+        ],
+        "code": "elif opt in [\"-h\", \"--help\"]:"
+       },
+       {
+        "id": "_main:24",
+        "function": "_main",
+        "line": 2965,
+        "mutation": "bin",
+        "source_line": "print(\"%s is not a supported table format\" % value)",
+        "change": [
+         "-                print('%s is not a supported table format' % value)",
+         "+                print('%s is not a supported table format' // value)"
+        ],
+        "code": "print(\"%s is not a supported table format\" % value)"
+       },
+       {
+        "id": "_main:25",
+        "function": "_main",
+        "line": 2967,
+        "mutation": "const",
+        "source_line": "sys.exit(3)",
+        "change": [
+         "-                sys.exit(3)",
+         "+                sys.exit(4)"
+        ],
+        "code": "sys.exit(3)"
+       },
+       {
+        "id": "_main:26",
+        "function": "_main",
+        "line": 2973,
+        "mutation": "const",
+        "source_line": "sys.exit(0)",
+        "change": [
+         "-            sys.exit(0)",
+         "+            sys.exit(1)"
+        ],
+        "code": "sys.exit(0)"
+       }
+      ]
+     }
+    ]
+   },
+   "maintenance": {
+    "error": "git add -A -- . :(exclude,glob)**/__pycache__/** :(exclude,glob)**/.pytest_cache/** :(exclude)coverage.xml :(exclude,glob)target/** :(exclude,glob).gen/** :(exclude,glob)**/.scannerwork/** :(exclude).coverage :(exclude,glob)**/*.pyc :(exclude,glob).venv/** :(exclude,glob).wheels/** failed: The follo"
+   }
+  },
+  {
+   "commit": "4c39df9755",
+   "subject": "Apply ruff/pyupgrade rule UP031",
+   "upstream_commits": 2,
+   "review": {
+    "seconds": 16,
+    "comment": "**agent-mesh test check** for `fcc0d29e8588`: would the tests catch a bug in the changed code?\n\n4 test(s) already fail on this PR without any planted bug and were left out: `test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty`, `test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty_2`, `test/test_tabulate_agent7.py::test__build_row__gbp_1_1_usd__returns_ugsbspd`, `test/test_tabulate_agent7.py::test__build_simple_row__jpy_gbp__returns_gjbpbyp`\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `benchmark/benchmark.py` | 4 | none | 0 | n/a |\n| `tabulate/__init__.py` | 5 | 2808, 2965 | 0 | n/a |\n",
+    "findings": [
+     {
+      "file": "benchmark/benchmark.py",
+      "changed": 4,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     },
+     {
+      "file": "tabulate/__init__.py",
+      "changed": 5,
+      "uncovered": [
+       2808,
+       2965
+      ],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 26,
+    "findings": [
+     {
+      "test": "test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty_2",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent7.py::test__build_row__gbp_1_1_usd__returns_ugsbspd",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent7.py::test__build_simple_row__jpy_gbp__returns_gjbpbyp",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     }
+    ],
+    "pr": null
+   }
+  },
+  {
+   "commit": "5f877749b6",
+   "subject": "Apply ruff/pyupgrade rule UP035",
+   "upstream_commits": 1,
+   "review": {
+    "seconds": 15,
+    "comment": "**agent-mesh test check** for `bbbb735d4018`: would the tests catch a bug in the changed code?\n\n4 test(s) already fail on this PR without any planted bug and were left out: `test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty`, `test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty_2`, `test/test_tabulate_agent7.py::test__build_row__gbp_1_1_usd__returns_ugsbspd`, `test/test_tabulate_agent7.py::test__build_simple_row__jpy_gbp__returns_gjbpbyp`\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `tabulate/__init__.py` | 1 | none | 0 | n/a |\n",
+    "findings": [
+     {
+      "file": "tabulate/__init__.py",
+      "changed": 1,
+      "uncovered": [],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 24,
+    "findings": [
+     {
+      "test": "test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty_2",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent7.py::test__build_row__gbp_1_1_usd__returns_ugsbspd",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent7.py::test__build_simple_row__jpy_gbp__returns_gjbpbyp",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     }
+    ],
+    "pr": null
+   }
+  },
+  {
+   "commit": "3681fa565d",
+   "subject": "Enforce ruff/flake8-bugbear rules (B)",
+   "upstream_commits": 2,
+   "review": {
+    "seconds": 16,
+    "comment": "**agent-mesh test check** for `7e749e6fea5e`: would the tests catch a bug in the changed code?\n\n4 test(s) already fail on this PR without any planted bug and were left out: `test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty`, `test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty_2`, `test/test_tabulate_agent7.py::test__build_row__gbp_1_1_usd__returns_ugsbspd`, `test/test_tabulate_agent7.py::test__build_simple_row__jpy_gbp__returns_gjbpbyp`\n\n| File | Changed lines | Not run by any test | Bugs planted in changed lines | Caught |\n|---|---|---|---|---|\n| `tabulate/__init__.py` | 4 | 1482 | 0 | n/a |\n",
+    "findings": [
+     {
+      "file": "tabulate/__init__.py",
+      "changed": 4,
+      "uncovered": [
+       1482
+      ],
+      "mutants": 0,
+      "caught": 0,
+      "survivors": []
+     }
+    ]
+   },
+   "maintenance": {
+    "seconds": 24,
+    "findings": [
+     {
+      "test": "test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent2.py::test__latex_row__empty_1_1__returns_empty_2",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent7.py::test__build_row__gbp_1_1_usd__returns_ugsbspd",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     },
+     {
+      "test": "test/test_tabulate_agent7.py::test__build_simple_row__jpy_gbp__returns_gjbpbyp",
+      "case": "unrelated",
+      "detail": "touches no changed code: likely a dependency or environment change",
+      "source": "tabulate/__init__.py"
+     }
+    ],
+    "pr": null
+   }
+  }
+ ]
+}

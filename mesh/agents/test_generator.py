@@ -298,6 +298,7 @@ class TestGeneratorAgent(Agent):
                 else:
                     for u in searchable:
                         report["skipped"].append({"file": path, "unit": u, "reason": "search engine error"})
+                report.setdefault("engine_errors", []).append((out or "").strip()[-400:])
             else:
                 result = last_json(out)       # the code under test may print (e.g. progress bars on stderr)
                 if result is None:
