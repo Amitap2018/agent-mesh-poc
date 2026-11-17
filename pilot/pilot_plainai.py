@@ -20,9 +20,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 
-from mesh.adapters.llm import LLMGateway            # noqa: E402
+from mesh.adapters.llm import LLMGateway, GatewayError  # noqa: E402
 from mesh.adapters.sandbox import Sandbox            # noqa: E402
 from mesh.adapters.secrets import FileVault          # noqa: E402
+from mesh.agents.test_generator import extract_code  # noqa: E402
 
 TEST_FILE = "tests_plain/test_suite.py"
 ASK = ("Write a pytest test suite for `{module}` in a new file `{test_file}`. Aim for high coverage and tests "
@@ -34,8 +35,7 @@ FIX = ("I ran the tests and some fail. Here is the pytest output:\n```\n{output}
 
 
 def code_block(text):
-    m = re.search(r"```python\n(.*?)```", text or "", re.S)
-    return m.group(1) if m else None
+    return extract_code(text, "python")       # a reply cut off at its length limit keeps its complete tests
 
 
 def run_tests(sandbox, wd):
@@ -87,8 +87,11 @@ def main():
         code, out = run_tests(sandbox, wd)
         if code == 0 or i == rounds:
             break
-        fixed = code_block(llm.complete("plain-ai", system, prompt + "\n\n" + FIX.format(
-            output=out[-6000:], tests=tests), max_tokens=32000))
+        try:
+            fixed = code_block(llm.complete("plain-ai", system, prompt + "\n\n" + FIX.format(
+                output=out[-6000:], tests=tests), max_tokens=32000))
+        except GatewayError:                        # token budget spent: score the last version
+            break
         if not fixed:
             break
         tests, fix_rounds = fixed, fix_rounds + 1

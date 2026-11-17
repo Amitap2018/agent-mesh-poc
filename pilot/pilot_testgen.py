@@ -23,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 
-from mesh.adapters.llm import LLMGateway            # noqa: E402
+from mesh.adapters.llm import LLMGateway, GatewayError  # noqa: E402
 from mesh.adapters.sandbox import Sandbox            # noqa: E402
 from mesh.adapters.secrets import FileVault          # noqa: E402
 from mesh.agents.base import Context                 # noqa: E402
@@ -109,10 +109,14 @@ def main():
     report = {"files": [], "skipped": [], "engines": {}}
 
     first = uncovered_targets(wd, module, [])
-    for i in range(0, len(first), 8):               # the search engine has a 15-minute limit per call
-        agent.python_file(wd, module, first[i:i + 8], report)
+    budget_hit = False
+    try:
+        for i in range(0, len(first), 8):           # the search engine has a 15-minute limit per call
+            agent.python_file(wd, module, first[i:i + 8], report)
+    except GatewayError:                            # token budget spent: score what was written so far
+        budget_hit = True
     for _ in range(rounds - 1):
-        if not llm.enabled:
+        if not llm.enabled or budget_hit:
             break
         tests = [f["test_file"] for f in report["files"]] + \
                 [x for f in report["files"] for x in f.get("extra_test_files", [])]
@@ -120,7 +124,10 @@ def main():
         if not gaps:
             break
         src = open(os.path.join(wd, module)).read()
-        agent.llm_tests(wd, module, src, gaps, report)
+        try:
+            agent.llm_tests(wd, module, src, gaps, report)
+        except GatewayError:
+            budget_hit = True
 
     tests = sorted({t for f in report["files"] for t in [f["test_file"]] + f.get("extra_test_files", [])
                     if os.path.exists(os.path.join(wd, t))})
@@ -134,7 +141,7 @@ def main():
     result = {"module": module, "engines": report["engines"], "test_files": tests,
               "tests": sum(f["tests"] for f in report["files"]), "skipped": len(report["skipped"]),
               "skip_reasons": sorted({x["reason"] for x in report["skipped"]}),
-              "llm_tokens": llm.used_tokens, "quality": score}
+              "llm_tokens": llm.used_tokens, "token_budget_hit": budget_hit, "quality": score}
     json.dump(result, open(os.path.join(out_dir, "result.json"), "w"), indent=1)
     print(json.dumps(result))
 

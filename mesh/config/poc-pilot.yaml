@@ -6,7 +6,7 @@ llm:
   api_key_secret: anthropic-api-key
   allowed_hosts: [api.anthropic.com]
   timeout: 300
-  max_tokens_per_run: 2000000    # hard stop per run, well under the $20 workspace limit
+  max_tokens_per_run: 600000     # hard stop per run (about $2-3), well under the $20 workspace limit
 test_generator:
   pilot_rounds: 3                # mesh: first pass + up to 2 gap-filling rounds
   mutation_guided: true
