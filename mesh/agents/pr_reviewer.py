@@ -46,6 +46,15 @@ def is_source(path, tests_dir):
             and not (tests_dir and path.startswith(tests_dir.rstrip("/") + "/")))
 
 
+def all_tests(wd):
+    """Every place the repo keeps tests: test directories AND test files at the top level (a repo can have
+    both, e.g. its own test_x.py at the root and generated tests in tests/)."""
+    out = [d for d in ("tests", "test", "testing") if os.path.isdir(os.path.join(wd, d))]
+    out += sorted(f for f in os.listdir(wd) if f.endswith(".py") and os.path.isfile(os.path.join(wd, f))
+                  and (f in ("test.py", "tests.py") or f.startswith("test_") or f.endswith("_test.py")))
+    return out
+
+
 def ranges(lines):
     """[3,4,5,9] -> '3-5, 9'"""
     out, lines = [], sorted(lines)
@@ -135,11 +144,11 @@ class PRReviewerAgent(Agent):
         self._stmt_cache = {}
         try:
             proj = python_project(wd)
-            tests = proj["tests"] or " ".join(f for f in ("test.py", "tests.py") if os.path.exists(os.path.join(wd, f)))
+            tests = " ".join(all_tests(wd))
             diff = subprocess.run(["git", "diff", "-U0", base, head, "--", "*.py"], cwd=wd,
                                   capture_output=True, text=True).stdout
             changed = {f: l for f, l in changed_lines(diff).items()
-                       if is_source(f, tests) and os.path.exists(os.path.join(wd, f))}
+                       if is_source(f, proj["tests"]) and os.path.exists(os.path.join(wd, f))}
             findings, health = [], None
             if changed:
                 TestGeneratorAgent(self.ctx).python_env(wd, {})
