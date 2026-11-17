@@ -1,0 +1,21 @@
+{
+ "module": "tqdm/std.py",
+ "approach": "project's own tests",
+ "quality": {
+  "module": "tqdm/std.py",
+  "tests": [
+   "tests",
+   "--ignore=tests/tests_perf.py"
+  ],
+  "deselected_failing": [
+   "tests/tests_version.py::test_version"
+  ],
+  "coverage": 0.847,
+  "mutation": {
+   "total": 242,
+   "killed": 173,
+   "invalid": 2,
+   "score": 0.715
+  }
+ }
+}
