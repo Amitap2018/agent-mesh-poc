@@ -172,3 +172,12 @@ def test_changed_settings_and_direct_references():
     assert changed_globals(old, new) == ["FORMATS"]
     refs = referenced_names("import m\n\n\ndef test_f():\n    assert m.f(1) == 1\n\n\ndef test_g():\n    assert LIMIT\n")
     assert "f" in refs["test_f"] and "LIMIT" in refs["test_g"] and "f" not in refs["test_g"]
+
+
+def test_references_follow_helpers_and_fixtures():
+    from mesh.agents.test_maintainer import referenced_names
+    src = ("import pytest\nfrom m import slugify\n\n\ndef h(t):\n    return slugify(t, algorithm='modern')\n\n\n"
+           "@pytest.fixture\ndef clock():\n    return Clock()\n\n\n"
+           "def test_a():\n    assert h('x') == 'x'\n\n\ndef test_b(clock):\n    assert clock\n")
+    refs = referenced_names(src)
+    assert "slugify" in refs["test_a"] and "Clock" in refs["test_b"] and "slugify" not in refs["test_b"]

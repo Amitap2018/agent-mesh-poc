@@ -84,11 +84,24 @@ def referenced_names(test_src):
         tree = ast.parse(test_src)
     except SyntaxError:
         return {}
+    def names(node):
+        return {x.id for x in ast.walk(node) if isinstance(x, ast.Name)} | \
+               {x.attr for x in ast.walk(node) if isinstance(x, ast.Attribute)} | \
+               {a.arg for a in getattr(getattr(node, "args", None), "args", [])}     # fixtures by parameter
+    helpers = {n.name: n for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+               and not n.name.startswith("test")}
     out = {}
     for n in tree.body:
         if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name.startswith("test"):
-            out[n.name] = {x.id for x in ast.walk(n) if isinstance(x, ast.Name)} | \
-                          {x.attr for x in ast.walk(n) if isinstance(x, ast.Attribute)}
+            seen, todo = set(), names(n)
+            while todo:                            # through the file's own helpers and fixtures
+                x = todo.pop()
+                if x in seen:
+                    continue
+                seen.add(x)
+                if x in helpers:
+                    todo |= names(helpers[x]) - seen
+            out[n.name] = seen
     return out
 
 
