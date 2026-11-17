@@ -1,0 +1,22 @@
+{
+ "module": "slugify/slugify.py",
+ "approach": "plain AI (one prompt + fix rounds)",
+ "fix_rounds_used": 1,
+ "tests_passing": 225,
+ "tests_dropped_failing": 0,
+ "llm_tokens": 58716,
+ "quality": {
+  "module": "slugify/slugify.py",
+  "tests": [
+   "tests_plain/test_suite.py"
+  ],
+  "deselected_failing": [],
+  "coverage": 0.985,
+  "mutation": {
+   "total": 95,
+   "killed": 90,
+   "invalid": 0,
+   "score": 0.947
+  }
+ }
+}

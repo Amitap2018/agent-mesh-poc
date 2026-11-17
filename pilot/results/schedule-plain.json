@@ -1,0 +1,21 @@
+{
+ "module": "schedule/__init__.py",
+ "approach": "plain AI (one prompt + fix rounds)",
+ "fix_rounds_used": 0,
+ "tests_passing": 175,
+ "tests_dropped_failing": 0,
+ "llm_tokens": 36998,
+ "quality": {
+  "module": "schedule/__init__.py",
+  "tests": [
+   "tests_plain/test_suite.py"
+  ],
+  "coverage": 0.943,
+  "mutation": {
+   "total": 254,
+   "killed": 227,
+   "invalid": 0,
+   "score": 0.894
+  }
+ }
+}

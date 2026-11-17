@@ -1,0 +1,33 @@
+{
+ "module": "slugify/slugify.py",
+ "engines": {
+  "python-search": 17,
+  "llm": 90
+ },
+ "test_files": [
+  "tests/test_slugify_slugify_agent.py",
+  "tests/test_slugify_slugify_agent_mut.py",
+  "tests/test_slugify_slugify_llm.py"
+ ],
+ "tests": 76,
+ "skipped": 0,
+ "skip_reasons": [],
+ "llm_tokens": 32659,
+ "token_budget_hit": false,
+ "quality": {
+  "module": "slugify/slugify.py",
+  "tests": [
+   "tests/test_slugify_slugify_agent.py",
+   "tests/test_slugify_slugify_agent_mut.py",
+   "tests/test_slugify_slugify_llm.py"
+  ],
+  "deselected_failing": [],
+  "coverage": 0.995,
+  "mutation": {
+   "total": 95,
+   "killed": 90,
+   "invalid": 0,
+   "score": 0.947
+  }
+ }
+}

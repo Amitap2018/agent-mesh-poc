@@ -1,0 +1,51 @@
+{
+ "module": "tqdm/std.py",
+ "engines": {
+  "python-search": 143,
+  "llm": 138
+ },
+ "test_files": [
+  "tests/test_tqdm_std_agent.py",
+  "tests/test_tqdm_std_agent2.py",
+  "tests/test_tqdm_std_agent2_mut.py",
+  "tests/test_tqdm_std_agent_mut.py",
+  "tests/test_tqdm_std_llm.py",
+  "tests/test_tqdm_std_llm2.py",
+  "tests/test_tqdm_std_llm3.py",
+  "tests/test_tqdm_std_llm4.py",
+  "tests/test_tqdm_std_llm5.py",
+  "tests/test_tqdm_std_llm6.py"
+ ],
+ "tests": 252,
+ "skipped": 25,
+ "dropped_in_company": 0,
+ "skip_reasons": [
+  "LLM returned no code",
+  "search engine output unreadable"
+ ],
+ "llm_tokens": 131626,
+ "token_budget_hit": false,
+ "quality": {
+  "module": "tqdm/std.py",
+  "tests": [
+   "tests/test_tqdm_std_agent.py",
+   "tests/test_tqdm_std_agent2.py",
+   "tests/test_tqdm_std_agent2_mut.py",
+   "tests/test_tqdm_std_agent_mut.py",
+   "tests/test_tqdm_std_llm.py",
+   "tests/test_tqdm_std_llm2.py",
+   "tests/test_tqdm_std_llm3.py",
+   "tests/test_tqdm_std_llm4.py",
+   "tests/test_tqdm_std_llm5.py",
+   "tests/test_tqdm_std_llm6.py"
+  ],
+  "deselected_failing": [],
+  "coverage": 0.792,
+  "mutation": {
+   "total": 488,
+   "killed": 279,
+   "invalid": 1,
+   "score": 0.572
+  }
+ }
+}

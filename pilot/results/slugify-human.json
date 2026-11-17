@@ -1,0 +1,17 @@
+{
+ "module": "slugify/slugify.py",
+ "approach": "project's own tests",
+ "quality": {
+  "module": "slugify/slugify.py",
+  "tests": [
+   "tests"
+  ],
+  "coverage": 1.0,
+  "mutation": {
+   "total": 95,
+   "killed": 92,
+   "invalid": 0,
+   "score": 0.968
+  }
+ }
+}

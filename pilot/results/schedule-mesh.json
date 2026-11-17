@@ -1,0 +1,48 @@
+{
+ "module": "schedule/__init__.py",
+ "engines": {
+  "python-search": 18,
+  "llm": 158
+ },
+ "test_files": [
+  "tests/test_schedule_agent.py",
+  "tests/test_schedule_agent2.py",
+  "tests/test_schedule_agent2_mut.py",
+  "tests/test_schedule_agent3.py",
+  "tests/test_schedule_agent3_mut.py",
+  "tests/test_schedule_agent_mut.py",
+  "tests/test_schedule_llm.py",
+  "tests/test_schedule_llm2.py",
+  "tests/test_schedule_llm3.py",
+  "tests/test_schedule_llm4.py",
+  "tests/test_schedule_llm5.py"
+ ],
+ "tests": 141,
+ "skipped": 0,
+ "skip_reasons": [],
+ "llm_tokens": 86015,
+ "token_budget_hit": false,
+ "quality": {
+  "module": "schedule/__init__.py",
+  "tests": [
+   "tests/test_schedule_agent.py",
+   "tests/test_schedule_agent2.py",
+   "tests/test_schedule_agent2_mut.py",
+   "tests/test_schedule_agent3.py",
+   "tests/test_schedule_agent3_mut.py",
+   "tests/test_schedule_agent_mut.py",
+   "tests/test_schedule_llm.py",
+   "tests/test_schedule_llm2.py",
+   "tests/test_schedule_llm3.py",
+   "tests/test_schedule_llm4.py",
+   "tests/test_schedule_llm5.py"
+  ],
+  "coverage": 0.945,
+  "mutation": {
+   "total": 254,
+   "killed": 226,
+   "invalid": 0,
+   "score": 0.89
+  }
+ }
+}

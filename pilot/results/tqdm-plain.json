@@ -1,0 +1,22 @@
+{
+ "module": "tqdm/std.py",
+ "approach": "plain AI (one prompt + fix rounds)",
+ "fix_rounds_used": 1,
+ "tests_passing": 162,
+ "tests_dropped_failing": 0,
+ "llm_tokens": 135158,
+ "quality": {
+  "module": "tqdm/std.py",
+  "tests": [
+   "tests_plain/test_suite.py"
+  ],
+  "deselected_failing": [],
+  "coverage": 0.849,
+  "mutation": {
+   "total": 489,
+   "killed": 354,
+   "invalid": 0,
+   "score": 0.724
+  }
+ }
+}

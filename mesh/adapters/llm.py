@@ -15,6 +15,7 @@ import os
 import re
 import time
 import urllib.parse
+import urllib.error
 import urllib.request
 
 SECRET_PATTERNS = [
@@ -35,6 +36,10 @@ def redact(text):
 
 class GatewayError(RuntimeError):
     pass
+
+
+class LLMRequestError(GatewayError):
+    """One request the provider refused; the next may succeed (unlike a spent token budget)."""
 
 
 class LLMGateway:
@@ -66,8 +71,12 @@ class LLMGateway:
         self._check_host(url)
         req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
                                      headers={"Content-Type": "application/json", **headers})
-        with urllib.request.urlopen(req, timeout=self.cfg.get("timeout", 120)) as r:
-            return json.loads(r.read())
+        try:
+            with urllib.request.urlopen(req, timeout=self.cfg.get("timeout", 120)) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:      # keep the provider's reason (never echoes the key)
+            raise LLMRequestError("HTTP %d from %s: %s" % (e.code, urllib.parse.urlparse(url).hostname,
+                                                           e.read().decode(errors="replace")[:500]))
 
     def complete(self, agent, system, prompt, max_tokens=4000):
         if not self.enabled:
@@ -105,10 +114,13 @@ class LLMGateway:
             text = "".join(b.get("text", "") for b in data["content"])
             u = data.get("usage", {})
             used = u.get("input_tokens", 0) + u.get("output_tokens", 0)
+            split = {"input_tokens": u.get("input_tokens", 0), "output_tokens": u.get("output_tokens", 0),
+                     "stop_reason": data.get("stop_reason")}
         else:
             raise GatewayError("unknown provider " + p)
         self.used_tokens += used
+        split = locals().get("split") or {}
         self.audit("llm-gateway", "llm.call", agent=agent, provider=p, tokens=used,
                    seconds=round(time.time() - t0, 1),
-                   prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest()[:16])
+                   prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest()[:16], **split)
         return text

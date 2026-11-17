@@ -1,0 +1,21 @@
+{
+ "module": "tabulate/__init__.py",
+ "approach": "plain AI (one prompt + fix rounds)",
+ "fix_rounds_used": 1,
+ "tests_passing": 291,
+ "tests_dropped_failing": 0,
+ "llm_tokens": 179437,
+ "quality": {
+  "module": "tabulate/__init__.py",
+  "tests": [
+   "tests_plain/test_suite.py"
+  ],
+  "coverage": 0.905,
+  "mutation": {
+   "total": 767,
+   "killed": 605,
+   "invalid": 0,
+   "score": 0.789
+  }
+ }
+}

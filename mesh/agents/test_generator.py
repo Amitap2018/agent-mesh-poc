@@ -19,6 +19,112 @@ import xml.etree.ElementTree as ET
 
 from .base import Agent, cleanup
 from .projects import python_project
+from ..adapters.llm import LLMRequestError
+
+FOCUS_LIMIT = 30000          # characters; larger files are sent as a focused view, not in full
+
+
+def failed_ids(output):
+    return sorted(set(re.findall(r"^(?:FAILED|ERROR) (\S+?)(?: - .*)?$", output, re.M)))
+
+
+def remove_tests(src, names):
+    """The test file without the named test functions (decorators included); None if no test is left."""
+    tree, lines = ast.parse(src), src.splitlines(keepends=True)
+    drop = set()
+    for n in tree.body:
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name in names:
+            start = min([d.lineno for d in n.decorator_list] + [n.lineno])
+            drop.update(range(start, n.end_lineno + 1))
+    out = "".join(l for i, l in enumerate(lines, 1) if i not in drop)
+    out = re.sub(r"\n{4,}", "\n\n\n", out)
+    return out if re.search(r"^(async )?def test_", out, re.M) else None
+
+
+def changes_shared_state(node):
+    """True for a function that writes class attributes (cls.x = ..., setattr(cls, ...)) or module globals."""
+    for x in ast.walk(node):
+        if isinstance(x, ast.Global):
+            return True
+        if isinstance(x, (ast.Assign, ast.AugAssign, ast.AnnAssign)):
+            targets = x.targets if isinstance(x, ast.Assign) else [x.target]
+            for tg in targets:
+                if isinstance(tg, ast.Attribute) and isinstance(tg.value, ast.Name) and tg.value.id == "cls":
+                    return True
+        if isinstance(x, ast.Call) and isinstance(x.func, ast.Name) and x.func.id in ("setattr", "delattr") \
+                and x.args and isinstance(x.args[0], ast.Name) and x.args[0].id == "cls":
+            return True
+    return False
+
+
+def entry_or(scope):
+    """Which file a failed model request was about, for the audit log."""
+    return scope.get("path") or (scope.get("entry") or {}).get("source")
+
+
+def last_json(out):
+    """The last line of a tool's output that is a JSON object (other lines may be the program's own prints)."""
+    for line in reversed((out or "").strip().splitlines()):
+        line = line.strip()
+        if line.startswith("{"):
+            try:
+                return json.loads(line)
+            except ValueError:
+                continue
+    return None
+
+
+def extract_code(text, lang):
+    """The fenced code block of a model reply. A reply cut off at its length limit has no closing fence: keep
+    the longest prefix that still parses (Python), so a long but truncated test file is not thrown away."""
+    m = re.search(r"```%s\n(.*?)```" % lang, text or "", re.S)
+    if m:
+        return m.group(1)
+    m = re.search(r"```%s\n(.*)" % lang, text or "", re.S)
+    if not m:
+        return None
+    lines = m.group(1).splitlines()
+    if lang != "python":
+        return "\n".join(lines) or None
+    starts = re.compile(r"^\s*(?:async def |def |class |@)")
+    while lines:
+        body = "\n".join(lines) + "\n"
+        try:
+            ast.parse(body)
+            return body if re.search(r"^\s*(?:async )?def test_", body, re.M) else None
+        except SyntaxError:
+            # drop the last function/class (top-level or a method), so class-based suites keep their methods
+            cut = max((i for i, l in enumerate(lines[:-1]) if starts.match(l)), default=0)
+            while cut and starts.match(lines[cut - 1]) and lines[cut - 1].lstrip().startswith("@"):
+                cut -= 1                              # take the decorators with it
+            lines = lines[:cut] if cut else []
+    return None
+
+
+def focus_source(src, wanted):
+    """Small files go in full. Large ones: the module header (imports, constants), the full source of the
+    wanted functions/methods (with their class line) and one-line signatures of everything else."""
+    if len(src) <= FOCUS_LIMIT:
+        return src
+    tree, lines, wanted = ast.parse(src), src.splitlines(), set(wanted)
+    out, header = [], []
+    seg = lambda n: "\n".join(lines[(n.decorator_list[0].lineno if getattr(n, "decorator_list", None)
+                                      else n.lineno) - 1:n.end_lineno])
+    for n in tree.body:
+        if isinstance(n, (ast.Import, ast.ImportFrom, ast.Assign, ast.AnnAssign)):
+            text = seg(n)
+            header.append(text if len(text) < 400 else text[:400] + "  # ...")
+        elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            out.append(seg(n) if n.name in wanted else lines[n.lineno - 1] + " ...")
+        elif isinstance(n, ast.ClassDef):
+            out.append(lines[n.lineno - 1])
+            for m in n.body:
+                if isinstance(m, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    out.append(seg(m) if "%s.%s" % (n.name, m.name) in wanted else lines[m.lineno - 1] + " ...")
+                elif isinstance(m, (ast.Assign, ast.AnnAssign)):
+                    out.append(seg(m)[:300])
+    return ("# focused view: header, the functions under test in full, other definitions as signatures\n"
+            + "\n".join(header) + "\n\n" + "\n".join(out))
 
 IO_CALLS = ("urlopen", "requests.", "socket", "subprocess", "open(", "os.environ", "Request(")
 STAMP = "Generated by agent-mesh test-generator ({engine}). Assertions pin current behaviour - review them."
@@ -168,6 +274,9 @@ class TestGeneratorAgent(Agent):
             elif isinstance(node, ast.AsyncFunctionDef) or any(isinstance(x, (ast.Yield, ast.YieldFrom))
                                                                for x in ast.walk(node)):
                 llm_needed.append((t, "async function or generator"))
+            elif changes_shared_state(node):
+                # calling it with made-up arguments would leave the class or module broken for every later test
+                llm_needed.append((t, "changes shared class or module state - needs isolation"))
             else:
                 searchable.append(t["unit"])
         proj = python_project(wd)
@@ -184,11 +293,18 @@ class TestGeneratorAgent(Agent):
                                             self.ctx.cfg["test_generator"]["search_budget"], root),
                 wd, timeout=900, offline=True)
             if code != 0:
-                for u in searchable:
-                    report["skipped"].append({"file": path, "unit": u, "reason": "search engine error"})
+                if self.ctx.llm.enabled:                 # hand what the search engine could not do to the model
+                    llm_needed += [(t, "search engine error") for t in targets if t["unit"] in searchable]
+                else:
+                    for u in searchable:
+                        report["skipped"].append({"file": path, "unit": u, "reason": "search engine error"})
             else:
-                result = json.loads(out.strip().splitlines()[-1])
-                self.emit_pytest(wd, path, module, result, report)
+                result = last_json(out)       # the code under test may print (e.g. progress bars on stderr)
+                if result is None:
+                    for u in searchable:
+                        report["skipped"].append({"file": path, "unit": u, "reason": "search engine output unreadable"})
+                else:
+                    self.emit_pytest(wd, path, module, result, report)
         if llm_needed and self.ctx.llm.enabled:
             self.python_env(wd, report)
             self.llm_tests(wd, path, src, [t for t, _ in llm_needed], report)
@@ -198,7 +314,7 @@ class TestGeneratorAgent(Agent):
                                           "reason": reason + "; LLM provider is 'offline'"})
         if self.ctx.llm.enabled and self.ctx.cfg["test_generator"].get("mutation_guided", True):
             for entry in [f for f in report["files"] if f["source"] == path and f["engine"] == "python-search"
-                          and f["tests"]]:
+                          and f["tests"] and "strengthen" not in f]:
                 self.strengthen(wd, entry, report)
 
     def emit_pytest(self, wd, path, module, result, report):
@@ -239,6 +355,37 @@ class TestGeneratorAgent(Agent):
         report["files"].append({"source": path, "test_file": test_rel, "tests": kept, "generated": count,
                                 "units": sorted(result), "engine": "python-search"})
         report["engines"]["python-search"] = report["engines"].get("python-search", 0) + kept
+
+    def reply_limit(self):
+        """Max tokens per model reply. Models that think first spend part of it thinking, so large files
+        need room (test_generator.llm_max_tokens; the pilot uses the same 64k as its plain-AI baseline)."""
+        return int(self.ctx.cfg.get("test_generator", {}).get("llm_max_tokens", 16000))
+
+    def validate_together(self, wd, test_files, report, rounds=3):
+        """Each file was validated on its own; run them all together and drop tests that fail only in company
+        (one test leaving shared state behind breaks others). Returns the files still present."""
+        py = os.path.join(wd, ".venv", "bin", "python")
+        for _ in range(rounds):
+            files = [f for f in test_files if os.path.exists(os.path.join(wd, f))]
+            if not files:
+                return []
+            code, out = self.ctx.sandbox.run("%s -m pytest -q -p no:cacheprovider -rfE %s" % (
+                py if os.path.exists(py) else "python3", " ".join(files)), wd, timeout=1800, offline=True)
+            bad = failed_ids(out) if code not in (0, 5) else []
+            if not bad:
+                return files
+            for f in files:
+                names = {b.split("::")[-1].split("[")[0] for b in bad if b.split("::")[0] == f}
+                if names:
+                    new = remove_tests(open(os.path.join(wd, f)).read(), names)
+                    if new is None:
+                        os.remove(os.path.join(wd, f))
+                    else:
+                        with open(os.path.join(wd, f), "w") as fh:
+                            fh.write(new)
+                    report["skipped"] += [{"file": f, "unit": n, "reason": "fails when run with the other tests"}
+                                          for n in names]
+        return [f for f in test_files if os.path.exists(os.path.join(wd, f))]
 
     def validate_pytest(self, wd, test_rel):
         """Run twice offline; delete any test that fails either time."""
@@ -408,13 +555,14 @@ class TestGeneratorAgent(Agent):
     # --------------------------------------------------------------------- llm
     # --------------------------------------------------------------------- llm
     def _code(self, text, lang):
-        m = re.search(r"```%s\n(.*?)```" % lang, text or "", re.S)
-        return m.group(1) if m else None
+        return extract_code(text, lang)
 
     def llm_tests(self, wd, path, src, targets, report):
         """Tests for units the search engine cannot handle (I/O to mock, async, generators). One call per file."""
         proj = python_project(wd)
         module = os.path.relpath(path, proj["import_root"])[:-3].replace("/", ".")
+        if module.endswith(".__init__"):
+            module = module[:-9]
         system = ("You write pytest unit tests for production code. Rules: import the code under test as "
                   "`from %s import ...`; never touch the real network, files, clock or environment - patch them "
                   "with unittest.mock where the module looks them up; every test asserts observable behaviour "
@@ -422,9 +570,14 @@ class TestGeneratorAgent(Agent):
                   "plain functions, no classes; test only through the public interface - never inspect bytecode, "
                   "source text, closures or private internals. Return ONLY one ```python code block." % module)
         prompt = ("Module `%s` (file `%s`):\n```python\n%s\n```\nWrite tests for: %s.\n"
-                  "Lines not covered today: %s." % (module, path, src, ", ".join(t["unit"] for t in targets),
+                  "Lines not covered today: %s." % (module, path, focus_source(src, [t["unit"] for t in targets]), ", ".join(t["unit"] for t in targets),
                                                     sorted({l for t in targets for l in t["uncovered"]})))
-        code = self._code(self.ctx.llm.complete(self.name, system, prompt, max_tokens=6000), "python")
+        try:
+            reply = self.ctx.llm.complete(self.name, system, prompt, max_tokens=self.reply_limit())
+        except LLMRequestError as e:              # one refused request must not end the whole run
+            self.audit("llm.request_failed", agent_file=entry_or(locals()), error=str(e)[:300])
+            reply = None
+        code = self._code(reply, "python")
         if not code:
             for t in targets:
                 report["skipped"].append({"file": path, "unit": t["unit"], "reason": "LLM returned no code"})
@@ -468,6 +621,8 @@ class TestGeneratorAgent(Agent):
                          for s in before["survivors"][:25])
         proj = python_project(wd)
         module = os.path.relpath(entry["source"], proj["import_root"])[:-3].replace("/", ".")
+        if module.endswith(".__init__"):
+            module = module[:-9]
         system = ("You strengthen pytest suites. Write NEW test functions (do not repeat existing ones) that pass on "
                   "the current code but would fail if the listed mutation were applied: cmp = comparison operator "
                   "flipped (e.g. < to <=), bin = arithmetic operator swapped, const = number +1, ret = return None, "
@@ -476,8 +631,13 @@ class TestGeneratorAgent(Agent):
                   "text, closures or private internals; skip mutants in code no caller can reach. Import from "
                   "`%s`. Return ONLY one ```python code block." % module)
         prompt = ("Code under test (`%s`):\n```python\n%s\n```\nExisting tests:\n```python\n%s\n```\n"
-                  "Surviving mutants:\n%s" % (entry["source"], src, tests, surv))
-        code = self._code(self.ctx.llm.complete(self.name, system, prompt, max_tokens=6000), "python")
+                  "Surviving mutants:\n%s" % (entry["source"], focus_source(src, entry["units"]), tests, surv))
+        try:
+            reply = self.ctx.llm.complete(self.name, system, prompt, max_tokens=self.reply_limit())
+        except LLMRequestError as e:              # one refused request must not end the whole run
+            self.audit("llm.request_failed", agent_file=entry_or(locals()), error=str(e)[:300])
+            reply = None
+        code = self._code(reply, "python")
         if not code:
             return
         code, _ = drop_introspection_tests(code)

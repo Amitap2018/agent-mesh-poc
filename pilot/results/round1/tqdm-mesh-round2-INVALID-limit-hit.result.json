@@ -1,0 +1,34 @@
+{
+ "module": "tqdm/std.py",
+ "engines": {
+  "python-search": 143
+ },
+ "test_files": [
+  "tests/test_tqdm_std_agent.py",
+  "tests/test_tqdm_std_agent2.py"
+ ],
+ "tests": 143,
+ "skipped": 97,
+ "dropped_in_company": 0,
+ "skip_reasons": [
+  "LLM returned no code",
+  "search engine output unreadable"
+ ],
+ "llm_tokens": 0,
+ "token_budget_hit": false,
+ "quality": {
+  "module": "tqdm/std.py",
+  "tests": [
+   "tests/test_tqdm_std_agent.py",
+   "tests/test_tqdm_std_agent2.py"
+  ],
+  "deselected_failing": [],
+  "coverage": 0.541,
+  "mutation": {
+   "total": 489,
+   "killed": 88,
+   "invalid": 0,
+   "score": 0.18
+  }
+ }
+}
