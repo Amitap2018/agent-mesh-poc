@@ -131,6 +131,7 @@ def main():
 
     tests = sorted({t for f in report["files"] for t in [f["test_file"]] + f.get("extra_test_files", [])
                     if os.path.exists(os.path.join(wd, t))})
+    tests = agent.validate_together(wd, tests, report)
     py = os.path.join(wd, ".venv", "bin", "python")
     code, txt = ctx.sandbox.run("%s %s . %s 1000 %s" % (py, os.path.join(ROOT, "mesh", "tools", "quality_check.py"),
                                                          module, " ".join(tests)), wd, timeout=14400, offline=True)
@@ -140,6 +141,7 @@ def main():
         score = {"error": txt[-500:]}
     result = {"module": module, "engines": report["engines"], "test_files": tests,
               "tests": sum(f["tests"] for f in report["files"]), "skipped": len(report["skipped"]),
+              "dropped_in_company": sum(1 for x in report["skipped"] if x["reason"] == "fails when run with the other tests"),
               "skip_reasons": sorted({x["reason"] for x in report["skipped"]}),
               "llm_tokens": llm.used_tokens, "token_budget_hit": budget_hit, "quality": score}
     json.dump(result, open(os.path.join(out_dir, "result.json"), "w"), indent=1)

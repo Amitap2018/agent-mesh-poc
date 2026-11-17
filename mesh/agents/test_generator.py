@@ -23,6 +23,39 @@ from .projects import python_project
 FOCUS_LIMIT = 30000          # characters; larger files are sent as a focused view, not in full
 
 
+def failed_ids(output):
+    return sorted(set(re.findall(r"^(?:FAILED|ERROR) (\S+?)(?: - .*)?$", output, re.M)))
+
+
+def remove_tests(src, names):
+    """The test file without the named test functions (decorators included); None if no test is left."""
+    tree, lines = ast.parse(src), src.splitlines(keepends=True)
+    drop = set()
+    for n in tree.body:
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name in names:
+            start = min([d.lineno for d in n.decorator_list] + [n.lineno])
+            drop.update(range(start, n.end_lineno + 1))
+    out = "".join(l for i, l in enumerate(lines, 1) if i not in drop)
+    out = re.sub(r"\n{4,}", "\n\n\n", out)
+    return out if re.search(r"^(async )?def test_", out, re.M) else None
+
+
+def changes_shared_state(node):
+    """True for a function that writes class attributes (cls.x = ..., setattr(cls, ...)) or module globals."""
+    for x in ast.walk(node):
+        if isinstance(x, ast.Global):
+            return True
+        if isinstance(x, (ast.Assign, ast.AugAssign, ast.AnnAssign)):
+            targets = x.targets if isinstance(x, ast.Assign) else [x.target]
+            for tg in targets:
+                if isinstance(tg, ast.Attribute) and isinstance(tg.value, ast.Name) and tg.value.id == "cls":
+                    return True
+        if isinstance(x, ast.Call) and isinstance(x.func, ast.Name) and x.func.id in ("setattr", "delattr") \
+                and x.args and isinstance(x.args[0], ast.Name) and x.args[0].id == "cls":
+            return True
+    return False
+
+
 def last_json(out):
     """The last line of a tool's output that is a JSON object (other lines may be the program's own prints)."""
     for line in reversed((out or "").strip().splitlines()):
@@ -235,6 +268,9 @@ class TestGeneratorAgent(Agent):
             elif isinstance(node, ast.AsyncFunctionDef) or any(isinstance(x, (ast.Yield, ast.YieldFrom))
                                                                for x in ast.walk(node)):
                 llm_needed.append((t, "async function or generator"))
+            elif changes_shared_state(node):
+                # calling it with made-up arguments would leave the class or module broken for every later test
+                llm_needed.append((t, "changes shared class or module state - needs isolation"))
             else:
                 searchable.append(t["unit"])
         proj = python_project(wd)
@@ -313,6 +349,32 @@ class TestGeneratorAgent(Agent):
         report["files"].append({"source": path, "test_file": test_rel, "tests": kept, "generated": count,
                                 "units": sorted(result), "engine": "python-search"})
         report["engines"]["python-search"] = report["engines"].get("python-search", 0) + kept
+
+    def validate_together(self, wd, test_files, report, rounds=3):
+        """Each file was validated on its own; run them all together and drop tests that fail only in company
+        (one test leaving shared state behind breaks others). Returns the files still present."""
+        py = os.path.join(wd, ".venv", "bin", "python")
+        for _ in range(rounds):
+            files = [f for f in test_files if os.path.exists(os.path.join(wd, f))]
+            if not files:
+                return []
+            code, out = self.ctx.sandbox.run("%s -m pytest -q -p no:cacheprovider -rfE %s" % (
+                py if os.path.exists(py) else "python3", " ".join(files)), wd, timeout=1800, offline=True)
+            bad = failed_ids(out) if code not in (0, 5) else []
+            if not bad:
+                return files
+            for f in files:
+                names = {b.split("::")[-1].split("[")[0] for b in bad if b.split("::")[0] == f}
+                if names:
+                    new = remove_tests(open(os.path.join(wd, f)).read(), names)
+                    if new is None:
+                        os.remove(os.path.join(wd, f))
+                    else:
+                        with open(os.path.join(wd, f), "w") as fh:
+                            fh.write(new)
+                    report["skipped"] += [{"file": f, "unit": n, "reason": "fails when run with the other tests"}
+                                          for n in names]
+        return [f for f in test_files if os.path.exists(os.path.join(wd, f))]
 
     def validate_pytest(self, wd, test_rel):
         """Run twice offline; delete any test that fails either time."""
