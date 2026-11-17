@@ -25,7 +25,7 @@ sys.path.insert(0, ROOT)
 
 from mesh.adapters.llm import LLMGateway            # noqa: E402
 from mesh.adapters.sandbox import Sandbox            # noqa: E402
-from mesh.adapters.secrets import EnvVault           # noqa: E402
+from mesh.adapters.secrets import FileVault          # noqa: E402
 from mesh.agents.base import Context                 # noqa: E402
 from mesh.agents.test_generator import TestGeneratorAgent  # noqa: E402
 
@@ -103,7 +103,7 @@ def main():
                    env=dict(os.environ, SETUPTOOLS_SCM_PRETEND_VERSION="0.0.0+pilot"))
 
     state = State(os.path.join(out_dir, "audit.jsonl"))
-    llm = LLMGateway(cfg["llm"], audit=state.audit, vault=EnvVault())
+    llm = LLMGateway(cfg["llm"], audit=state.audit, vault=FileVault(os.path.join(ROOT, "vault")))
     ctx = Context(cfg, state, None, {"reader": None}, llm, Sandbox(enforce_no_egress=True), None, None)
     agent = TestGeneratorAgent(ctx)
     report = {"files": [], "skipped": [], "engines": {}}

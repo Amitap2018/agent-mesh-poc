@@ -1,0 +1,14 @@
+# Real-repo pilot: the same model with and without the mesh (pilot/pilot_plainai.py, pilot/pilot_testgen.py).
+# The key is read from the local vault (vault/, git-ignored), never from the environment or the repo.
+llm:
+  provider: anthropic
+  model: claude-sonnet-5-5
+  api_key_secret: anthropic-api-key
+  allowed_hosts: [api.anthropic.com]
+  timeout: 300
+  max_tokens_per_run: 2000000    # hard stop per run, well under the $20 workspace limit
+test_generator:
+  pilot_rounds: 3                # mesh: first pass + up to 2 gap-filling rounds
+  mutation_guided: true
+pilot:
+  fix_rounds: 3                  # plain AI: up to 3 "the tests fail, fix them" rounds
