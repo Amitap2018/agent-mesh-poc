@@ -70,16 +70,19 @@ def main():
     def log(msg):
         print(msg, flush=True)
 
-    before = {s: score(sandbox, wd, module, SUITE, s) for s in ("test", None)}
+    skip_before = os.environ.get("PILOT_SKIP_BEFORE")    # resuming: the start suite was scored in an earlier run
+    before = {s: ({} if skip_before else score(sandbox, wd, module, SUITE, s)) for s in ("test", None)}
     log("start suite: unseen %s, full %s" % (before["test"].get("score"), before[None].get("score")))
     llm = LLMGateway(cfg["llm"], audit=audit, vault=FileVault(cfg.get("vault_path", os.path.join(ROOT, "vault"))))
     cfg.setdefault("mutation_loop", {})["debug_dir"] = out_dir
     ctx = type("Ctx", (), {"cfg": cfg, "llm": llm, "sandbox": sandbox})()
     units = [q for q, _ in mut_units(ast.parse(open(os.path.join(wd, module)).read()))]
     loop_report = MutationLoop(ctx).run(wd, module, SUITE, units, log=log)
-    after = {s: score(sandbox, wd, module, SUITE, s) for s in ("test", "train", None)}
+    splits = os.environ.get("PILOT_AFTER_SPLITS", "test,train,full").split(",")
+    after = {s: score(sandbox, wd, module, SUITE, None if s == "full" else s)
+             for s in ("test", "train", "full") if s in splits}
     result = {"module": module, "start_suite": start, "before": {"unseen": before["test"], "full": before[None]},
-              "after": {"unseen": after["test"], "seen": after["train"], "full": after[None]},
+              "after": {"unseen": after.get("test"), "seen": after.get("train"), "full": after.get("full")},
               "loop": loop_report, "llm_tokens": llm.used_tokens}
     json.dump(result, open(os.path.join(out_dir, "result.json"), "w"), indent=1)
     shutil.copy(os.path.join(wd, SUITE), os.path.join(out_dir, "final_suite.py"))
