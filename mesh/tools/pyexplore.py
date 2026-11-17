@@ -321,6 +321,9 @@ def main():
             cls = getattr(mod, cname)
             if inspect.isabstract(cls):
                 continue
+            if not callable(inspect.getattr_static(cls, mname, None)) and \
+                    not isinstance(inspect.getattr_static(cls, mname, None), (staticmethod, classmethod)):
+                continue                      # a property or other descriptor: not something to call
             mnode = meths[mname]
             is_static = any(isinstance(d, ast.Name) and d.id in ("staticmethod", "classmethod")
                             for d in mnode.decorator_list)
