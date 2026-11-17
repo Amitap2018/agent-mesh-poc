@@ -1,0 +1,76 @@
+{
+ "module": "slugify/slugify.py",
+ "start_suite": "/tmp/mesh-pilot/slugify-plain/work/tests_plain/test_suite.py",
+ "before": {
+  "unseen": {
+   "coverage": 0.985,
+   "killed": 47,
+   "total": 48,
+   "invalid": 0,
+   "score": 0.979,
+   "deselected_failing": []
+  },
+  "full": {
+   "coverage": 0.985,
+   "killed": 90,
+   "total": 95,
+   "invalid": 0,
+   "score": 0.947,
+   "deselected_failing": []
+  }
+ },
+ "after": {
+  "unseen": {
+   "coverage": 0.985,
+   "killed": 48,
+   "total": 48,
+   "invalid": 0,
+   "score": 1.0,
+   "deselected_failing": []
+  },
+  "seen": {
+   "coverage": 0.985,
+   "killed": 46,
+   "total": 47,
+   "invalid": 0,
+   "score": 0.979,
+   "deselected_failing": []
+  },
+  "full": {
+   "coverage": 0.985,
+   "killed": 94,
+   "total": 95,
+   "invalid": 0,
+   "score": 0.989,
+   "deselected_failing": []
+  }
+ },
+ "loop": {
+  "rounds": [
+   {
+    "round": 1,
+    "train_mutants": 47,
+    "train_killed": 43,
+    "targeted": 4,
+    "proved_killed": 3,
+    "tests_kept": 3,
+    "tests_dropped": 0,
+    "equivalent_claimed": 1
+   },
+   {
+    "round": 2,
+    "train_mutants": 47,
+    "train_killed": 46,
+    "targeted": 0,
+    "proved_killed": 0,
+    "tests_kept": 0,
+    "tests_dropped": 0,
+    "equivalent_claimed": 0
+   }
+  ],
+  "equivalent": {
+   "_modern_truncate:26": "when `len(word) == remaining`, `length` reaches `max_length` after appending, so the next nonempty word has `remaining <= 0` and breaks anyway. This holds even with an empty separator. Using `>=` ther"
+  }
+ },
+ "llm_tokens": 8682
+}

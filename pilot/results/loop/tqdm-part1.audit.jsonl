@@ -1,0 +1,3 @@
+{"actor": "llm-gateway", "action": "llm.call", "agent": "mutation-loop", "provider": "anthropic", "tokens": 31945, "seconds": 125.5, "prompt_sha256": "cb00be34b7c748c0", "input_tokens": 13264, "output_tokens": 18681, "stop_reason": "end_turn"}
+{"actor": "llm-gateway", "action": "llm.call", "agent": "mutation-loop", "provider": "anthropic", "tokens": 22881, "seconds": 88.7, "prompt_sha256": "c528917d94633f7a", "input_tokens": 9903, "output_tokens": 12978, "stop_reason": "end_turn"}
+{"actor": "llm-gateway", "action": "llm.call", "agent": "mutation-loop", "provider": "anthropic", "tokens": 24797, "seconds": 111.9, "prompt_sha256": "2122106b72bb1b6e", "input_tokens": 9268, "output_tokens": 15529, "stop_reason": "end_turn"}

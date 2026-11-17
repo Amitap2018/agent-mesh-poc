@@ -1,0 +1,85 @@
+{
+ "module": "tabulate/__init__.py",
+ "start_suite": "/tmp/mesh-pilot/tabulate-plain/work/tests_plain/test_suite.py",
+ "before": {
+  "unseen": {
+   "coverage": 0.905,
+   "killed": 293,
+   "total": 379,
+   "invalid": 0,
+   "score": 0.773,
+   "deselected_failing": []
+  },
+  "full": {
+   "coverage": 0.905,
+   "killed": 605,
+   "total": 767,
+   "invalid": 0,
+   "score": 0.789,
+   "deselected_failing": []
+  }
+ },
+ "after": {
+  "unseen": {
+   "coverage": 0.958,
+   "killed": 332,
+   "total": 379,
+   "invalid": 0,
+   "score": 0.876,
+   "deselected_failing": []
+  },
+  "seen": {
+   "coverage": 0.958,
+   "killed": 374,
+   "total": 388,
+   "invalid": 0,
+   "score": 0.964,
+   "deselected_failing": []
+  },
+  "full": {
+   "coverage": 0.958,
+   "killed": 706,
+   "total": 767,
+   "invalid": 0,
+   "score": 0.92,
+   "deselected_failing": []
+  }
+ },
+ "loop": {
+  "rounds": [
+   {
+    "round": 1,
+    "train_mutants": 388,
+    "train_killed": 312,
+    "targeted": 76,
+    "proved_killed": 62,
+    "tests_kept": 45,
+    "tests_dropped": 6,
+    "equivalent_claimed": 10
+   },
+   {
+    "round": 2,
+    "train_mutants": 388,
+    "train_killed": 374,
+    "targeted": 4,
+    "proved_killed": 0,
+    "tests_kept": 0,
+    "tests_dropped": 6,
+    "equivalent_claimed": 0
+   }
+  ],
+  "equivalent": {
+   "_normalize_tabular_data:52": "the final `elif` branch body is just `pass` and no `else` follows, so negating its condition changes nothing.",
+   "_normalize_tabular_data:65": "the branch body is `pass`, and `_bool` was already evaluated safely by the earlier \"always\" branch, so `or`\u2192`and` changes nothing.",
+   "_normalize_tabular_data:91": "this line is only reached when `len(rows) > 0` already holds, so `>= 0` is always true as well.",
+   "_normalize_tabular_data:101": "with a single dict row, `firstdict={}` leaves `rows` empty and `headers=[]` either way, so the output is the same.",
+   "_normalize_tabular_data:108": "empty rows with headers=\"keys\" are caught by the earlier `not rows` branch, so `>= 0` can never differ from `> 0`.",
+   "tabulate:43": "when the lengths are equal, `extend` adds zero elements, so `<=` behaves like `<`.",
+   "tabulate:56": "`num_cols` only sizes per-column lists that are consumed over zero rows when the data is empty, and the later `_expand_numparse(disable_numparse, len(cols))` call fails identically.",
+   "tabulate:80": "the extra entries only lengthen `float_formats`, and the `zip` over `cols` truncates them, so output is unchanged.",
+   "tabulate:81": "the extra entries only lengthen `int_formats`, and the `zip` over `cols` truncates them, so output is unchanged.",
+   "tabulate:82": "the extra entries only lengthen `missing_vals`, and the `zip` over `cols` truncates them, so output is unchanged."
+  }
+ },
+ "llm_tokens": 130187
+}

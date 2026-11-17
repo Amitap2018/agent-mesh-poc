@@ -1,0 +1,18 @@
+{
+ "module": "tabulate/__init__.py",
+ "approach": "project's own tests",
+ "quality": {
+  "module": "tabulate/__init__.py",
+  "tests": [
+   "test"
+  ],
+  "deselected_failing": [],
+  "coverage": 0.911,
+  "mutation": {
+   "total": 379,
+   "killed": 309,
+   "invalid": 0,
+   "score": 0.815
+  }
+ }
+}
