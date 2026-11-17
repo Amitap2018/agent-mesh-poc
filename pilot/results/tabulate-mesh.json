@@ -1,0 +1,60 @@
+{
+ "module": "tabulate/__init__.py",
+ "engines": {
+  "python-search": 91,
+  "llm": 193
+ },
+ "test_files": [
+  "tests/test_tabulate_agent.py",
+  "tests/test_tabulate_agent2.py",
+  "tests/test_tabulate_agent2_mut.py",
+  "tests/test_tabulate_agent3.py",
+  "tests/test_tabulate_agent3_mut.py",
+  "tests/test_tabulate_agent4.py",
+  "tests/test_tabulate_agent5.py",
+  "tests/test_tabulate_agent5_mut.py",
+  "tests/test_tabulate_agent6.py",
+  "tests/test_tabulate_agent6_mut.py",
+  "tests/test_tabulate_agent7.py",
+  "tests/test_tabulate_agent7_mut.py",
+  "tests/test_tabulate_agent8.py",
+  "tests/test_tabulate_agent8_mut.py",
+  "tests/test_tabulate_agent_mut.py",
+  "tests/test_tabulate_llm.py"
+ ],
+ "tests": 125,
+ "skipped": 34,
+ "skip_reasons": [
+  "LLM returned no code"
+ ],
+ "llm_tokens": 208459,
+ "token_budget_hit": false,
+ "quality": {
+  "module": "tabulate/__init__.py",
+  "tests": [
+   "tests/test_tabulate_agent.py",
+   "tests/test_tabulate_agent2.py",
+   "tests/test_tabulate_agent2_mut.py",
+   "tests/test_tabulate_agent3.py",
+   "tests/test_tabulate_agent3_mut.py",
+   "tests/test_tabulate_agent4.py",
+   "tests/test_tabulate_agent5.py",
+   "tests/test_tabulate_agent5_mut.py",
+   "tests/test_tabulate_agent6.py",
+   "tests/test_tabulate_agent6_mut.py",
+   "tests/test_tabulate_agent7.py",
+   "tests/test_tabulate_agent7_mut.py",
+   "tests/test_tabulate_agent8.py",
+   "tests/test_tabulate_agent8_mut.py",
+   "tests/test_tabulate_agent_mut.py",
+   "tests/test_tabulate_llm.py"
+  ],
+  "coverage": 0.904,
+  "mutation": {
+   "total": 767,
+   "killed": 644,
+   "invalid": 0,
+   "score": 0.84
+  }
+ }
+}

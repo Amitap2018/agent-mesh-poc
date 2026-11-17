@@ -1,0 +1,40 @@
+{
+ "module": "schedule/__init__.py",
+ "engines": {
+  "python-search": 18,
+  "llm": 111
+ },
+ "test_files": [
+  "tests/test_schedule_agent.py",
+  "tests/test_schedule_agent2.py",
+  "tests/test_schedule_agent2_mut.py",
+  "tests/test_schedule_agent3.py",
+  "tests/test_schedule_agent3_mut.py",
+  "tests/test_schedule_agent_mut.py"
+ ],
+ "tests": 18,
+ "skipped": 92,
+ "skip_reasons": [
+  "LLM returned no code",
+  "search engine error"
+ ],
+ "llm_tokens": 183603,
+ "quality": {
+  "module": "schedule/__init__.py",
+  "tests": [
+   "tests/test_schedule_agent.py",
+   "tests/test_schedule_agent2.py",
+   "tests/test_schedule_agent2_mut.py",
+   "tests/test_schedule_agent3.py",
+   "tests/test_schedule_agent3_mut.py",
+   "tests/test_schedule_agent_mut.py"
+  ],
+  "coverage": 0.551,
+  "mutation": {
+   "total": 254,
+   "killed": 71,
+   "invalid": 0,
+   "score": 0.28
+  }
+ }
+}
