@@ -62,7 +62,7 @@ def main():
         p = os.path.join(wd, d)
         shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     subprocess.run([sys.executable, "-m", "venv", os.path.join(wd, ".venv")], check=True)
-    subprocess.run([os.path.join(wd, ".venv", "bin", "pip"), "install", "-q", "-e", wd, "pytest", "coverage"],
+    subprocess.run([os.path.join(wd, ".venv", "bin", "pip"), "install", "-q", "-e", wd, "pytest", "coverage", *os.environ.get("PILOT_EXTRA_PIP", "").split()],
                    check=True, env=dict(os.environ, SETUPTOOLS_SCM_PRETEND_VERSION="0.0.0+pilot"))
 
     audit_path = os.path.join(out_dir, "audit.jsonl")
@@ -104,7 +104,7 @@ def main():
     py = os.path.join(wd, ".venv", "bin", "python")
     args = " ".join([TEST_FILE] + ["--deselect=%s" % d for d in dropped])
     qc_code, qc_out = sandbox.run("%s %s . %s 1000 %s" % (py, os.path.join(ROOT, "mesh", "tools", "quality_check.py"),
-                                                          module, args), wd, timeout=7200, offline=True)
+                                                          module, args), wd, timeout=14400, offline=True)
     try:
         score = json.loads(qc_out.strip().splitlines()[-1])
     except (ValueError, IndexError):

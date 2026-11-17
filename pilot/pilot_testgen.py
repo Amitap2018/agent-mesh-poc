@@ -99,7 +99,7 @@ def main():
     subprocess.run([sys.executable, "-m", "venv", os.path.join(wd, ".venv")], check=True)
     pip = os.path.join(wd, ".venv", "bin", "pip")
     # .git is not copied, so projects versioned by setuptools-scm get a fixed version instead
-    subprocess.run([pip, "install", "-q", "-e", wd, "pytest", "coverage"], check=True,
+    subprocess.run([pip, "install", "-q", "-e", wd, "pytest", "coverage", *os.environ.get("PILOT_EXTRA_PIP", "").split()], check=True,
                    env=dict(os.environ, SETUPTOOLS_SCM_PRETEND_VERSION="0.0.0+pilot"))
 
     state = State(os.path.join(out_dir, "audit.jsonl"))
@@ -133,7 +133,7 @@ def main():
                     if os.path.exists(os.path.join(wd, t))})
     py = os.path.join(wd, ".venv", "bin", "python")
     code, txt = ctx.sandbox.run("%s %s . %s 1000 %s" % (py, os.path.join(ROOT, "mesh", "tools", "quality_check.py"),
-                                                         module, " ".join(tests)), wd, timeout=7200, offline=True)
+                                                         module, " ".join(tests)), wd, timeout=14400, offline=True)
     try:
         score = json.loads(txt.strip().splitlines()[-1])
     except (ValueError, IndexError):
