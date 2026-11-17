@@ -164,6 +164,10 @@ class LocalGitSCM:
                     return pr
         return None
 
+    def merge_readiness(self, pr):
+        """Local PoC repos have no CI of their own: the Verifier's run is the only check."""
+        return "ready", ""
+
     def open_prs(self):
         out = []
         for f in os.listdir(self.pr_dir):
@@ -377,6 +381,39 @@ class GitHubRepoSCM:
                    {"merge_method": "merge", "sha": pr["head_sha"],
                     "commit_title": "Merge PR #%d: %s (approved by %s)" % (pr["id"], pr["title"], approver)})
         pr["status"], pr["merged_by"] = "merged", approver
+
+    def merge_readiness(self, pr):
+        """Whether GitHub would let the approved commit merge now: every check run and commit status on that
+        exact commit finished green, and GitHub reports no conflict or unmet branch rule.
+        -> ("ready" | "waiting" | "blocked", reason). Needs the head sha from review_state."""
+        sha = pr.get("head_sha")
+        if not sha:
+            return "blocked", "no approved commit"
+        base = "/repos/%s/%s" % (self.owner, pr["repo"])
+        runs = self._call("GET", "%s/commits/%s/check-runs?per_page=100" % (base, sha)).get("check_runs", [])
+        status = self._call("GET", "%s/commits/%s/status" % (base, sha))
+        failed = [r["name"] for r in runs if r.get("status") == "completed"
+                  and r.get("conclusion") not in ("success", "neutral", "skipped")]
+        failed += [x["context"] for x in status.get("statuses", []) if x.get("state") in ("failure", "error")]
+        if failed:
+            return "blocked", "checks failed: " + ", ".join(sorted(set(failed)))
+        pending = [r["name"] for r in runs if r.get("status") != "completed"]
+        pending += [x["context"] for x in status.get("statuses", []) if x.get("state") == "pending"]
+        if pending:
+            return "waiting", "checks still running: " + ", ".join(sorted(set(pending)))
+        info = self._call("GET", "%s/pulls/%d" % (base, pr["id"]))
+        if info["head"]["sha"] != sha:
+            return "blocked", "new commits since approval"
+        state = info.get("mergeable_state")
+        if info.get("mergeable") is None or state == "unknown":
+            return "waiting", "GitHub is still computing mergeability"
+        if state == "dirty":
+            return "blocked", "merge conflict with the base branch"
+        if state == "behind":
+            return "blocked", "branch is behind the base branch and the repo requires it to be up to date"
+        if state == "blocked":
+            return "blocked", "a branch protection rule is not met"
+        return "ready", ""
 
     def hold_pr(self, pr, reason):
         pr["status"] = "awaiting-human"
