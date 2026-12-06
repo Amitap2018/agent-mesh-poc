@@ -8,6 +8,7 @@ authors:
     alias: Amitap2018
 repository-code: "https://github.com/Amitap2018/agent-mesh-poc"
 license: Apache-2.0
+doi: 10.5281/zenodo.24887557
 date-released: 2026-12-06
 keywords:
   - mutation testing
