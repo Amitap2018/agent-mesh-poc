@@ -63,7 +63,7 @@ The mesh's CronJobs stay suspended until pilot repos and their Git host are conf
 
 ## Licence and credit
 
-Agent Mesh PoC was created by Amit ([@Amitap2018](https://github.com/Amitap2018)) as independent research.
+Agent Mesh PoC was created by Amit Ashok Punjabi ([@Amitap2018](https://github.com/Amitap2018)) as independent research.
 
 It is open source under the [Apache License 2.0](LICENSE). You may use, change and redistribute it,
 including commercially, as long as you keep the [NOTICE](NOTICE) file, which credits the author, with

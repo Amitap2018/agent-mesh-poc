@@ -3,7 +3,8 @@ message: "If you use Agent Mesh PoC, please cite it as below."
 title: "Agent Mesh PoC: AI-written unit tests that must prove they catch defects"
 type: software
 authors:
-  - given-names: Amit
+  - given-names: Amit Ashok
+    family-names: Punjabi
     alias: Amitap2018
 repository-code: "https://github.com/Amitap2018/sonar-agent-mesh-poc"
 license: Apache-2.0
