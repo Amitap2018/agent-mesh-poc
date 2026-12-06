@@ -1,5 +1,7 @@
 # Sonar Coverage Agent Mesh: proof of concept
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24887557.svg)](https://doi.org/10.5281/zenodo.24887557)
+
 A working implementation of the design in the "Sonar Coverage Agent Mesh" doc: an orchestrator
 and seven agents that find unscanned code, onboard it to SonarQube, generate tests, fix issues and
 enforce governance. Every change is a pull request that an independent Verifier must pass.
@@ -67,7 +69,7 @@ Agent Mesh PoC was created by Amit Ashok Punjabi ([@Amitap2018](https://github.c
 
 It is open source under the [Apache License 2.0](LICENSE). You may use, change and redistribute it,
 including commercially, as long as you keep the [NOTICE](NOTICE) file, which credits the author, with
-any copy or derivative you distribute. To cite it, use [CITATION.cff](CITATION.cff) (GitHub's
+any copy or derivative you distribute. To cite it, use DOI [10.5281/zenodo.24887557](https://doi.org/10.5281/zenodo.24887557) or [CITATION.cff](CITATION.cff) (GitHub's
 "Cite this repository" button).
 
 Not affiliated with or endorsed by SonarSource, GitHub, Diffblue or Microsoft.
