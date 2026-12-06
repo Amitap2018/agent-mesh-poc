@@ -1,0 +1,8 @@
+{
+  "title": "Agent Mesh PoC: AI-written unit tests that must prove they catch defects",
+  "upload_type": "software",
+  "description": "Independent research proof of concept by Amit Ashok Punjabi. Agent Mesh PoC keeps an AI-written unit test only if it proves it catches a deliberately inserted defect, and works alongside SonarQube, GitHub and Diffblue.",
+  "creators": [{"name": "Punjabi, Amit Ashok"}],
+  "license": "Apache-2.0",
+  "keywords": ["mutation testing", "test generation", "SonarQube", "code coverage", "AI agents"]
+}

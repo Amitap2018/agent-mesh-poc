@@ -60,3 +60,14 @@ and 8 vCPUs of DSv5 quota in the region (default Central India). About $0.40-0.4
 Pilot relaxations, stated in the results: SonarQube uses its embedded database, and without `PACKAGE_PROXY` the
 dependency-download steps may reach any public HTTPS host (never private ranges or the metadata endpoint).
 The mesh's CronJobs stay suspended until pilot repos and their Git host are configured.
+
+## Licence and credit
+
+Agent Mesh PoC was created by Amit Ashok Punjabi ([@Amitap2018](https://github.com/Amitap2018)) as independent research.
+
+It is open source under the [Apache License 2.0](LICENSE). You may use, change and redistribute it,
+including commercially, as long as you keep the [NOTICE](NOTICE) file, which credits the author, with
+any copy or derivative you distribute. To cite it, use [CITATION.cff](CITATION.cff) (GitHub's
+"Cite this repository" button).
+
+Not affiliated with or endorsed by SonarSource, GitHub, Diffblue or Microsoft.
