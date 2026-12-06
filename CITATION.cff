@@ -6,7 +6,7 @@ authors:
   - given-names: Amit Ashok
     family-names: Punjabi
     alias: Amitap2018
-repository-code: "https://github.com/Amitap2018/sonar-agent-mesh-poc"
+repository-code: "https://github.com/Amitap2018/agent-mesh-poc"
 license: Apache-2.0
 date-released: 2026-12-06
 keywords:
